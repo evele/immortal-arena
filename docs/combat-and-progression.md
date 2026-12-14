@@ -38,21 +38,13 @@ All living warriors in the battle actively participate. They build initiative an
 
 For the MVP, each combat action targets a random living enemy from the opposing side. The first targeting option is documented in `combats/targeting-random-uniform.md`.
 
-Racial hatred should grant a damage bonus against the hated race for the MVP. The exact bonus value is not finalized yet.
+V2 applies racial hatred to hit chance and damage.
 
 ## Battle End Conditions
 
 A battle ends when all warriors on one side are defeated.
 
-A battle also ends in a draw after 100 combat actions for the MVP.
-
-The 100-action draw limit is provisional and may need adjustment for battles with many warriors.
-
-Original examples show ties after many unresolved combat actions, so the MVP should use a maximum action limit rather than requiring every battle to end in defeat.
-
-Current defeat-and-draw candidates are documented in `combats/defeat-and-draw-hard-stop.md` and `combats/defeat-and-draw-end-of-tick.md`.
-
-Those candidates also explore replacing the fixed `100`-action cap with a linear cap based on the combined lord levels, using lord level as a temporary proxy for likely battle size until warrior-slot progression is finalized.
+The [V2 action limit](combats/scaled-limit.md) uses both lord levels and the initial living army sizes. Elimination on the last allowed action counts as a win.
 
 ## Battle Logs
 
@@ -101,18 +93,14 @@ Current direction:
 
 - HP determines how much damage a warrior can take before being defeated.
 - Damage contributes to how hard a warrior hits.
-- Defense reduces or absorbs incoming damage for the MVP. Current tuning applies Defense at `95%` effectiveness.
+- Defense reduces damage proportionally with K = 45.
 - There is no per-hit minimum damage floor; Defense can reduce an attack to zero damage.
-- To reward sustained pressure and avoid permanent armor locks, every third landed hit against the same defender deals `1` armor-chip damage. Misses do not count.
+- Armor chip is disabled for the current Defense balance iteration so its true damage does not mask the effect of the Defense formula.
 - Accuracy increases chance to hit.
 - Agility reduces the chance of being hit.
 - Speed drives tick-based initiative and determines how often a warrior acts.
 
-Exact formulas are intentionally not finalized yet.
-
-The next combat-balance question is how to compensate Goblins and reduce Dwarf dominance without directly editing warrior catalog stats or adding a seventh stat. Current simulations show Goblins remain weak in all-race grouped comparisons, while Dwarves overperform strongly in higher grouped unlock bands. Candidate fixes should preserve source race identity, avoid ad hoc race-only patches where possible, and be validated with exact-level and grouped-race simulation tables.
-
-Current hit-resolution candidates are documented in `combats/hit-resolution-linear.md` and `combats/hit-resolution-proportional.md`.
+[V2](stats-and-formulas.md) is approved for unequipped warriors. Temporary disadvantages between Dwarf unlocks are accepted.
 
 Accuracy-based Defense penetration and armor-piercing critical hits were tested as Goblin/Dwarf tuning levers, but are not currently active. Those tests either did not help Goblins enough or pushed Orcs too low.
 
@@ -122,17 +110,11 @@ For the MVP, Defense should reduce or absorb incoming Damage.
 
 There is no per-hit minimum damage floor. If Defense fully absorbs the incoming Damage, the attack can deal zero damage.
 
-Landed hits are tracked per defender. Every third landed hit against the same defender deals `1` armor-chip damage. Misses do not count. Attacks that already deal normal damage still count and receive the extra chip damage when they are the third landed hit. This gives high-Speed, low-Damage warriors a way to slowly wear down high-Defense warriors without removing armor absorption from the log vocabulary.
+Armor chip is inactive in the current Defense balance iteration. Its previous rule added `1` damage every third landed hit against the same defender; it is intentionally removed from this pass so frequent attacks receive no extra true damage.
 
 Original examples include both explicit `for 0 damage` results and full absorption messages such as `his armour absorbs the full blow`.
 
-Current damage-roll candidates are documented in `combats/damage-roll-band.md` and `combats/damage-roll-base-plus-bonus.md`.
-
-The current base model set for damage roll includes only those two alternatives.
-
-Current Defense resolution is documented in `combats/defense-resolution-flat.md`.
-
-The current base model set for Defense resolution includes only that flat-reduction option.
+V2 uses the symmetric damage band and proportional mitigation. See [formulas](stats-and-formulas.md) for rounding and resolution order.
 
 ## Original Example Notes
 
@@ -160,26 +142,15 @@ From these examples, Immortal Arena should preserve the following source-feel co
 - Speed must be able to create non-alternating action order and repeated actions by the faster combatant.
 - Accuracy and Agility should drive hit/miss behavior.
 - Damage should have some variability or roll component.
-- Defense should be able to reduce damage to zero and produce armor absorption text, with armor chip only after repeated full absorptions.
+- Defense should be able to reduce damage to zero and produce armor absorption text.
 - Racial hatred should affect damage and log text.
 - Defeat can be described with source-style death language, while recovery/revive prevents permanent loss.
 
 The examples do not reveal the exact BloodArena formulas. MVP formulas should be chosen to fit these constraints and the source-derived catalog scale, then validated against example-like scenarios.
 
-## Combat Definition Steps
+## Combat references
 
-Before implementing the combat engine, define the following in `docs/stats-and-formulas.md`:
-
-1. Turn frequency: confirm the tick-based Speed model and action threshold.
-2. Targeting: confirm MVP random target selection among living enemies.
-3. Hit resolution: define the Accuracy vs Agility formula and clamps.
-4. Damage roll: define how base Damage becomes variable attack damage.
-5. Defense resolution: define how Defense reduces or absorbs rolled damage, including `0 damage` and full absorption.
-6. Racial hatred: define exact damage effect and `viciously attacks` log condition.
-7. Defeat and draw: define HP `0`, `perished` log language, recovery expectations, and action limit.
-8. Randomness: define seeded deterministic random calls and their order.
-9. Log vocabulary: define required text events for miss, normal hit, zero damage, armor absorption, hatred hit, defeat, win, loss, and tie.
-10. Example validation: create a small set of expected combat scenarios based on `docs/examples/` before coding tests.
+The approved rules are recorded in [stats and formulas](stats-and-formulas.md).
 
 Current randomness model is documented in `combats/randomness-sequential-events.md`.
 
@@ -193,7 +164,7 @@ A future alternative, where the battle seed is split into separate RNG channels 
 
 The original racial hatred cycle should be preserved.
 
-For the MVP tuning candidate, racial hatred affects both hit chance and damage. When a warrior attacks a race it hates, the attack receives a hit-chance bonus and successful hits receive a damage bonus.
+For V2, racial hatred affects both hit chance and damage. When a warrior attacks a race it hates, the attack receives a hit-chance bonus and successful hits receive a damage bonus.
 
 The current tested values are `+25` hit chance and `x1.25` damage for the percent-bonus hatred model.
 

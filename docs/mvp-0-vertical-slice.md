@@ -53,15 +53,15 @@ Keep warrior ownership separate from mutable stats even while both live in norma
 
 ## Starter Market
 
-MVP 0 uses the source-derived level 1 starter warriors from `docs/warrior-catalog.md`. Earlier simplified starter numbers were mock placeholders and should not be implemented.
+MVP 0 uses the approved [V2 starter stats](combats/catalog-balance-v2.md). Earlier simplified starter numbers were mock placeholders and should not be implemented.
 
 | Race | Class | Price | HP | Damage | Defense | Accuracy | Agility | Speed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Elf | Elf Slave | 630 | 12 | 4 | 2 | 4 | 4 | 4 |
 | Goblin | Scrawny Goblin | 660 | 12 | 3 | 2 | 3 | 4 | 7 |
-| Human | Human Wretch | 720 | 20 | 4 | 4 | 5 | 3 | 3 |
-| Orc | Wretched Orc | 630 | 20 | 8 | 2 | 2 | 2 | 2 |
-| Dwarf | Dwarf Slave | 630 | 16 | 4 | 5 | 3 | 3 | 2 |
+| Human | Human Wretch | 720 | 18 | 4 | 4 | 5 | 3 | 3 |
+| Orc | Wretched Orc | 630 | 21 | 8 | 2 | 2 | 2 | 2 |
+| Dwarf | Dwarf Slave | 630 | 17 | 5 | 5 | 3 | 3 | 3 |
 
 ## Combat Rules
 
@@ -70,12 +70,12 @@ MVP 0 uses the source-derived level 1 starter warriors from `docs/warrior-catalo
 - Wounded warriors with current HP above `0` can attack and defend.
 - Combat uses tick-based initiative from `docs/combat-and-progression.md` and `combats/turn-frequency-overflow.md`.
 - Each action targets a random living enemy, as defined in `combats/targeting-random-uniform.md`.
-- Battle ends when one side has no living warriors or after `100` combat actions.
+- Battle ends when one side has no living warriors or at the [action limit based on lord levels and starting army sizes](combats/scaled-limit.md).
 - Same-tick action order: highest current initiative, then highest Speed, then seeded random.
 - Race hatred cycle: Orc -> Human -> Goblin -> Elf -> Dwarf -> Orc.
 - Exact hit, damage, Defense, and racial hatred formulas are defined in `docs/stats-and-formulas.md`.
 - MVP 0 formulas should preserve the source-example behavior documented in `docs/combat-and-progression.md`.
-- There is no per-hit minimum damage floor, but every third landed hit against the same defender deals `1` armor-chip damage. Misses do not count.
+- There is no per-hit minimum damage floor. Armor chip is disabled for the current Defense balance iteration.
 - Randomness must use the battle seed so a battle can be replayed deterministically.
 
 ## Battle Logs

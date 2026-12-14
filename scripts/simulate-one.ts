@@ -1,7 +1,7 @@
 import { formatBattleResultText, writeFile } from "../src/combat/export.ts";
 import { simulateBattle } from "../src/combat/engine.ts";
-import { buildCombatModel, ALL_MODEL_CODES } from "../src/combat/models.ts";
-import { ALL_SCENARIOS, resolveScenario } from "../src/combat/scenarios/index.ts";
+import { buildCombatModel, buildV2Model } from "../src/combat/models.ts";
+import { resolveScenario } from "../src/combat/scenarios/index.ts";
 
 function parseArgs(argv: string[]): Record<string, string | boolean> {
   const args: Record<string, string | boolean> = {};
@@ -27,7 +27,7 @@ function parseArgs(argv: string[]): Record<string, string | boolean> {
 }
 
 const args = parseArgs(process.argv.slice(2));
-const modelCode = String(args.model ?? ALL_MODEL_CODES[0]);
+const model = args.model ? buildCombatModel(String(args.model)) : buildV2Model();
 const seed = Number(args.seed ?? 1);
 const json = Boolean(args.json);
 const write = Boolean(args.write);
@@ -42,7 +42,6 @@ const scenarioOptions = {
 };
 
 const scenario = resolveScenario(scenarioOptions);
-const model = buildCombatModel(modelCode);
 const result = simulateBattle(
   {
     modelCode: model.code,

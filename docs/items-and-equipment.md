@@ -12,6 +12,10 @@ Items are not part of MVP 0 unless the MVP scope is explicitly changed. For now,
 - Eligible MVP warrior classes are Dwarf, Elf, Goblin, Human, and Orc.
 - Undead item eligibility should be preserved for later if Undead are added.
 
+## Later balance check
+
+Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First compare eligible warriors with and without weapons at the same warrior level. Then compare mixed armies at a shared total gold budget including gear. Track whether weapon bonuses change racial advantages, especially for fast attackers. Keep the unequipped V2 results separate.
+
 ## Open Equipment Questions
 
 - Which item classes and subclasses exist?

@@ -1,25 +1,23 @@
 # Combat Model: Defeat And Draw With Hard Stop
 
-This model defines defeat at `0` HP and ends unresolved battles immediately when a level-scaled action limit is reached.
+This model defines defeat at `0` HP and ends unresolved battles immediately when a level- and army-size-dependent action limit is reached.
 
 ## Status
 
-Candidate Model 1 for MVP defeat and draw handling.
+Active in the V1 balance simulations (K).
 
 ## Action Limit
 
+V2 uses the [scaled limit with a 300-action ceiling](scaled-limit.md). The following formula applies to V1 and legacy runs.
+
 ```text
-actionLimit = 100 + max(0, (attackerLordLevel + defenderLordLevel - 2) * 2)
+duelLimit = 100 + max(0, (attackerLordLevel + defenderLordLevel - 2) * 2)
+actionLimit = duelLimit * max(1, startingFighters / 2)
 ```
 
-Examples:
+Count both sides once before the first tick. Wounded warriors with positive HP count, defeated warriors do not. Later defeats leave the limit unchanged. Missing lord levels default to 1.
 
-- Level `1` vs level `1` -> `100` actions.
-- Level `5` vs level `5` -> `116` actions.
-- Level `20` vs level `20` -> `176` actions.
-- Level `45` vs level `45` -> `276` actions.
-
-Combined lord level is used here as a temporary linear proxy for likely roster size until warrior-slot progression is finalized.
+At level 1 a duel allows 100 actions. With both lords at level 50 a duel allows 296, a 3v3 allows 888, a 6v7 allows 1,924 and a 7v7 allows 2,072. See [mixed army results](catalog-balance-v1.md#action-limit-validation).
 
 ## Rules
 

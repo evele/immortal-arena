@@ -1,6 +1,6 @@
 import { buildCombatModel } from "./models.ts";
 import { simulateBattle } from "./engine.ts";
-import type { BattleResult, ModelCode, ScenarioAggregate, ScenarioDefinition } from "./types.ts";
+import type { BattleResult, CombatModel, ModelCode, ScenarioAggregate, ScenarioDefinition } from "./types.ts";
 
 export function buildSeedList(count: number, start = 1): number[] {
   return Array.from({ length: count }, (_, index) => start + index);
@@ -10,8 +10,9 @@ export function aggregateScenarioRuns(
   scenario: ScenarioDefinition,
   modelCode: ModelCode,
   seeds: number[],
+  modelOverride?: CombatModel,
 ): ScenarioAggregate {
-  const model = buildCombatModel(modelCode);
+  const model = modelOverride ?? buildCombatModel(modelCode);
   const results = seeds.map((seed) =>
     simulateBattle(
       {

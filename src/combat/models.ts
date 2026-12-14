@@ -40,3 +40,12 @@ export function buildCombatModel(code: string): CombatModel {
 export function hatesRace(attackerRace: keyof typeof HATRED_TARGETS, defenderRace: keyof typeof HATRED_TARGETS): boolean {
   return HATRED_TARGETS[attackerRace] === defenderRace;
 }
+
+export function buildV2Model() {
+  return {
+    ...buildCombatModel("ACEFPIKMN"),
+    agilityEvasionRate: 1.2,
+    speedEvasionRate: 0.12,
+    actionLimitPolicy: "scaled300" as const,
+  };
+}

@@ -1,20 +1,21 @@
 # Combat Model: Hit Resolution Proportional
 
-This model defines hit chance as a proportional contest between Accuracy and Agility.
+This model compares Accuracy with weighted evasion. See [mirror duels and mixed armies](hit-comparison.md) for the V1 experiment.
 
 ## Status
 
-Candidate Model 2 for MVP hit resolution.
+Approved for V2 with weights 1.2 and 0.12. See [the V2 preset](../stats-and-formulas.md).
 
 It keeps Accuracy focused on hit chance only.
 
 ## Formula
 
 ```text
-hitChance = clamp(attackerAccuracy / (attackerAccuracy + defenderAgility) * 100, 10, 90)
+evasion = defenderAgility * agilityWeight + defenderSpeed * speedWeight
+hitChance = clamp(attackerAccuracy / (attackerAccuracy + evasion) * 100 + hatredBonus, 10, 90)
 ```
 
-If `attackerAccuracy + defenderAgility` is `0`, use `50` as the fallback hit chance before clamps.
+If `attackerAccuracy + evasion` is `0`, use `50` as the fallback hit chance before clamps.
 
 ## Rules
 
@@ -28,12 +29,12 @@ If `attackerAccuracy + defenderAgility` is `0`, use `50` as the fallback hit cha
 
 ## Starter Matchup Examples
 
-Using the level 1 MVP catalog:
+Using the level 1 MVP catalog with historical weights 2 and 0.2 and a 25-point hatred bonus where applicable.
 
-- Human Wretch Accuracy `5` vs Scrawny Goblin Agility `4` -> about `56%` hit chance.
-- Elf Slave Accuracy `4` vs Dwarf Slave Agility `3` -> about `57%` hit chance.
-- Wretched Orc Accuracy `2` vs Elf Slave Agility `4` -> about `33%` hit chance.
-- Dwarf Slave Accuracy `3` vs Goblin Agility `4` -> about `43%` hit chance.
+- Human Wretch Accuracy `5` vs Scrawny Goblin Agility `4` -> about `60%` (includes hatred) hit chance.
+- Elf Slave Accuracy `4` vs Dwarf Slave Agility `3` -> about `63%` (includes hatred) hit chance.
+- Wretched Orc Accuracy `2` vs Elf Slave Agility `4` -> about `19%` hit chance.
+- Dwarf Slave Accuracy `3` vs Goblin Agility `4` -> about `24%` hit chance.
 
 ## Notes
 

@@ -34,6 +34,7 @@ To discuss, compare, test, and later script full battle simulations, it is usefu
 ### Defense Resolution
 
 - `H`: `defense-resolution-flat.md`
+- `P`: `defense-resolution-diminishing.md`
 
 ### Racial Hatred
 
@@ -64,12 +65,12 @@ With the current documents, that produces:
 x 1 targeting option
 x 2 hit-resolution options
 x 2 damage-roll options
-x 1 defense option
+x 2 defense options
 x 2 racial-hatred options
 x 2 defeat-and-draw options
 x 1 randomness option
 x 1 log-vocabulary option
-= 32 complete combat models
+= 64 complete combat models
 ```
 
 ## Naming Rule
@@ -93,6 +94,8 @@ means:
 - `K`: Hard-Stop Defeat And Draw
 - `M`: Sequential-Event Randomness
 - `N`: Minimal Fixed Log Vocabulary
+
+The first `32` codes below use flat Defense (`H`). Replacing `H` with `P` at the same position yields the corresponding diminishing-returns model, for another `32` codes. The simulator generates all `64` valid codes from these axes.
 
 ## Current Complete Model Set
 
@@ -133,8 +136,8 @@ means:
 
 ## Reading The Set
 
-- All current complete models include `C`, `H`, `M`, and `N`, because those axes currently have only one defined option.
-- The current variation comes from `A/B`, `D/E`, `F/G`, `I/J`, and `K/L`.
+- All current complete models include `C`, `M`, and `N`, because those axes currently have only one defined option.
+- The current variation comes from `A/B`, `D/E`, `F/G`, `H/P`, `I/J`, and `K/L`.
 - If a new alternative is added on any axis, the total number of complete models increases by multiplying the current count by the number of options on that axis.
 
 ## Notes For Next Steps

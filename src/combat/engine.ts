@@ -17,8 +17,16 @@ const INITIATIVE_THRESHOLD = 300;
 const HATRED_HIT_CHANCE_BONUS = 25;
 const HATRED_DAMAGE_MULTIPLIER = 1.25;
 const HATRED_ADDITIVE_DAMAGE_RATE = 0.25;
-const DEFENDER_SPEED_EVASION_RATE = 0.25;
-const DEFENSE_EFFECTIVE_RATE = 0.95;
+export const DEFENDER_SPEED_EVASION_RATE = 0.2;
+export const DEFENDER_AGILITY_EVASION_RATE = 2;
+export const LINEAR_HIT_BASE = 60;
+export const LINEAR_HIT_STEP = 1;
+export const DAMAGE_ROLL_MIN_MULTIPLIER = 0.8;
+export const DAMAGE_ROLL_MAX_MULTIPLIER = 1.2;
+const DEFENSE_EFFECTIVE_RATE = 1;
+const DIMINISHING_DEFENSE_SCALE = 45;
+// Disabled during the Defense balance pass so frequent attackers receive no extra true damage.
+export const ARMOR_CHIP_ENABLED = false;
 const ARMOR_CHIP_LANDED_HITS = 3;
 const ARMOR_CHIP_DAMAGE = 1;
 
@@ -39,10 +47,24 @@ function buildBattleSide(side: BattleSide, sideId: SideId): BattleStateWarrior[]
   }));
 }
 
-function buildActionLimit(input: BattleInput): number {
+// V2 interpolates between the level 1 and level 55 budgets. Seven per side
+// is a calibration point, not a roster restriction.
+export function scaledActionLimit(attackerLevel: number, defenderLevel: number, startingFighters: number): number {
+  const level = clamp((attackerLevel + defenderLevel) / 2, 1, 55);
+  const armySize = Math.max(1, startingFighters / 2);
+  const starterBudget = 30 + 20 * (armySize - 1);
+  return Math.min(300, Math.round(starterBudget * (1 + (level - 1) / 54)));
+}
+
+function buildActionLimit(input: BattleInput, startingFighters: number, model: CombatModel): number {
   const attackerLevel = input.attacker.level ?? 1;
   const defenderLevel = input.defender.level ?? 1;
-  return 100 + Math.max(0, (attackerLevel + defenderLevel - 2) * 2);
+  if (model.actionLimitPolicy === "scaled300") {
+    return scaledActionLimit(attackerLevel, defenderLevel, startingFighters);
+  }
+  const duelLimit = 100 + Math.max(0, (attackerLevel + defenderLevel - 2) * 2);
+  // Each additional living fighter adds half a duel, including in uneven battles.
+  return duelLimit * Math.max(1, startingFighters / 2);
 }
 
 function livingWarriors(warriors: BattleStateWarrior[]): BattleStateWarrior[] {
@@ -113,10 +135,13 @@ function selectTarget(attacker: BattleStateWarrior, warriors: BattleStateWarrior
 
 function resolveHitChance(attacker: BattleStateWarrior, defender: BattleStateWarrior, model: CombatModel): number {
   const hatredHitBonus = hatesRace(attacker.race, defender.race) ? HATRED_HIT_CHANCE_BONUS : 0;
-  const defenderEvasion = defender.stats.agility + defender.stats.speed * DEFENDER_SPEED_EVASION_RATE;
+  const agilityEvasionRate = model.agilityEvasionRate ?? DEFENDER_AGILITY_EVASION_RATE;
+  const speedEvasionRate = model.speedEvasionRate ?? DEFENDER_SPEED_EVASION_RATE;
+  const defenderEvasion = defender.stats.agility * agilityEvasionRate + defender.stats.speed * speedEvasionRate;
 
   if (model.hitResolution === "D") {
-    return clamp(60 + (attacker.stats.accuracy - defenderEvasion) * 4 + hatredHitBonus, 10, 90);
+    const hitStep = model.linearHitStep ?? LINEAR_HIT_STEP;
+    return clamp(LINEAR_HIT_BASE + (attacker.stats.accuracy - defenderEvasion) * hitStep + hatredHitBonus, 10, 90);
   }
 
   const total = attacker.stats.accuracy + defenderEvasion;
@@ -126,8 +151,10 @@ function resolveHitChance(attacker: BattleStateWarrior, defender: BattleStateWar
 
 function rollDamage(attacker: BattleStateWarrior, model: CombatModel, rng: SeededRng): number {
   if (model.damageRoll === "F") {
-    const minRolledDamage = Math.max(1, Math.floor(attacker.stats.damage * 0.8));
-    const maxRolledDamage = Math.max(minRolledDamage, Math.ceil(attacker.stats.damage * 1.2));
+    const minMultiplier = model.damageRollMinMultiplier ?? DAMAGE_ROLL_MIN_MULTIPLIER;
+    const maxMultiplier = model.damageRollMaxMultiplier ?? DAMAGE_ROLL_MAX_MULTIPLIER;
+    const minRolledDamage = Math.max(1, Math.floor(attacker.stats.damage * minMultiplier));
+    const maxRolledDamage = Math.max(minRolledDamage, Math.ceil(attacker.stats.damage * maxMultiplier));
     return rng.nextInt(minRolledDamage, maxRolledDamage);
   }
 
@@ -150,8 +177,13 @@ function applyHatred(rolledDamage: number, attacker: BattleStateWarrior, defende
   };
 }
 
-function applyDefense(adjustedDamage: number, defender: BattleStateWarrior): number {
-  return Math.max(0, adjustedDamage - defender.stats.defense * DEFENSE_EFFECTIVE_RATE);
+function applyDefense(adjustedDamage: number, defender: BattleStateWarrior, model: CombatModel): number {
+  if (model.defenseResolution === "H") {
+    return Math.max(0, adjustedDamage - defender.stats.defense * DEFENSE_EFFECTIVE_RATE);
+  }
+
+  const defenseScale = model.diminishingDefenseScale ?? DIMINISHING_DEFENSE_SCALE;
+  return Math.floor((adjustedDamage * defenseScale) / (defender.stats.defense + defenseScale));
 }
 
 function buildOutcome(
@@ -199,7 +231,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
     ...buildBattleSide(input.attacker, "attacker"),
     ...buildBattleSide(input.defender, "defender"),
   ];
-  const actionLimit = buildActionLimit(input);
+  const actionLimit = buildActionLimit(input, livingWarriors(warriors).length, model);
   const events: LogEvent[] = [];
   const actionActors: string[] = [];
   const landedHitCounts = new Map<string, number>();
@@ -302,10 +334,13 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
       } else {
         const rolledDamage = rollDamage(actor, model, rng);
         const { adjustedDamage, hatredApplied } = applyHatred(rolledDamage, actor, target, model);
-        const defendedDamage = applyDefense(adjustedDamage, target);
+        const defendedDamage = applyDefense(adjustedDamage, target, model);
         let finalDamage = defendedDamage;
-        const fullyAbsorbed = defendedDamage === 0 && adjustedDamage < target.stats.defense;
-        const armorChipApplied = incrementLandedHitCount(landedHitCounts, target.id) >= ARMOR_CHIP_LANDED_HITS;
+        const fullyAbsorbed =
+          model.defenseResolution === "H" &&
+          defendedDamage === 0 &&
+          adjustedDamage < target.stats.defense * DEFENSE_EFFECTIVE_RATE;
+        const armorChipApplied = ARMOR_CHIP_ENABLED && incrementLandedHitCount(landedHitCounts, target.id) >= ARMOR_CHIP_LANDED_HITS;
 
         if (armorChipApplied) {
           landedHitCounts.set(target.id, 0);
@@ -419,7 +454,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
       }
 
       if (actionCount >= actionLimit) {
-        if (model.defeatDraw === "K") {
+        if (model.defeatDraw === "K" || (model.actionLimitPolicy === "scaled300" && actionCount >= 300)) {
           const metrics = buildMetrics(
             warriors,
             actionCount,

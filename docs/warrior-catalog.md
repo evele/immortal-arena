@@ -1,8 +1,6 @@
 # Warrior Catalog
 
-This document defines the source-derived warrior market catalog for MVP races.
-
-The numbers below come from BloodArena source material and are the MVP 0 balance baseline. Do not replace them with simplified or rescaled mock values unless a later explicit design decision changes the catalog.
+The tables preserve the original market values. The [approved V2 catalog](combats/catalog-balance-v2.md) applies [stat overrides](../src/combat/balance.ts) to these classes. Prices and unlocks are unchanged.
 
 ## Scope
 

@@ -57,7 +57,7 @@ This document records decisions made during early design discussion.
 - SQLite is acceptable for the first off-chain prototype.
 - Vitest is likely acceptable for tests, especially pure game logic tests.
 - ORM/query layer is undecided; do not add one by default without explaining why SQL-first is insufficient.
-- Start implementation with the pure combat engine after the next warrior/stat definitions are written.
+- The pure engine and V2 balance pass are complete. Next define progression and the off-chain economy.
 - MVP 0 should use the source-derived warrior catalog scale from `docs/warrior-catalog.md` as the balance baseline, not a simplified or rescaled mock scale.
 
 ## Gameplay
@@ -86,15 +86,15 @@ This document records decisions made during early design discussion.
 - All living warriors in the battle actively participate; they build initiative and can act while not defeated.
 - Wounded warriors can defend.
 - Each combat action targets a random living enemy for the MVP.
-- Battles end when all warriors on one side are defeated, or in a draw after 100 combat actions for the MVP.
-- The 100-action draw limit may need adjustment for battles with many warriors.
+- Battles end on elimination or at the [action limit](combats/defeat-and-draw-hard-stop.md). V2 uses the [scaled 300-action ceiling](combats/scaled-limit.md) and preserves asymmetric unlocks. For V1, multiply the level-based duel limit by the average starting count of living warriors per side, with a minimum multiplier of one.
+
 - Combat should use the original stats: HP, Damage, Defense, Accuracy, Agility, and Speed.
 - No extra stats such as Luck, Morale, or Stamina should be added for now.
 - Accuracy affects hit chance.
 - Agility helps avoid hits.
 - Defense reduces or absorbs incoming damage for the MVP.
 - There is no per-hit minimum damage floor for now; Defense can reduce an attack to zero damage.
-- Every third landed hit against the same defender deals `1` armor-chip damage. Misses do not count.
+- Armor chip is disabled in V2.
 - Combat should use a tick-based initiative model driven by Speed.
 - Initiative uses direct accumulation. In Model 1, each tick, each active warrior adds Speed to initiative; at `300` initiative, the warrior acts and `300` is subtracted from initiative.
 - Model 1 allows at most one attack action per warrior per tick, even if overflow remains above the threshold.
@@ -102,7 +102,8 @@ This document records decisions made during early design discussion.
 - Ticks are internal math only; combat events and battle log entries are produced by actions.
 - Battle logs should support misses, zero-damage hits, full armor absorption, remaining HP, wins, losses, and ties.
 - Combat formulas should remain somewhat hidden/old-school.
-- Current combat tuning uses `+25` hatred hit chance, `x1.25` hatred damage for percent hatred, defender Speed as `25%` evasion contribution, and flat Defense at `95%` effectiveness with no damage floor.
+- The approved [V2 rules](stats-and-formulas.md) use ACEFPIKMN, proportional Defense with K = 45, evasion of 1.2 × Agility + 0.12 × Speed, +25 hit chance points and ×1.25 damage against the hated race.
+- [Balance V2](combats/catalog-balance-v2.md) and the [scaled limit](combats/scaled-limit.md) are approved for unequipped warriors. Preserve costs and asymmetric unlocks, including the weaker intervals before Dwarf upgrades. Target 45–55% average points per race across equivalent unlock groups. Reserve 48–52% for later tuning.
 
 ## MVP
 

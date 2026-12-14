@@ -1,6 +1,6 @@
 import { formatScenarioAggregatesCsv, writeFile } from "../src/combat/export.ts";
 import { aggregateScenarioRuns, buildSeedList } from "../src/combat/metrics.ts";
-import { ALL_MODEL_CODES } from "../src/combat/models.ts";
+import { buildCombatModel, buildV2Model } from "../src/combat/models.ts";
 import { resolveScenario } from "../src/combat/scenarios/index.ts";
 
 function parseArgs(argv: string[]): Record<string, string | boolean> {
@@ -27,7 +27,7 @@ function parseArgs(argv: string[]): Record<string, string | boolean> {
 }
 
 const args = parseArgs(process.argv.slice(2));
-const modelCode = String(args.model ?? ALL_MODEL_CODES[0]);
+const model = args.model ? buildCombatModel(String(args.model)) : buildV2Model();
 const seedCount = Number(args.seeds ?? 1000);
 const seedStart = Number(args.start ?? 1);
 const json = Boolean(args.json);
@@ -43,7 +43,7 @@ const scenarioOptions = {
 };
 
 const scenario = resolveScenario(scenarioOptions);
-const aggregate = aggregateScenarioRuns(scenario, modelCode as (typeof ALL_MODEL_CODES)[number], buildSeedList(seedCount, seedStart));
+const aggregate = aggregateScenarioRuns(scenario, model.code, buildSeedList(seedCount, seedStart), model);
 
 if (write) {
   const baseName = `${scenario.id}-${aggregate.modelCode}-${aggregate.runs}runs`;

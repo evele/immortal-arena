@@ -11,13 +11,16 @@ It keeps Accuracy focused on hit chance only.
 ## Formula
 
 ```text
-hitChance = clamp(60 + (attackerAccuracy - defenderAgility) * 4, 10, 90)
+defenderEvasion = defenderAgility * 2 + defenderSpeed * 0.2
+hitChance = clamp(60 + (attackerAccuracy - defenderEvasion) * 1, 10, 90)
 ```
 
 Where:
 
 - `60` is the base hit chance before stat differences.
-- `4` is the per-point step between Accuracy and Agility.
+- `1` is the per-point step between Accuracy and Agility.
+- `2` is the current Agility contribution to evasion.
+- `0.2` is the current Speed contribution to evasion.
 - `10` is the minimum hit chance.
 - `90` is the maximum hit chance.
 
@@ -35,10 +38,10 @@ Where:
 
 Using the level 1 MVP catalog:
 
-- Human Wretch Accuracy `5` vs Scrawny Goblin Agility `4` -> `64%` hit chance.
-- Elf Slave Accuracy `4` vs Dwarf Slave Agility `3` -> `64%` hit chance.
-- Wretched Orc Accuracy `2` vs Elf Slave Agility `4` -> `52%` hit chance.
-- Dwarf Slave Accuracy `3` vs Goblin Agility `4` -> `56%` hit chance.
+- Human Wretch Accuracy `5` vs Scrawny Goblin Agility `4`, Speed `7` -> `55.6%` hit chance.
+- Elf Slave Accuracy `4` vs Dwarf Slave Agility `3`, Speed `2` -> `57.6%` hit chance.
+- Wretched Orc Accuracy `2` vs Elf Slave Agility `4`, Speed `4` -> `53.2%` hit chance.
+- Dwarf Slave Accuracy `3` vs Goblin Agility `4`, Speed `7` -> `53.6%` hit chance.
 
 ## Notes
 

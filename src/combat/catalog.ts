@@ -1,3 +1,4 @@
+import { withBalanceV1, withBalanceV2 } from "./balance.ts";
 import type { Race, StatLine, WarriorSnapshot, WarriorTemplate } from "./types.ts";
 
 function stats(hp: number, damage: number, defense: number, accuracy: number, agility: number, speed: number): StatLine {
@@ -22,7 +23,7 @@ function template(
   };
 }
 
-export const WARRIOR_CATALOG: WarriorTemplate[] = [
+export const ORIGINAL_WARRIOR_CATALOG: WarriorTemplate[] = [
   template("elf-slave", "Elf", "Elf Slave", 1, 630, stats(12, 4, 2, 4, 4, 4)),
   template("scrawny-goblin", "Goblin", "Scrawny Goblin", 1, 660, stats(12, 3, 2, 3, 4, 7)),
   template("human-wretch", "Human", "Human Wretch", 1, 720, stats(20, 4, 4, 5, 3, 3)),
@@ -64,6 +65,15 @@ export const WARRIOR_CATALOG: WarriorTemplate[] = [
   template("human-assassin", "Human", "Human Assassin", 50, 15450, stats(396, 80, 75, 105, 80, 76)),
   template("dwarf-berserker", "Dwarf", "Dwarf Berserker", 55, 16800, stats(564, 110, 114, 85, 53, 57)),
 ];
+
+export const V1_WARRIOR_CATALOG = ORIGINAL_WARRIOR_CATALOG.map(withBalanceV1);
+export const WARRIOR_CATALOG = V1_WARRIOR_CATALOG.map(withBalanceV2);
+
+export function getV1Template(unit: WarriorTemplate): WarriorTemplate {
+  const previous = V1_WARRIOR_CATALOG.find((entry) => entry.id === unit.id);
+  if (!previous) throw new Error(`Unknown V1 template: ${unit.id}`);
+  return previous;
+}
 
 export const STARTER_WARRIOR_LIST = WARRIOR_CATALOG.filter((templateEntry) => templateEntry.unlockLordLevel === 1);
 
