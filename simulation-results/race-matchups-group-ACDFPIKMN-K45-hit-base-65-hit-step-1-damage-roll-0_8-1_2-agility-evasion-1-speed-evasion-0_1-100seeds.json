@@ -1,0 +1,4031 @@
+{
+  "mode": "group",
+  "buckets": [
+    {
+      "id": "1/1/1/1/1",
+      "levels": {
+        "Elf": 1,
+        "Dwarf": 1,
+        "Orc": 1,
+        "Human": 1,
+        "Goblin": 1
+      }
+    },
+    {
+      "id": "2/2/2/2/2",
+      "levels": {
+        "Elf": 2,
+        "Dwarf": 2,
+        "Orc": 2,
+        "Human": 2,
+        "Goblin": 2
+      }
+    },
+    {
+      "id": "4/4/4/4/4",
+      "levels": {
+        "Elf": 4,
+        "Dwarf": 4,
+        "Orc": 4,
+        "Human": 4,
+        "Goblin": 4
+      }
+    },
+    {
+      "id": "7/8/7/7/7",
+      "levels": {
+        "Elf": 7,
+        "Dwarf": 8,
+        "Orc": 7,
+        "Human": 7,
+        "Goblin": 7
+      }
+    },
+    {
+      "id": "12/14/12/12/12",
+      "levels": {
+        "Elf": 12,
+        "Dwarf": 14,
+        "Orc": 12,
+        "Human": 12,
+        "Goblin": 12
+      }
+    },
+    {
+      "id": "20/25/20/20/20",
+      "levels": {
+        "Elf": 20,
+        "Dwarf": 25,
+        "Orc": 20,
+        "Human": 20,
+        "Goblin": 20
+      }
+    },
+    {
+      "id": "30/35/30/30/30",
+      "levels": {
+        "Elf": 30,
+        "Dwarf": 35,
+        "Orc": 30,
+        "Human": 30,
+        "Goblin": 30
+      }
+    },
+    {
+      "id": "45/55/45/50/45",
+      "levels": {
+        "Elf": 45,
+        "Dwarf": 55,
+        "Orc": 45,
+        "Human": 50,
+        "Goblin": 45
+      }
+    }
+  ],
+  "seedCount": 100,
+  "seedStart": 1,
+  "defenseScale": 45,
+  "linearHitBase": 65,
+  "linearHitStep": 1,
+  "damageRoll": "F",
+  "armorChipEnabled": false,
+  "defenderAgilityEvasionRate": 1,
+  "defenderSpeedEvasionRate": 0.1,
+  "damageRollMinMultiplier": 0.8,
+  "damageRollMaxMultiplier": 1.2,
+  "statScaleRules": [],
+  "summaries": [
+    {
+      "modelCode": "ACDFPIKMN",
+      "raceSummaries": [
+        {
+          "race": "Dwarf",
+          "averagePointRate": 0.645,
+          "averageCostAdjustedPointRate": 0.124905220401867,
+          "averageValueIndex": 1.222926484953344,
+          "minPointRate": 0,
+          "maxPointRate": 1
+        },
+        {
+          "race": "Elf",
+          "averagePointRate": 0.49843750000000003,
+          "averageCostAdjustedPointRate": 0.004244780880551772,
+          "averageValueIndex": 1.0074390113752039,
+          "minPointRate": 0,
+          "maxPointRate": 1
+        },
+        {
+          "race": "Human",
+          "averagePointRate": 0.471875,
+          "averageCostAdjustedPointRate": -0.029384678567416094,
+          "averageValueIndex": 0.9263928108277285,
+          "minPointRate": 0,
+          "maxPointRate": 1
+        },
+        {
+          "race": "Orc",
+          "averagePointRate": 0.469375,
+          "averageCostAdjustedPointRate": -0.020891736065451853,
+          "averageValueIndex": 0.9474855275828179,
+          "minPointRate": 0,
+          "maxPointRate": 1
+        },
+        {
+          "race": "Goblin",
+          "averagePointRate": 0.41531250000000003,
+          "averageCostAdjustedPointRate": -0.07887358664955078,
+          "averageValueIndex": 0.8288868390760347,
+          "minPointRate": 0,
+          "maxPointRate": 0.99
+        }
+      ],
+      "levelSummaries": [
+        {
+          "bucket": "1/1/1/1/1",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Elf Slave",
+              "cost": 630,
+              "stats": {
+                "hp": 12,
+                "damage": 4,
+                "defense": 2,
+                "accuracy": 4,
+                "agility": 4,
+                "speed": 4
+              },
+              "averagePointRate": 0.3675,
+              "averageCostAdjustedPointRate": -0.12125968992248061,
+              "averageValueIndex": 0.7444047619047619
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Slave",
+              "cost": 630,
+              "stats": {
+                "hp": 16,
+                "damage": 4,
+                "defense": 5,
+                "accuracy": 3,
+                "agility": 3,
+                "speed": 2
+              },
+              "averagePointRate": 0.07,
+              "averageCostAdjustedPointRate": -0.4187596899224806,
+              "averageValueIndex": 0.14107142857142857
+            },
+            {
+              "race": "Orc",
+              "className": "Wretched Orc",
+              "cost": 630,
+              "stats": {
+                "hp": 20,
+                "damage": 8,
+                "defense": 2,
+                "accuracy": 2,
+                "agility": 2,
+                "speed": 2
+              },
+              "averagePointRate": 0.8475,
+              "averageCostAdjustedPointRate": 0.3587403100775194,
+              "averageValueIndex": 1.7400000000000002
+            },
+            {
+              "race": "Human",
+              "className": "Human Wretch",
+              "cost": 720,
+              "stats": {
+                "hp": 20,
+                "damage": 4,
+                "defense": 4,
+                "accuracy": 5,
+                "agility": 3,
+                "speed": 3
+              },
+              "averagePointRate": 0.675,
+              "averageCostAdjustedPointRate": 0.14456521739130435,
+              "averageValueIndex": 1.275625
+            },
+            {
+              "race": "Goblin",
+              "className": "Scrawny Goblin",
+              "cost": 660,
+              "stats": {
+                "hp": 12,
+                "damage": 3,
+                "defense": 2,
+                "accuracy": 3,
+                "agility": 4,
+                "speed": 7
+              },
+              "averagePointRate": 0.54,
+              "averageCostAdjustedPointRate": 0.036713852376137474,
+              "averageValueIndex": 1.0568181818181819
+            }
+          ]
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Minor Elf",
+              "cost": 930,
+              "stats": {
+                "hp": 16,
+                "damage": 6,
+                "defense": 3,
+                "accuracy": 4,
+                "agility": 8,
+                "speed": 6
+              },
+              "averagePointRate": 0.5325,
+              "averageCostAdjustedPointRate": 0.028401639344262278,
+              "averageValueIndex": 1.0513709677419354
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Drunkard",
+              "cost": 900,
+              "stats": {
+                "hp": 32,
+                "damage": 6,
+                "defense": 6,
+                "accuracy": 4,
+                "agility": 3,
+                "speed": 3
+              },
+              "averagePointRate": 0.475,
+              "averageCostAdjustedPointRate": -0.01885245901639343,
+              "averageValueIndex": 0.9601666666666666
+            },
+            {
+              "race": "Orc",
+              "className": "Swamp Orc",
+              "cost": 930,
+              "stats": {
+                "hp": 24,
+                "damage": 12,
+                "defense": 3,
+                "accuracy": 3,
+                "agility": 4,
+                "speed": 3
+              },
+              "averagePointRate": 0.6575,
+              "averageCostAdjustedPointRate": 0.1534016393442623,
+              "averageValueIndex": 1.304758064516129
+            },
+            {
+              "race": "Human",
+              "className": "Human Peasant",
+              "cost": 900,
+              "stats": {
+                "hp": 24,
+                "damage": 5,
+                "defense": 4,
+                "accuracy": 7,
+                "agility": 4,
+                "speed": 4
+              },
+              "averagePointRate": 0.35250000000000004,
+              "averageCostAdjustedPointRate": -0.14135245901639343,
+              "averageValueIndex": 0.7140833333333334
+            },
+            {
+              "race": "Goblin",
+              "className": "Swamp Goblin",
+              "cost": 930,
+              "stats": {
+                "hp": 16,
+                "damage": 4,
+                "defense": 4,
+                "accuracy": 4,
+                "agility": 5,
+                "speed": 10
+              },
+              "averagePointRate": 0.4825,
+              "averageCostAdjustedPointRate": -0.021598360655737725,
+              "averageValueIndex": 0.9591129032258064
+            }
+          ]
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Wood Elf",
+              "cost": 1590,
+              "stats": {
+                "hp": 32,
+                "damage": 9,
+                "defense": 6,
+                "accuracy": 6,
+                "agility": 14,
+                "speed": 10
+              },
+              "averagePointRate": 0.6375,
+              "averageCostAdjustedPointRate": 0.1290979853479854,
+              "averageValueIndex": 1.2535849056603774
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Miner",
+              "cost": 1530,
+              "stats": {
+                "hp": 44,
+                "damage": 11,
+                "defense": 9,
+                "accuracy": 8,
+                "agility": 6,
+                "speed": 6
+              },
+              "averagePointRate": 0.5874999999999999,
+              "averageCostAdjustedPointRate": 0.09111743838685585,
+              "averageValueIndex": 1.1783333333333332
+            },
+            {
+              "race": "Orc",
+              "className": "Orc Bruiser",
+              "cost": 1530,
+              "stats": {
+                "hp": 44,
+                "damage": 18,
+                "defense": 6,
+                "accuracy": 6,
+                "agility": 6,
+                "speed": 4
+              },
+              "averagePointRate": 0.4600000000000001,
+              "averageCostAdjustedPointRate": -0.036382561613144127,
+              "averageValueIndex": 0.9273529411764707
+            },
+            {
+              "race": "Human",
+              "className": "Human Thug",
+              "cost": 1560,
+              "stats": {
+                "hp": 44,
+                "damage": 8,
+                "defense": 8,
+                "accuracy": 9,
+                "agility": 8,
+                "speed": 8
+              },
+              "averagePointRate": 0.4875,
+              "averageCostAdjustedPointRate": -0.01495030050855295,
+              "averageValueIndex": 0.9698557692307692
+            },
+            {
+              "race": "Goblin",
+              "className": "Tunnel Goblin",
+              "cost": 1530,
+              "stats": {
+                "hp": 16,
+                "damage": 6,
+                "defense": 4,
+                "accuracy": 7,
+                "agility": 10,
+                "speed": 20
+              },
+              "averagePointRate": 0.32749999999999996,
+              "averageCostAdjustedPointRate": -0.16888256161314416,
+              "averageValueIndex": 0.6615196078431372
+            }
+          ]
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Elf Scout",
+              "cost": 2400,
+              "stats": {
+                "hp": 44,
+                "damage": 15,
+                "defense": 9,
+                "accuracy": 10,
+                "agility": 20,
+                "speed": 15
+              },
+              "averagePointRate": 0.48750000000000004,
+              "averageCostAdjustedPointRate": -0.005852961272756821,
+              "averageValueIndex": 0.9950937499999999
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Fighter",
+              "cost": 2670,
+              "stats": {
+                "hp": 84,
+                "damage": 17,
+                "defense": 17,
+                "accuracy": 15,
+                "agility": 10,
+                "speed": 9
+              },
+              "averagePointRate": 0.75,
+              "averageCostAdjustedPointRate": 0.2233635614008917,
+              "averageValueIndex": 1.423876404494382
+            },
+            {
+              "race": "Orc",
+              "className": "Orc Thug",
+              "cost": 2370,
+              "stats": {
+                "hp": 64,
+                "damage": 34,
+                "defense": 8,
+                "accuracy": 7,
+                "agility": 7,
+                "speed": 7
+              },
+              "averagePointRate": 0.5175,
+              "averageCostAdjustedPointRate": 0.02807530323450133,
+              "averageValueIndex": 1.045126582278481
+            },
+            {
+              "race": "Human",
+              "className": "Human Fighter",
+              "cost": 2430,
+              "stats": {
+                "hp": 60,
+                "damage": 12,
+                "defense": 12,
+                "accuracy": 18,
+                "agility": 11,
+                "speed": 13
+              },
+              "averagePointRate": 0.375,
+              "averageCostAdjustedPointRate": -0.12223294208987939,
+              "averageValueIndex": 0.7485493827160494
+            },
+            {
+              "race": "Goblin",
+              "className": "Cave Goblin",
+              "cost": 2400,
+              "stats": {
+                "hp": 32,
+                "damage": 10,
+                "defense": 7,
+                "accuracy": 12,
+                "agility": 16,
+                "speed": 27
+              },
+              "averagePointRate": 0.37000000000000005,
+              "averageCostAdjustedPointRate": -0.1233529612727568,
+              "averageValueIndex": 0.7433749999999999
+            }
+          ]
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Elf Warrior",
+              "cost": 4110,
+              "stats": {
+                "hp": 76,
+                "damage": 20,
+                "defense": 14,
+                "accuracy": 19,
+                "agility": 41,
+                "speed": 24
+              },
+              "averagePointRate": 0.44000000000000006,
+              "averageCostAdjustedPointRate": -0.06125745592163501,
+              "averageValueIndex": 0.8836861313868614
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Defender",
+              "cost": 4470,
+              "stats": {
+                "hp": 156,
+                "damage": 32,
+                "defense": 28,
+                "accuracy": 22,
+                "agility": 14,
+                "speed": 14
+              },
+              "averagePointRate": 0.7975,
+              "averageCostAdjustedPointRate": 0.2700351333064098,
+              "averageValueIndex": 1.5085234899328859
+            },
+            {
+              "race": "Orc",
+              "className": "Orc Fighter",
+              "cost": 3930,
+              "stats": {
+                "hp": 108,
+                "damage": 52,
+                "defense": 12,
+                "accuracy": 12,
+                "agility": 15,
+                "speed": 13
+              },
+              "averagePointRate": 0.5225,
+              "averageCostAdjustedPointRate": 0.03522816114234023,
+              "averageValueIndex": 1.0570229007633587
+            },
+            {
+              "race": "Human",
+              "className": "Man At Arms",
+              "cost": 3990,
+              "stats": {
+                "hp": 104,
+                "damage": 20,
+                "defense": 19,
+                "accuracy": 26,
+                "agility": 22,
+                "speed": 20
+              },
+              "averagePointRate": 0.3825,
+              "averageCostAdjustedPointRate": -0.10950291926355754,
+              "averageValueIndex": 0.7701879699248121
+            },
+            {
+              "race": "Goblin",
+              "className": "Dark Goblin",
+              "cost": 3990,
+              "stats": {
+                "hp": 56,
+                "damage": 15,
+                "defense": 13,
+                "accuracy": 21,
+                "agility": 25,
+                "speed": 45
+              },
+              "averagePointRate": 0.3575,
+              "averageCostAdjustedPointRate": -0.13450291926355754,
+              "averageValueIndex": 0.7237593984962406
+            }
+          ]
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Rune Elf",
+              "cost": 6360,
+              "stats": {
+                "hp": 132,
+                "damage": 31,
+                "defense": 21,
+                "accuracy": 23,
+                "agility": 53,
+                "speed": 49
+              },
+              "averagePointRate": 0.4525,
+              "averageCostAdjustedPointRate": -0.03561755582659497,
+              "averageValueIndex": 0.9200117924528304
+            },
+            {
+              "race": "Dwarf",
+              "className": "Rune Dwarf",
+              "cost": 7770,
+              "stats": {
+                "hp": 264,
+                "damage": 51,
+                "defense": 52,
+                "accuracy": 38,
+                "agility": 25,
+                "speed": 27
+              },
+              "averagePointRate": 0.9225,
+              "averageCostAdjustedPointRate": 0.37202116366264626,
+              "averageValueIndex": 1.6756756756756757
+            },
+            {
+              "race": "Orc",
+              "className": "Orc Warrior",
+              "cost": 6330,
+              "stats": {
+                "hp": 168,
+                "damage": 82,
+                "defense": 23,
+                "accuracy": 20,
+                "agility": 20,
+                "speed": 24
+              },
+              "averagePointRate": 0.44,
+              "averageCostAdjustedPointRate": -0.04664302600472815,
+              "averageValueIndex": 0.8809478672985782
+            },
+            {
+              "race": "Human",
+              "className": "Human Knight",
+              "cost": 6330,
+              "stats": {
+                "hp": 168,
+                "damage": 33,
+                "defense": 30,
+                "accuracy": 41,
+                "agility": 33,
+                "speed": 32
+              },
+              "averagePointRate": 0.36,
+              "averageCostAdjustedPointRate": -0.12664302600472815,
+              "averageValueIndex": 0.7222156398104266
+            },
+            {
+              "race": "Goblin",
+              "className": "Rune Goblin",
+              "cost": 6360,
+              "stats": {
+                "hp": 88,
+                "damage": 23,
+                "defense": 20,
+                "accuracy": 30,
+                "agility": 44,
+                "speed": 73
+              },
+              "averagePointRate": 0.32499999999999996,
+              "averageCostAdjustedPointRate": -0.16311755582659504,
+              "averageValueIndex": 0.6494811320754716
+            }
+          ]
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Elf Ranger",
+              "cost": 9330,
+              "stats": {
+                "hp": 180,
+                "damage": 61,
+                "defense": 33,
+                "accuracy": 33,
+                "agility": 76,
+                "speed": 63
+              },
+              "averagePointRate": 0.6675000000000001,
+              "averageCostAdjustedPointRate": 0.1778275299854216,
+              "averageValueIndex": 1.372781350482315
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Lord",
+              "cost": 10800,
+              "stats": {
+                "hp": 380,
+                "damage": 73,
+                "defense": 73,
+                "accuracy": 51,
+                "agility": 35,
+                "speed": 33
+              },
+              "averagePointRate": 0.7275,
+              "averageCostAdjustedPointRate": 0.19218076374295162,
+              "averageValueIndex": 1.3597291666666667
+            },
+            {
+              "race": "Orc",
+              "className": "Black Orc",
+              "cost": 9330,
+              "stats": {
+                "hp": 252,
+                "damage": 124,
+                "defense": 30,
+                "accuracy": 30,
+                "agility": 32,
+                "speed": 32
+              },
+              "averagePointRate": 0.28,
+              "averageCostAdjustedPointRate": -0.20967247001457834,
+              "averageValueIndex": 0.5621704180064309
+            },
+            {
+              "race": "Human",
+              "className": "Human Noble",
+              "cost": 9390,
+              "stats": {
+                "hp": 236,
+                "damage": 48,
+                "defense": 49,
+                "accuracy": 63,
+                "agility": 47,
+                "speed": 47
+              },
+              "averagePointRate": 0.40249999999999997,
+              "averageCostAdjustedPointRate": -0.08917362378569682,
+              "averageValueIndex": 0.8071884984025559
+            },
+            {
+              "race": "Goblin",
+              "className": "Black Goblin",
+              "cost": 9450,
+              "stats": {
+                "hp": 124,
+                "damage": 34,
+                "defense": 30,
+                "accuracy": 49,
+                "agility": 65,
+                "speed": 106
+              },
+              "averagePointRate": 0.4225,
+              "averageCostAdjustedPointRate": -0.07116219992809805,
+              "averageValueIndex": 0.8446904761904763
+            }
+          ]
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "races": [
+            {
+              "race": "Elf",
+              "className": "Elf Lord",
+              "cost": 13770,
+              "stats": {
+                "hp": 288,
+                "damage": 75,
+                "defense": 44,
+                "accuracy": 44,
+                "agility": 98,
+                "speed": 126
+              },
+              "averagePointRate": 0.4025,
+              "averageCostAdjustedPointRate": -0.0773812446897877,
+              "averageValueIndex": 0.8385784313725491
+            },
+            {
+              "race": "Dwarf",
+              "className": "Dwarf Berserker",
+              "cost": 16800,
+              "stats": {
+                "hp": 564,
+                "damage": 110,
+                "defense": 114,
+                "accuracy": 85,
+                "agility": 53,
+                "speed": 57
+              },
+              "averagePointRate": 0.8300000000000001,
+              "averageCostAdjustedPointRate": 0.28813585165405453,
+              "averageValueIndex": 1.5360357142857142
+            },
+            {
+              "race": "Orc",
+              "className": "Orc Warlord",
+              "cost": 13770,
+              "stats": {
+                "hp": 364,
+                "damage": 187,
+                "defense": 43,
+                "accuracy": 44,
+                "agility": 47,
+                "speed": 47
+              },
+              "averagePointRate": 0.030000000000000002,
+              "averageCostAdjustedPointRate": -0.4498812446897877,
+              "averageValueIndex": 0.06250544662309368
+            },
+            {
+              "race": "Human",
+              "className": "Human Assassin",
+              "cost": 15450,
+              "stats": {
+                "hp": 396,
+                "damage": 80,
+                "defense": 75,
+                "accuracy": 105,
+                "agility": 80,
+                "speed": 76
+              },
+              "averagePointRate": 0.74,
+              "averageCostAdjustedPointRate": 0.22421262473817521,
+              "averageValueIndex": 1.4034368932038834
+            },
+            {
+              "race": "Goblin",
+              "className": "Goblin Lord",
+              "cost": 13890,
+              "stats": {
+                "hp": 188,
+                "damage": 50,
+                "defense": 44,
+                "accuracy": 67,
+                "agility": 93,
+                "speed": 162
+              },
+              "averagePointRate": 0.4975,
+              "averageCostAdjustedPointRate": 0.014914012987345654,
+              "averageValueIndex": 0.9923380129589634
+            }
+          ]
+        }
+      ],
+      "matchupRows": [
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Elf Slave",
+          "stats": {
+            "hp": 12,
+            "damage": 4,
+            "defense": 2,
+            "accuracy": 4,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.5,
+          "valueIndex": 2
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Slave",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 5,
+            "accuracy": 3,
+            "agility": 3,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.5,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Elf Slave",
+          "stats": {
+            "hp": 12,
+            "damage": 4,
+            "defense": 2,
+            "accuracy": 4,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.2,
+          "costAdjustedPointRate": -0.3,
+          "valueIndex": 0.4
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Wretched Orc",
+          "stats": {
+            "hp": 20,
+            "damage": 8,
+            "defense": 2,
+            "accuracy": 2,
+            "agility": 2,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.8,
+          "costAdjustedPointRate": 0.30000000000000004,
+          "valueIndex": 1.6
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Elf Slave",
+          "stats": {
+            "hp": 12,
+            "damage": 4,
+            "defense": 2,
+            "accuracy": 4,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 630,
+          "opponentCost": 720,
+          "expectedPointRateByCost": 0.4666666666666667,
+          "pointRate": 0.26,
+          "costAdjustedPointRate": -0.20666666666666667,
+          "valueIndex": 0.5571428571428572
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Wretch",
+          "stats": {
+            "hp": 20,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 5,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 720,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5333333333333333,
+          "pointRate": 0.74,
+          "costAdjustedPointRate": 0.20666666666666667,
+          "valueIndex": 1.3875
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Elf Slave",
+          "stats": {
+            "hp": 12,
+            "damage": 4,
+            "defense": 2,
+            "accuracy": 4,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 630,
+          "opponentCost": 660,
+          "expectedPointRateByCost": 0.4883720930232558,
+          "pointRate": 0.01,
+          "costAdjustedPointRate": -0.4783720930232558,
+          "valueIndex": 0.020476190476190478
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Scrawny Goblin",
+          "stats": {
+            "hp": 12,
+            "damage": 3,
+            "defense": 2,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 7
+          },
+          "cost": 660,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5116279069767442,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.4783720930232558,
+          "valueIndex": 1.9349999999999998
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Slave",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 5,
+            "accuracy": 3,
+            "agility": 3,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.21,
+          "costAdjustedPointRate": -0.29000000000000004,
+          "valueIndex": 0.42
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Wretched Orc",
+          "stats": {
+            "hp": 20,
+            "damage": 8,
+            "defense": 2,
+            "accuracy": 2,
+            "agility": 2,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.79,
+          "costAdjustedPointRate": 0.29000000000000004,
+          "valueIndex": 1.58
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Slave",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 5,
+            "accuracy": 3,
+            "agility": 3,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 720,
+          "expectedPointRateByCost": 0.4666666666666667,
+          "pointRate": 0.01,
+          "costAdjustedPointRate": -0.45666666666666667,
+          "valueIndex": 0.02142857142857143
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Wretch",
+          "stats": {
+            "hp": 20,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 5,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 720,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5333333333333333,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.45666666666666667,
+          "valueIndex": 1.85625
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Slave",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 5,
+            "accuracy": 3,
+            "agility": 3,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 660,
+          "expectedPointRateByCost": 0.4883720930232558,
+          "pointRate": 0.06,
+          "costAdjustedPointRate": -0.4283720930232558,
+          "valueIndex": 0.12285714285714286
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Scrawny Goblin",
+          "stats": {
+            "hp": 12,
+            "damage": 3,
+            "defense": 2,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 7
+          },
+          "cost": 660,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5116279069767442,
+          "pointRate": 0.94,
+          "costAdjustedPointRate": 0.42837209302325574,
+          "valueIndex": 1.8372727272727272
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Wretched Orc",
+          "stats": {
+            "hp": 20,
+            "damage": 8,
+            "defense": 2,
+            "accuracy": 2,
+            "agility": 2,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 720,
+          "expectedPointRateByCost": 0.4666666666666667,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.5233333333333333,
+          "valueIndex": 2.1214285714285714
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Wretch",
+          "stats": {
+            "hp": 20,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 5,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 720,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5333333333333333,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.5233333333333333,
+          "valueIndex": 0.018750000000000017
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Wretched Orc",
+          "stats": {
+            "hp": 20,
+            "damage": 8,
+            "defense": 2,
+            "accuracy": 2,
+            "agility": 2,
+            "speed": 2
+          },
+          "cost": 630,
+          "opponentCost": 660,
+          "expectedPointRateByCost": 0.4883720930232558,
+          "pointRate": 0.81,
+          "costAdjustedPointRate": 0.32162790697674426,
+          "valueIndex": 1.6585714285714288
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Scrawny Goblin",
+          "stats": {
+            "hp": 12,
+            "damage": 3,
+            "defense": 2,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 7
+          },
+          "cost": 660,
+          "opponentCost": 630,
+          "expectedPointRateByCost": 0.5116279069767442,
+          "pointRate": 0.18999999999999995,
+          "costAdjustedPointRate": -0.32162790697674426,
+          "valueIndex": 0.37136363636363623
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Wretch",
+          "stats": {
+            "hp": 20,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 5,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 720,
+          "opponentCost": 660,
+          "expectedPointRateByCost": 0.5217391304347826,
+          "pointRate": 0.96,
+          "costAdjustedPointRate": 0.43826086956521737,
+          "valueIndex": 1.84
+        },
+        {
+          "bucket": "1/1/1/1/1",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Scrawny Goblin",
+          "stats": {
+            "hp": 12,
+            "damage": 3,
+            "defense": 2,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 7
+          },
+          "cost": 660,
+          "opponentCost": 720,
+          "expectedPointRateByCost": 0.4782608695652174,
+          "pointRate": 0.040000000000000036,
+          "costAdjustedPointRate": -0.43826086956521737,
+          "valueIndex": 0.0836363636363637
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Minor Elf",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 3,
+            "accuracy": 4,
+            "agility": 8,
+            "speed": 6
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.48180327868852457,
+          "valueIndex": 1.9480645161290322
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Drunkard",
+          "stats": {
+            "hp": 32,
+            "damage": 6,
+            "defense": 6,
+            "accuracy": 4,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.48180327868852457,
+          "valueIndex": 0.020333333333333353
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Minor Elf",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 3,
+            "accuracy": 4,
+            "agility": 8,
+            "speed": 6
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.4,
+          "costAdjustedPointRate": -0.09999999999999998,
+          "valueIndex": 0.8
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Swamp Orc",
+          "stats": {
+            "hp": 24,
+            "damage": 12,
+            "defense": 3,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 3
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.6,
+          "costAdjustedPointRate": 0.09999999999999998,
+          "valueIndex": 1.2
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Minor Elf",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 3,
+            "accuracy": 4,
+            "agility": 8,
+            "speed": 6
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 0.7,
+          "costAdjustedPointRate": 0.19180327868852454,
+          "valueIndex": 1.3774193548387095
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Peasant",
+          "stats": {
+            "hp": 24,
+            "damage": 5,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0.30000000000000004,
+          "costAdjustedPointRate": -0.19180327868852454,
+          "valueIndex": 0.6100000000000001
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Minor Elf",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 3,
+            "accuracy": 4,
+            "agility": 8,
+            "speed": 6
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.04,
+          "costAdjustedPointRate": -0.46,
+          "valueIndex": 0.08
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Swamp Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 4,
+            "agility": 5,
+            "speed": 10
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.96,
+          "costAdjustedPointRate": 0.45999999999999996,
+          "valueIndex": 1.92
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Drunkard",
+          "stats": {
+            "hp": 32,
+            "damage": 6,
+            "defense": 6,
+            "accuracy": 4,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0.73,
+          "costAdjustedPointRate": 0.2381967213114754,
+          "valueIndex": 1.4843333333333333
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Swamp Orc",
+          "stats": {
+            "hp": 24,
+            "damage": 12,
+            "defense": 3,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 3
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 0.27,
+          "costAdjustedPointRate": -0.2381967213114754,
+          "valueIndex": 0.5312903225806452
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Drunkard",
+          "stats": {
+            "hp": 32,
+            "damage": 6,
+            "defense": 6,
+            "accuracy": 4,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 900,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.68,
+          "costAdjustedPointRate": 0.18000000000000005,
+          "valueIndex": 1.36
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Peasant",
+          "stats": {
+            "hp": 24,
+            "damage": 5,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 900,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.31999999999999995,
+          "costAdjustedPointRate": -0.18000000000000005,
+          "valueIndex": 0.6399999999999999
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Drunkard",
+          "stats": {
+            "hp": 32,
+            "damage": 6,
+            "defense": 6,
+            "accuracy": 4,
+            "agility": 3,
+            "speed": 3
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0.48,
+          "costAdjustedPointRate": -0.011803278688524599,
+          "valueIndex": 0.976
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Swamp Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 4,
+            "agility": 5,
+            "speed": 10
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 0.52,
+          "costAdjustedPointRate": 0.011803278688524599,
+          "valueIndex": 1.0232258064516129
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Swamp Orc",
+          "stats": {
+            "hp": 24,
+            "damage": 12,
+            "defense": 3,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 3
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.4918032786885246,
+          "valueIndex": 1.967741935483871
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Peasant",
+          "stats": {
+            "hp": 24,
+            "damage": 5,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.4918032786885246,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Swamp Orc",
+          "stats": {
+            "hp": 24,
+            "damage": 12,
+            "defense": 3,
+            "accuracy": 3,
+            "agility": 4,
+            "speed": 3
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.76,
+          "costAdjustedPointRate": 0.26,
+          "valueIndex": 1.52
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Swamp Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 4,
+            "agility": 5,
+            "speed": 10
+          },
+          "cost": 930,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.24,
+          "costAdjustedPointRate": -0.26,
+          "valueIndex": 0.48
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Peasant",
+          "stats": {
+            "hp": 24,
+            "damage": 5,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 4,
+            "speed": 4
+          },
+          "cost": 900,
+          "opponentCost": 930,
+          "expectedPointRateByCost": 0.4918032786885246,
+          "pointRate": 0.79,
+          "costAdjustedPointRate": 0.29819672131147545,
+          "valueIndex": 1.6063333333333334
+        },
+        {
+          "bucket": "2/2/2/2/2",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Swamp Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 4,
+            "defense": 4,
+            "accuracy": 4,
+            "agility": 5,
+            "speed": 10
+          },
+          "cost": 930,
+          "opponentCost": 900,
+          "expectedPointRateByCost": 0.5081967213114754,
+          "pointRate": 0.20999999999999996,
+          "costAdjustedPointRate": -0.29819672131147545,
+          "valueIndex": 0.41322580645161283
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Wood Elf",
+          "stats": {
+            "hp": 32,
+            "damage": 9,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 14,
+            "speed": 10
+          },
+          "cost": 1590,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5096153846153846,
+          "pointRate": 0.95,
+          "costAdjustedPointRate": 0.4403846153846154,
+          "valueIndex": 1.8641509433962264
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Miner",
+          "stats": {
+            "hp": 44,
+            "damage": 11,
+            "defense": 9,
+            "accuracy": 8,
+            "agility": 6,
+            "speed": 6
+          },
+          "cost": 1530,
+          "opponentCost": 1590,
+          "expectedPointRateByCost": 0.4903846153846154,
+          "pointRate": 0.050000000000000044,
+          "costAdjustedPointRate": -0.4403846153846154,
+          "valueIndex": 0.10196078431372557
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Wood Elf",
+          "stats": {
+            "hp": 32,
+            "damage": 9,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 14,
+            "speed": 10
+          },
+          "cost": 1590,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5096153846153846,
+          "pointRate": 0.7,
+          "costAdjustedPointRate": 0.19038461538461537,
+          "valueIndex": 1.3735849056603773
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Orc Bruiser",
+          "stats": {
+            "hp": 44,
+            "damage": 18,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 6,
+            "speed": 4
+          },
+          "cost": 1530,
+          "opponentCost": 1590,
+          "expectedPointRateByCost": 0.4903846153846154,
+          "pointRate": 0.30000000000000004,
+          "costAdjustedPointRate": -0.19038461538461537,
+          "valueIndex": 0.611764705882353
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Wood Elf",
+          "stats": {
+            "hp": 32,
+            "damage": 9,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 14,
+            "speed": 10
+          },
+          "cost": 1590,
+          "opponentCost": 1560,
+          "expectedPointRateByCost": 0.5047619047619047,
+          "pointRate": 0.56,
+          "costAdjustedPointRate": 0.05523809523809531,
+          "valueIndex": 1.1094339622641511
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Thug",
+          "stats": {
+            "hp": 44,
+            "damage": 8,
+            "defense": 8,
+            "accuracy": 9,
+            "agility": 8,
+            "speed": 8
+          },
+          "cost": 1560,
+          "opponentCost": 1590,
+          "expectedPointRateByCost": 0.49523809523809526,
+          "pointRate": 0.43999999999999995,
+          "costAdjustedPointRate": -0.05523809523809531,
+          "valueIndex": 0.8884615384615383
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Wood Elf",
+          "stats": {
+            "hp": 32,
+            "damage": 9,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 14,
+            "speed": 10
+          },
+          "cost": 1590,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5096153846153846,
+          "pointRate": 0.34,
+          "costAdjustedPointRate": -0.16961538461538456,
+          "valueIndex": 0.6671698113207548
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Tunnel Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 10,
+            "speed": 20
+          },
+          "cost": 1530,
+          "opponentCost": 1590,
+          "expectedPointRateByCost": 0.4903846153846154,
+          "pointRate": 0.6599999999999999,
+          "costAdjustedPointRate": 0.1696153846153845,
+          "valueIndex": 1.3458823529411763
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Miner",
+          "stats": {
+            "hp": 44,
+            "damage": 11,
+            "defense": 9,
+            "accuracy": 8,
+            "agility": 6,
+            "speed": 6
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.94,
+          "costAdjustedPointRate": 0.43999999999999995,
+          "valueIndex": 1.88
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Orc Bruiser",
+          "stats": {
+            "hp": 44,
+            "damage": 18,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 6,
+            "speed": 4
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.06000000000000005,
+          "costAdjustedPointRate": -0.43999999999999995,
+          "valueIndex": 0.1200000000000001
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Miner",
+          "stats": {
+            "hp": 44,
+            "damage": 11,
+            "defense": 9,
+            "accuracy": 8,
+            "agility": 6,
+            "speed": 6
+          },
+          "cost": 1530,
+          "opponentCost": 1560,
+          "expectedPointRateByCost": 0.49514563106796117,
+          "pointRate": 0.58,
+          "costAdjustedPointRate": 0.08485436893203879,
+          "valueIndex": 1.1713725490196079
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Thug",
+          "stats": {
+            "hp": 44,
+            "damage": 8,
+            "defense": 8,
+            "accuracy": 9,
+            "agility": 8,
+            "speed": 8
+          },
+          "cost": 1560,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5048543689320388,
+          "pointRate": 0.42000000000000004,
+          "costAdjustedPointRate": -0.08485436893203879,
+          "valueIndex": 0.831923076923077
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Miner",
+          "stats": {
+            "hp": 44,
+            "damage": 11,
+            "defense": 9,
+            "accuracy": 8,
+            "agility": 6,
+            "speed": 6
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.78,
+          "costAdjustedPointRate": 0.28,
+          "valueIndex": 1.56
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Tunnel Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 10,
+            "speed": 20
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.21999999999999997,
+          "costAdjustedPointRate": -0.28,
+          "valueIndex": 0.43999999999999995
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Orc Bruiser",
+          "stats": {
+            "hp": 44,
+            "damage": 18,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 6,
+            "speed": 4
+          },
+          "cost": 1530,
+          "opponentCost": 1560,
+          "expectedPointRateByCost": 0.49514563106796117,
+          "pointRate": 0.9,
+          "costAdjustedPointRate": 0.40485436893203886,
+          "valueIndex": 1.8176470588235294
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Thug",
+          "stats": {
+            "hp": 44,
+            "damage": 8,
+            "defense": 8,
+            "accuracy": 9,
+            "agility": 8,
+            "speed": 8
+          },
+          "cost": 1560,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5048543689320388,
+          "pointRate": 0.09999999999999998,
+          "costAdjustedPointRate": -0.40485436893203886,
+          "valueIndex": 0.19807692307692304
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Orc Bruiser",
+          "stats": {
+            "hp": 44,
+            "damage": 18,
+            "defense": 6,
+            "accuracy": 6,
+            "agility": 6,
+            "speed": 4
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.58,
+          "costAdjustedPointRate": 0.07999999999999996,
+          "valueIndex": 1.16
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Tunnel Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 10,
+            "speed": 20
+          },
+          "cost": 1530,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.42000000000000004,
+          "costAdjustedPointRate": -0.07999999999999996,
+          "valueIndex": 0.8400000000000001
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Thug",
+          "stats": {
+            "hp": 44,
+            "damage": 8,
+            "defense": 8,
+            "accuracy": 9,
+            "agility": 8,
+            "speed": 8
+          },
+          "cost": 1560,
+          "opponentCost": 1530,
+          "expectedPointRateByCost": 0.5048543689320388,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.48514563106796116,
+          "valueIndex": 1.9609615384615384
+        },
+        {
+          "bucket": "4/4/4/4/4",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Tunnel Goblin",
+          "stats": {
+            "hp": 16,
+            "damage": 6,
+            "defense": 4,
+            "accuracy": 7,
+            "agility": 10,
+            "speed": 20
+          },
+          "cost": 1530,
+          "opponentCost": 1560,
+          "expectedPointRateByCost": 0.49514563106796117,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.48514563106796116,
+          "valueIndex": 0.020196078431372565
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Elf Scout",
+          "stats": {
+            "hp": 44,
+            "damage": 15,
+            "defense": 9,
+            "accuracy": 10,
+            "agility": 20,
+            "speed": 15
+          },
+          "cost": 2400,
+          "opponentCost": 2670,
+          "expectedPointRateByCost": 0.47337278106508873,
+          "pointRate": 0.7,
+          "costAdjustedPointRate": 0.22662721893491122,
+          "valueIndex": 1.47875
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Fighter",
+          "stats": {
+            "hp": 84,
+            "damage": 17,
+            "defense": 17,
+            "accuracy": 15,
+            "agility": 10,
+            "speed": 9
+          },
+          "cost": 2670,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5266272189349113,
+          "pointRate": 0.30000000000000004,
+          "costAdjustedPointRate": -0.22662721893491122,
+          "valueIndex": 0.5696629213483146
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Elf Scout",
+          "stats": {
+            "hp": 44,
+            "damage": 15,
+            "defense": 9,
+            "accuracy": 10,
+            "agility": 20,
+            "speed": 15
+          },
+          "cost": 2400,
+          "opponentCost": 2370,
+          "expectedPointRateByCost": 0.5031446540880503,
+          "pointRate": 0.49,
+          "costAdjustedPointRate": -0.013144654088050323,
+          "valueIndex": 0.9738749999999999
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Orc Thug",
+          "stats": {
+            "hp": 64,
+            "damage": 34,
+            "defense": 8,
+            "accuracy": 7,
+            "agility": 7,
+            "speed": 7
+          },
+          "cost": 2370,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.4968553459119497,
+          "pointRate": 0.51,
+          "costAdjustedPointRate": 0.013144654088050323,
+          "valueIndex": 1.0264556962025317
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Elf Scout",
+          "stats": {
+            "hp": 44,
+            "damage": 15,
+            "defense": 9,
+            "accuracy": 10,
+            "agility": 20,
+            "speed": 15
+          },
+          "cost": 2400,
+          "opponentCost": 2430,
+          "expectedPointRateByCost": 0.4968944099378882,
+          "pointRate": 0.62,
+          "costAdjustedPointRate": 0.1231055900621118,
+          "valueIndex": 1.24775
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Fighter",
+          "stats": {
+            "hp": 60,
+            "damage": 12,
+            "defense": 12,
+            "accuracy": 18,
+            "agility": 11,
+            "speed": 13
+          },
+          "cost": 2430,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5031055900621118,
+          "pointRate": 0.38,
+          "costAdjustedPointRate": -0.12310559006211175,
+          "valueIndex": 0.7553086419753087
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Elf Scout",
+          "stats": {
+            "hp": 44,
+            "damage": 15,
+            "defense": 9,
+            "accuracy": 10,
+            "agility": 20,
+            "speed": 15
+          },
+          "cost": 2400,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.14,
+          "costAdjustedPointRate": -0.36,
+          "valueIndex": 0.28
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Cave Goblin",
+          "stats": {
+            "hp": 32,
+            "damage": 10,
+            "defense": 7,
+            "accuracy": 12,
+            "agility": 16,
+            "speed": 27
+          },
+          "cost": 2400,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.86,
+          "costAdjustedPointRate": 0.36,
+          "valueIndex": 1.72
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Fighter",
+          "stats": {
+            "hp": 84,
+            "damage": 17,
+            "defense": 17,
+            "accuracy": 15,
+            "agility": 10,
+            "speed": 9
+          },
+          "cost": 2670,
+          "opponentCost": 2370,
+          "expectedPointRateByCost": 0.5297619047619048,
+          "pointRate": 0.98,
+          "costAdjustedPointRate": 0.4502380952380952,
+          "valueIndex": 1.8498876404494382
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Orc Thug",
+          "stats": {
+            "hp": 64,
+            "damage": 34,
+            "defense": 8,
+            "accuracy": 7,
+            "agility": 7,
+            "speed": 7
+          },
+          "cost": 2370,
+          "opponentCost": 2670,
+          "expectedPointRateByCost": 0.47023809523809523,
+          "pointRate": 0.020000000000000018,
+          "costAdjustedPointRate": -0.4502380952380952,
+          "valueIndex": 0.04253164556962029
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Fighter",
+          "stats": {
+            "hp": 84,
+            "damage": 17,
+            "defense": 17,
+            "accuracy": 15,
+            "agility": 10,
+            "speed": 9
+          },
+          "cost": 2670,
+          "opponentCost": 2430,
+          "expectedPointRateByCost": 0.5235294117647059,
+          "pointRate": 0.88,
+          "costAdjustedPointRate": 0.3564705882352941,
+          "valueIndex": 1.6808988764044943
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Fighter",
+          "stats": {
+            "hp": 60,
+            "damage": 12,
+            "defense": 12,
+            "accuracy": 18,
+            "agility": 11,
+            "speed": 13
+          },
+          "cost": 2430,
+          "opponentCost": 2670,
+          "expectedPointRateByCost": 0.4764705882352941,
+          "pointRate": 0.12,
+          "costAdjustedPointRate": -0.3564705882352941,
+          "valueIndex": 0.2518518518518519
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Fighter",
+          "stats": {
+            "hp": 84,
+            "damage": 17,
+            "defense": 17,
+            "accuracy": 15,
+            "agility": 10,
+            "speed": 9
+          },
+          "cost": 2670,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5266272189349113,
+          "pointRate": 0.84,
+          "costAdjustedPointRate": 0.3133727810650887,
+          "valueIndex": 1.5950561797752807
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Cave Goblin",
+          "stats": {
+            "hp": 32,
+            "damage": 10,
+            "defense": 7,
+            "accuracy": 12,
+            "agility": 16,
+            "speed": 27
+          },
+          "cost": 2400,
+          "opponentCost": 2670,
+          "expectedPointRateByCost": 0.47337278106508873,
+          "pointRate": 0.16000000000000003,
+          "costAdjustedPointRate": -0.3133727810650887,
+          "valueIndex": 0.3380000000000001
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Orc Thug",
+          "stats": {
+            "hp": 64,
+            "damage": 34,
+            "defense": 8,
+            "accuracy": 7,
+            "agility": 7,
+            "speed": 7
+          },
+          "cost": 2370,
+          "opponentCost": 2430,
+          "expectedPointRateByCost": 0.49375,
+          "pointRate": 0.95,
+          "costAdjustedPointRate": 0.45624999999999993,
+          "valueIndex": 1.9240506329113922
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Fighter",
+          "stats": {
+            "hp": 60,
+            "damage": 12,
+            "defense": 12,
+            "accuracy": 18,
+            "agility": 11,
+            "speed": 13
+          },
+          "cost": 2430,
+          "opponentCost": 2370,
+          "expectedPointRateByCost": 0.50625,
+          "pointRate": 0.050000000000000044,
+          "costAdjustedPointRate": -0.45624999999999993,
+          "valueIndex": 0.09876543209876552
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Orc Thug",
+          "stats": {
+            "hp": 64,
+            "damage": 34,
+            "defense": 8,
+            "accuracy": 7,
+            "agility": 7,
+            "speed": 7
+          },
+          "cost": 2370,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.4968553459119497,
+          "pointRate": 0.59,
+          "costAdjustedPointRate": 0.09314465408805028,
+          "valueIndex": 1.1874683544303797
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Cave Goblin",
+          "stats": {
+            "hp": 32,
+            "damage": 10,
+            "defense": 7,
+            "accuracy": 12,
+            "agility": 16,
+            "speed": 27
+          },
+          "cost": 2400,
+          "opponentCost": 2370,
+          "expectedPointRateByCost": 0.5031446540880503,
+          "pointRate": 0.41000000000000003,
+          "costAdjustedPointRate": -0.09314465408805028,
+          "valueIndex": 0.814875
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Fighter",
+          "stats": {
+            "hp": 60,
+            "damage": 12,
+            "defense": 12,
+            "accuracy": 18,
+            "agility": 11,
+            "speed": 13
+          },
+          "cost": 2430,
+          "opponentCost": 2400,
+          "expectedPointRateByCost": 0.5031055900621118,
+          "pointRate": 0.95,
+          "costAdjustedPointRate": 0.4468944099378882,
+          "valueIndex": 1.8882716049382717
+        },
+        {
+          "bucket": "7/8/7/7/7",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Cave Goblin",
+          "stats": {
+            "hp": 32,
+            "damage": 10,
+            "defense": 7,
+            "accuracy": 12,
+            "agility": 16,
+            "speed": 27
+          },
+          "cost": 2400,
+          "opponentCost": 2430,
+          "expectedPointRateByCost": 0.49689440993788825,
+          "pointRate": 0.050000000000000044,
+          "costAdjustedPointRate": -0.4468944099378882,
+          "valueIndex": 0.10062500000000008
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Elf Warrior",
+          "stats": {
+            "hp": 76,
+            "damage": 20,
+            "defense": 14,
+            "accuracy": 19,
+            "agility": 41,
+            "speed": 24
+          },
+          "cost": 4110,
+          "opponentCost": 4470,
+          "expectedPointRateByCost": 0.479020979020979,
+          "pointRate": 0.63,
+          "costAdjustedPointRate": 0.150979020979021,
+          "valueIndex": 1.315182481751825
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Defender",
+          "stats": {
+            "hp": 156,
+            "damage": 32,
+            "defense": 28,
+            "accuracy": 22,
+            "agility": 14,
+            "speed": 14
+          },
+          "cost": 4470,
+          "opponentCost": 4110,
+          "expectedPointRateByCost": 0.520979020979021,
+          "pointRate": 0.37,
+          "costAdjustedPointRate": -0.15097902097902105,
+          "valueIndex": 0.7102013422818791
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Elf Warrior",
+          "stats": {
+            "hp": 76,
+            "damage": 20,
+            "defense": 14,
+            "accuracy": 19,
+            "agility": 41,
+            "speed": 24
+          },
+          "cost": 4110,
+          "opponentCost": 3930,
+          "expectedPointRateByCost": 0.5111940298507462,
+          "pointRate": 0.51,
+          "costAdjustedPointRate": -0.0011940298507462366,
+          "valueIndex": 0.9976642335766424
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Orc Fighter",
+          "stats": {
+            "hp": 108,
+            "damage": 52,
+            "defense": 12,
+            "accuracy": 12,
+            "agility": 15,
+            "speed": 13
+          },
+          "cost": 3930,
+          "opponentCost": 4110,
+          "expectedPointRateByCost": 0.48880597014925375,
+          "pointRate": 0.49,
+          "costAdjustedPointRate": 0.0011940298507462366,
+          "valueIndex": 1.002442748091603
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Elf Warrior",
+          "stats": {
+            "hp": 76,
+            "damage": 20,
+            "defense": 14,
+            "accuracy": 19,
+            "agility": 41,
+            "speed": 24
+          },
+          "cost": 4110,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5074074074074074,
+          "pointRate": 0.54,
+          "costAdjustedPointRate": 0.03259259259259262,
+          "valueIndex": 1.0642335766423359
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Man At Arms",
+          "stats": {
+            "hp": 104,
+            "damage": 20,
+            "defense": 19,
+            "accuracy": 26,
+            "agility": 22,
+            "speed": 20
+          },
+          "cost": 3990,
+          "opponentCost": 4110,
+          "expectedPointRateByCost": 0.4925925925925926,
+          "pointRate": 0.45999999999999996,
+          "costAdjustedPointRate": -0.03259259259259262,
+          "valueIndex": 0.9338345864661654
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Elf Warrior",
+          "stats": {
+            "hp": 76,
+            "damage": 20,
+            "defense": 14,
+            "accuracy": 19,
+            "agility": 41,
+            "speed": 24
+          },
+          "cost": 4110,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5074074074074074,
+          "pointRate": 0.08,
+          "costAdjustedPointRate": -0.4274074074074074,
+          "valueIndex": 0.15766423357664233
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Dark Goblin",
+          "stats": {
+            "hp": 56,
+            "damage": 15,
+            "defense": 13,
+            "accuracy": 21,
+            "agility": 25,
+            "speed": 45
+          },
+          "cost": 3990,
+          "opponentCost": 4110,
+          "expectedPointRateByCost": 0.4925925925925926,
+          "pointRate": 0.92,
+          "costAdjustedPointRate": 0.42740740740740746,
+          "valueIndex": 1.867669172932331
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Defender",
+          "stats": {
+            "hp": 156,
+            "damage": 32,
+            "defense": 28,
+            "accuracy": 22,
+            "agility": 14,
+            "speed": 14
+          },
+          "cost": 4470,
+          "opponentCost": 3930,
+          "expectedPointRateByCost": 0.5321428571428571,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.45785714285714285,
+          "valueIndex": 1.8604026845637585
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Orc Fighter",
+          "stats": {
+            "hp": 108,
+            "damage": 52,
+            "defense": 12,
+            "accuracy": 12,
+            "agility": 15,
+            "speed": 13
+          },
+          "cost": 3930,
+          "opponentCost": 4470,
+          "expectedPointRateByCost": 0.46785714285714286,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.45785714285714285,
+          "valueIndex": 0.021374045801526735
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Defender",
+          "stats": {
+            "hp": 156,
+            "damage": 32,
+            "defense": 28,
+            "accuracy": 22,
+            "agility": 14,
+            "speed": 14
+          },
+          "cost": 4470,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5283687943262412,
+          "pointRate": 0.94,
+          "costAdjustedPointRate": 0.41163120567375877,
+          "valueIndex": 1.7790604026845636
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Man At Arms",
+          "stats": {
+            "hp": 104,
+            "damage": 20,
+            "defense": 19,
+            "accuracy": 26,
+            "agility": 22,
+            "speed": 20
+          },
+          "cost": 3990,
+          "opponentCost": 4470,
+          "expectedPointRateByCost": 0.4716312056737588,
+          "pointRate": 0.06000000000000005,
+          "costAdjustedPointRate": -0.41163120567375877,
+          "valueIndex": 0.1272180451127821
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Defender",
+          "stats": {
+            "hp": 156,
+            "damage": 32,
+            "defense": 28,
+            "accuracy": 22,
+            "agility": 14,
+            "speed": 14
+          },
+          "cost": 4470,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5283687943262412,
+          "pointRate": 0.89,
+          "costAdjustedPointRate": 0.36163120567375884,
+          "valueIndex": 1.6844295302013421
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Dark Goblin",
+          "stats": {
+            "hp": 56,
+            "damage": 15,
+            "defense": 13,
+            "accuracy": 21,
+            "agility": 25,
+            "speed": 45
+          },
+          "cost": 3990,
+          "opponentCost": 4470,
+          "expectedPointRateByCost": 0.4716312056737588,
+          "pointRate": 0.10999999999999999,
+          "costAdjustedPointRate": -0.36163120567375884,
+          "valueIndex": 0.2332330827067669
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Orc Fighter",
+          "stats": {
+            "hp": 108,
+            "damage": 52,
+            "defense": 12,
+            "accuracy": 12,
+            "agility": 15,
+            "speed": 13
+          },
+          "cost": 3930,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.4962121212121212,
+          "pointRate": 0.98,
+          "costAdjustedPointRate": 0.48378787878787877,
+          "valueIndex": 1.9749618320610687
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Man At Arms",
+          "stats": {
+            "hp": 104,
+            "damage": 20,
+            "defense": 19,
+            "accuracy": 26,
+            "agility": 22,
+            "speed": 20
+          },
+          "cost": 3990,
+          "opponentCost": 3930,
+          "expectedPointRateByCost": 0.5037878787878788,
+          "pointRate": 0.020000000000000018,
+          "costAdjustedPointRate": -0.48378787878787877,
+          "valueIndex": 0.03969924812030079
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Orc Fighter",
+          "stats": {
+            "hp": 108,
+            "damage": 52,
+            "defense": 12,
+            "accuracy": 12,
+            "agility": 15,
+            "speed": 13
+          },
+          "cost": 3930,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.4962121212121212,
+          "pointRate": 0.61,
+          "costAdjustedPointRate": 0.11378787878787877,
+          "valueIndex": 1.2293129770992366
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Dark Goblin",
+          "stats": {
+            "hp": 56,
+            "damage": 15,
+            "defense": 13,
+            "accuracy": 21,
+            "agility": 25,
+            "speed": 45
+          },
+          "cost": 3990,
+          "opponentCost": 3930,
+          "expectedPointRateByCost": 0.5037878787878788,
+          "pointRate": 0.39,
+          "costAdjustedPointRate": -0.11378787878787877,
+          "valueIndex": 0.7741353383458647
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Man At Arms",
+          "stats": {
+            "hp": 104,
+            "damage": 20,
+            "defense": 19,
+            "accuracy": 26,
+            "agility": 22,
+            "speed": 20
+          },
+          "cost": 3990,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.49,
+          "valueIndex": 1.98
+        },
+        {
+          "bucket": "12/14/12/12/12",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Dark Goblin",
+          "stats": {
+            "hp": 56,
+            "damage": 15,
+            "defense": 13,
+            "accuracy": 21,
+            "agility": 25,
+            "speed": 45
+          },
+          "cost": 3990,
+          "opponentCost": 3990,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.49,
+          "valueIndex": 0.020000000000000018
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Rune Elf",
+          "stats": {
+            "hp": 132,
+            "damage": 31,
+            "defense": 21,
+            "accuracy": 23,
+            "agility": 53,
+            "speed": 49
+          },
+          "cost": 6360,
+          "opponentCost": 7770,
+          "expectedPointRateByCost": 0.45010615711252655,
+          "pointRate": 0.3,
+          "costAdjustedPointRate": -0.15010615711252656,
+          "valueIndex": 0.6665094339622641
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Rune Dwarf",
+          "stats": {
+            "hp": 264,
+            "damage": 51,
+            "defense": 52,
+            "accuracy": 38,
+            "agility": 25,
+            "speed": 27
+          },
+          "cost": 7770,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.5498938428874734,
+          "pointRate": 0.7,
+          "costAdjustedPointRate": 0.1501061571125265,
+          "valueIndex": 1.2729729729729728
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Rune Elf",
+          "stats": {
+            "hp": 132,
+            "damage": 31,
+            "defense": 21,
+            "accuracy": 23,
+            "agility": 53,
+            "speed": 49
+          },
+          "cost": 6360,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5011820330969267,
+          "pointRate": 0.76,
+          "costAdjustedPointRate": 0.25881796690307335,
+          "valueIndex": 1.5164150943396228
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Orc Warrior",
+          "stats": {
+            "hp": 168,
+            "damage": 82,
+            "defense": 23,
+            "accuracy": 20,
+            "agility": 20,
+            "speed": 24
+          },
+          "cost": 6330,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.49881796690307334,
+          "pointRate": 0.24,
+          "costAdjustedPointRate": -0.25881796690307335,
+          "valueIndex": 0.4811374407582938
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Rune Elf",
+          "stats": {
+            "hp": 132,
+            "damage": 31,
+            "defense": 21,
+            "accuracy": 23,
+            "agility": 53,
+            "speed": 49
+          },
+          "cost": 6360,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5011820330969267,
+          "pointRate": 0.61,
+          "costAdjustedPointRate": 0.10881796690307333,
+          "valueIndex": 1.217122641509434
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Knight",
+          "stats": {
+            "hp": 168,
+            "damage": 33,
+            "defense": 30,
+            "accuracy": 41,
+            "agility": 33,
+            "speed": 32
+          },
+          "cost": 6330,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.49881796690307334,
+          "pointRate": 0.39,
+          "costAdjustedPointRate": -0.10881796690307333,
+          "valueIndex": 0.7818483412322275
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Rune Elf",
+          "stats": {
+            "hp": 132,
+            "damage": 31,
+            "defense": 21,
+            "accuracy": 23,
+            "agility": 53,
+            "speed": 49
+          },
+          "cost": 6360,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.14,
+          "costAdjustedPointRate": -0.36,
+          "valueIndex": 0.28
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Rune Goblin",
+          "stats": {
+            "hp": 88,
+            "damage": 23,
+            "defense": 20,
+            "accuracy": 30,
+            "agility": 44,
+            "speed": 73
+          },
+          "cost": 6360,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.86,
+          "costAdjustedPointRate": 0.36,
+          "valueIndex": 1.72
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Rune Dwarf",
+          "stats": {
+            "hp": 264,
+            "damage": 51,
+            "defense": 52,
+            "accuracy": 38,
+            "agility": 25,
+            "speed": 27
+          },
+          "cost": 7770,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.551063829787234,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.448936170212766,
+          "valueIndex": 1.8146718146718148
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Orc Warrior",
+          "stats": {
+            "hp": 168,
+            "damage": 82,
+            "defense": 23,
+            "accuracy": 20,
+            "agility": 20,
+            "speed": 24
+          },
+          "cost": 6330,
+          "opponentCost": 7770,
+          "expectedPointRateByCost": 0.448936170212766,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.448936170212766,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Rune Dwarf",
+          "stats": {
+            "hp": 264,
+            "damage": 51,
+            "defense": 52,
+            "accuracy": 38,
+            "agility": 25,
+            "speed": 27
+          },
+          "cost": 7770,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.551063829787234,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.438936170212766,
+          "valueIndex": 1.7965250965250967
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Knight",
+          "stats": {
+            "hp": 168,
+            "damage": 33,
+            "defense": 30,
+            "accuracy": 41,
+            "agility": 33,
+            "speed": 32
+          },
+          "cost": 6330,
+          "opponentCost": 7770,
+          "expectedPointRateByCost": 0.448936170212766,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.438936170212766,
+          "valueIndex": 0.022274881516587696
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Rune Dwarf",
+          "stats": {
+            "hp": 264,
+            "damage": 51,
+            "defense": 52,
+            "accuracy": 38,
+            "agility": 25,
+            "speed": 27
+          },
+          "cost": 7770,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.5498938428874734,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.45010615711252655,
+          "valueIndex": 1.8185328185328187
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Rune Goblin",
+          "stats": {
+            "hp": 88,
+            "damage": 23,
+            "defense": 20,
+            "accuracy": 30,
+            "agility": 44,
+            "speed": 73
+          },
+          "cost": 6360,
+          "opponentCost": 7770,
+          "expectedPointRateByCost": 0.45010615711252655,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.45010615711252655,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Orc Warrior",
+          "stats": {
+            "hp": 168,
+            "damage": 82,
+            "defense": 23,
+            "accuracy": 20,
+            "agility": 20,
+            "speed": 24
+          },
+          "cost": 6330,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.96,
+          "costAdjustedPointRate": 0.45999999999999996,
+          "valueIndex": 1.92
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Knight",
+          "stats": {
+            "hp": 168,
+            "damage": 33,
+            "defense": 30,
+            "accuracy": 41,
+            "agility": 33,
+            "speed": 32
+          },
+          "cost": 6330,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.040000000000000036,
+          "costAdjustedPointRate": -0.45999999999999996,
+          "valueIndex": 0.08000000000000007
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Orc Warrior",
+          "stats": {
+            "hp": 168,
+            "damage": 82,
+            "defense": 23,
+            "accuracy": 20,
+            "agility": 20,
+            "speed": 24
+          },
+          "cost": 6330,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.4988179669030733,
+          "pointRate": 0.56,
+          "costAdjustedPointRate": 0.06118203309692677,
+          "valueIndex": 1.1226540284360191
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Rune Goblin",
+          "stats": {
+            "hp": 88,
+            "damage": 23,
+            "defense": 20,
+            "accuracy": 30,
+            "agility": 44,
+            "speed": 73
+          },
+          "cost": 6360,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5011820330969268,
+          "pointRate": 0.43999999999999995,
+          "costAdjustedPointRate": -0.061182033096926824,
+          "valueIndex": 0.8779245283018866
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Knight",
+          "stats": {
+            "hp": 168,
+            "damage": 33,
+            "defense": 30,
+            "accuracy": 41,
+            "agility": 33,
+            "speed": 32
+          },
+          "cost": 6330,
+          "opponentCost": 6360,
+          "expectedPointRateByCost": 0.4988179669030733,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.5011820330969268,
+          "valueIndex": 2.004739336492891
+        },
+        {
+          "bucket": "20/25/20/20/20",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Rune Goblin",
+          "stats": {
+            "hp": 88,
+            "damage": 23,
+            "defense": 20,
+            "accuracy": 30,
+            "agility": 44,
+            "speed": 73
+          },
+          "cost": 6360,
+          "opponentCost": 6330,
+          "expectedPointRateByCost": 0.5011820330969268,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.5011820330969268,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Elf Ranger",
+          "stats": {
+            "hp": 180,
+            "damage": 61,
+            "defense": 33,
+            "accuracy": 33,
+            "agility": 76,
+            "speed": 63
+          },
+          "cost": 9330,
+          "opponentCost": 10800,
+          "expectedPointRateByCost": 0.46348733233979134,
+          "pointRate": 0.92,
+          "costAdjustedPointRate": 0.4565126676602087,
+          "valueIndex": 1.984951768488746
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Lord",
+          "stats": {
+            "hp": 380,
+            "damage": 73,
+            "defense": 73,
+            "accuracy": 51,
+            "agility": 35,
+            "speed": 33
+          },
+          "cost": 10800,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5365126676602087,
+          "pointRate": 0.07999999999999996,
+          "costAdjustedPointRate": -0.4565126676602087,
+          "valueIndex": 0.14911111111111103
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Elf Ranger",
+          "stats": {
+            "hp": 180,
+            "damage": 61,
+            "defense": 33,
+            "accuracy": 33,
+            "agility": 76,
+            "speed": 63
+          },
+          "cost": 9330,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.95,
+          "costAdjustedPointRate": 0.44999999999999996,
+          "valueIndex": 1.9
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Black Orc",
+          "stats": {
+            "hp": 252,
+            "damage": 124,
+            "defense": 30,
+            "accuracy": 30,
+            "agility": 32,
+            "speed": 32
+          },
+          "cost": 9330,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.050000000000000044,
+          "costAdjustedPointRate": -0.44999999999999996,
+          "valueIndex": 0.10000000000000009
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Elf Ranger",
+          "stats": {
+            "hp": 180,
+            "damage": 61,
+            "defense": 33,
+            "accuracy": 33,
+            "agility": 76,
+            "speed": 63
+          },
+          "cost": 9330,
+          "opponentCost": 9390,
+          "expectedPointRateByCost": 0.4983974358974359,
+          "pointRate": 0.64,
+          "costAdjustedPointRate": 0.1416025641025641,
+          "valueIndex": 1.2841157556270097
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Noble",
+          "stats": {
+            "hp": 236,
+            "damage": 48,
+            "defense": 49,
+            "accuracy": 63,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 9390,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5016025641025641,
+          "pointRate": 0.36,
+          "costAdjustedPointRate": -0.1416025641025641,
+          "valueIndex": 0.717699680511182
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Elf Ranger",
+          "stats": {
+            "hp": 180,
+            "damage": 61,
+            "defense": 33,
+            "accuracy": 33,
+            "agility": 76,
+            "speed": 63
+          },
+          "cost": 9330,
+          "opponentCost": 9450,
+          "expectedPointRateByCost": 0.4968051118210863,
+          "pointRate": 0.16,
+          "costAdjustedPointRate": -0.3368051118210863,
+          "valueIndex": 0.3220578778135048
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Black Goblin",
+          "stats": {
+            "hp": 124,
+            "damage": 34,
+            "defense": 30,
+            "accuracy": 49,
+            "agility": 65,
+            "speed": 106
+          },
+          "cost": 9450,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5031948881789137,
+          "pointRate": 0.84,
+          "costAdjustedPointRate": 0.3368051118210863,
+          "valueIndex": 1.6693333333333336
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Lord",
+          "stats": {
+            "hp": 380,
+            "damage": 73,
+            "defense": 73,
+            "accuracy": 51,
+            "agility": 35,
+            "speed": 33
+          },
+          "cost": 10800,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5365126676602087,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.46348733233979134,
+          "valueIndex": 1.863888888888889
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Black Orc",
+          "stats": {
+            "hp": 252,
+            "damage": 124,
+            "defense": 30,
+            "accuracy": 30,
+            "agility": 32,
+            "speed": 32
+          },
+          "cost": 9330,
+          "opponentCost": 10800,
+          "expectedPointRateByCost": 0.46348733233979134,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.46348733233979134,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Lord",
+          "stats": {
+            "hp": 380,
+            "damage": 73,
+            "defense": 73,
+            "accuracy": 51,
+            "agility": 35,
+            "speed": 33
+          },
+          "cost": 10800,
+          "opponentCost": 9390,
+          "expectedPointRateByCost": 0.5349182763744428,
+          "pointRate": 0.96,
+          "costAdjustedPointRate": 0.4250817236255572,
+          "valueIndex": 1.7946666666666666
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Noble",
+          "stats": {
+            "hp": 236,
+            "damage": 48,
+            "defense": 49,
+            "accuracy": 63,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 9390,
+          "opponentCost": 10800,
+          "expectedPointRateByCost": 0.4650817236255572,
+          "pointRate": 0.040000000000000036,
+          "costAdjustedPointRate": -0.4250817236255572,
+          "valueIndex": 0.0860063897763579
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Lord",
+          "stats": {
+            "hp": 380,
+            "damage": 73,
+            "defense": 73,
+            "accuracy": 51,
+            "agility": 35,
+            "speed": 33
+          },
+          "cost": 10800,
+          "opponentCost": 9450,
+          "expectedPointRateByCost": 0.5333333333333333,
+          "pointRate": 0.87,
+          "costAdjustedPointRate": 0.33666666666666667,
+          "valueIndex": 1.63125
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Black Goblin",
+          "stats": {
+            "hp": 124,
+            "damage": 34,
+            "defense": 30,
+            "accuracy": 49,
+            "agility": 65,
+            "speed": 106
+          },
+          "cost": 9450,
+          "opponentCost": 10800,
+          "expectedPointRateByCost": 0.4666666666666667,
+          "pointRate": 0.13,
+          "costAdjustedPointRate": -0.33666666666666667,
+          "valueIndex": 0.2785714285714286
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Black Orc",
+          "stats": {
+            "hp": 252,
+            "damage": 124,
+            "defense": 30,
+            "accuracy": 30,
+            "agility": 32,
+            "speed": 32
+          },
+          "cost": 9330,
+          "opponentCost": 9390,
+          "expectedPointRateByCost": 0.4983974358974359,
+          "pointRate": 0.79,
+          "costAdjustedPointRate": 0.29160256410256413,
+          "valueIndex": 1.58508038585209
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Noble",
+          "stats": {
+            "hp": 236,
+            "damage": 48,
+            "defense": 49,
+            "accuracy": 63,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 9390,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5016025641025641,
+          "pointRate": 0.20999999999999996,
+          "costAdjustedPointRate": -0.29160256410256413,
+          "valueIndex": 0.41865814696485615
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Black Orc",
+          "stats": {
+            "hp": 252,
+            "damage": 124,
+            "defense": 30,
+            "accuracy": 30,
+            "agility": 32,
+            "speed": 32
+          },
+          "cost": 9330,
+          "opponentCost": 9450,
+          "expectedPointRateByCost": 0.4968051118210863,
+          "pointRate": 0.28,
+          "costAdjustedPointRate": -0.21680511182108625,
+          "valueIndex": 0.5636012861736335
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Black Goblin",
+          "stats": {
+            "hp": 124,
+            "damage": 34,
+            "defense": 30,
+            "accuracy": 49,
+            "agility": 65,
+            "speed": 106
+          },
+          "cost": 9450,
+          "opponentCost": 9330,
+          "expectedPointRateByCost": 0.5031948881789137,
+          "pointRate": 0.72,
+          "costAdjustedPointRate": 0.2168051118210863,
+          "valueIndex": 1.430857142857143
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Noble",
+          "stats": {
+            "hp": 236,
+            "damage": 48,
+            "defense": 49,
+            "accuracy": 63,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 9390,
+          "opponentCost": 9450,
+          "expectedPointRateByCost": 0.4984076433121019,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.5015923566878981,
+          "valueIndex": 2.0063897763578273
+        },
+        {
+          "bucket": "30/35/30/30/30",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Black Goblin",
+          "stats": {
+            "hp": 124,
+            "damage": 34,
+            "defense": 30,
+            "accuracy": 49,
+            "agility": 65,
+            "speed": 106
+          },
+          "cost": 9450,
+          "opponentCost": 9390,
+          "expectedPointRateByCost": 0.5015923566878981,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.5015923566878981,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Elf",
+          "opponent": "Dwarf",
+          "className": "Elf Lord",
+          "stats": {
+            "hp": 288,
+            "damage": 75,
+            "defense": 44,
+            "accuracy": 44,
+            "agility": 98,
+            "speed": 126
+          },
+          "cost": 13770,
+          "opponentCost": 16800,
+          "expectedPointRateByCost": 0.450441609421001,
+          "pointRate": 0.61,
+          "costAdjustedPointRate": 0.159558390578999,
+          "valueIndex": 1.3542265795206971
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Dwarf",
+          "opponent": "Elf",
+          "className": "Dwarf Berserker",
+          "stats": {
+            "hp": 564,
+            "damage": 110,
+            "defense": 114,
+            "accuracy": 85,
+            "agility": 53,
+            "speed": 57
+          },
+          "cost": 16800,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.549558390578999,
+          "pointRate": 0.39,
+          "costAdjustedPointRate": -0.159558390578999,
+          "valueIndex": 0.7096607142857143
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Elf",
+          "opponent": "Orc",
+          "className": "Elf Lord",
+          "stats": {
+            "hp": 288,
+            "damage": 75,
+            "defense": 44,
+            "accuracy": 44,
+            "agility": 98,
+            "speed": 126
+          },
+          "cost": 13770,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.49,
+          "valueIndex": 1.98
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Orc",
+          "opponent": "Elf",
+          "className": "Orc Warlord",
+          "stats": {
+            "hp": 364,
+            "damage": 187,
+            "defense": 43,
+            "accuracy": 44,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 13770,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.5,
+          "pointRate": 0.010000000000000009,
+          "costAdjustedPointRate": -0.49,
+          "valueIndex": 0.020000000000000018
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Elf",
+          "opponent": "Human",
+          "className": "Elf Lord",
+          "stats": {
+            "hp": 288,
+            "damage": 75,
+            "defense": 44,
+            "accuracy": 44,
+            "agility": 98,
+            "speed": 126
+          },
+          "cost": 13770,
+          "opponentCost": 15450,
+          "expectedPointRateByCost": 0.47125256673511295,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.47125256673511295,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Human",
+          "opponent": "Elf",
+          "className": "Human Assassin",
+          "stats": {
+            "hp": 396,
+            "damage": 80,
+            "defense": 75,
+            "accuracy": 105,
+            "agility": 80,
+            "speed": 76
+          },
+          "cost": 15450,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.528747433264887,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.47125256673511295,
+          "valueIndex": 1.89126213592233
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Elf",
+          "opponent": "Goblin",
+          "className": "Elf Lord",
+          "stats": {
+            "hp": 288,
+            "damage": 75,
+            "defense": 44,
+            "accuracy": 44,
+            "agility": 98,
+            "speed": 126
+          },
+          "cost": 13770,
+          "opponentCost": 13890,
+          "expectedPointRateByCost": 0.49783080260303686,
+          "pointRate": 0.01,
+          "costAdjustedPointRate": -0.48783080260303685,
+          "valueIndex": 0.020087145969498912
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Goblin",
+          "opponent": "Elf",
+          "className": "Goblin Lord",
+          "stats": {
+            "hp": 188,
+            "damage": 50,
+            "defense": 44,
+            "accuracy": 67,
+            "agility": 93,
+            "speed": 162
+          },
+          "cost": 13890,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.5021691973969631,
+          "pointRate": 0.99,
+          "costAdjustedPointRate": 0.4878308026030369,
+          "valueIndex": 1.9714470842332614
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Dwarf",
+          "opponent": "Orc",
+          "className": "Dwarf Berserker",
+          "stats": {
+            "hp": 564,
+            "damage": 110,
+            "defense": 114,
+            "accuracy": 85,
+            "agility": 53,
+            "speed": 57
+          },
+          "cost": 16800,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.549558390578999,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.450441609421001,
+          "valueIndex": 1.8196428571428571
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Orc",
+          "opponent": "Dwarf",
+          "className": "Orc Warlord",
+          "stats": {
+            "hp": 364,
+            "damage": 187,
+            "defense": 43,
+            "accuracy": 44,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 13770,
+          "opponentCost": 16800,
+          "expectedPointRateByCost": 0.450441609421001,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.450441609421001,
+          "valueIndex": 0
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Dwarf",
+          "opponent": "Human",
+          "className": "Dwarf Berserker",
+          "stats": {
+            "hp": 564,
+            "damage": 110,
+            "defense": 114,
+            "accuracy": 85,
+            "agility": 53,
+            "speed": 57
+          },
+          "cost": 16800,
+          "opponentCost": 15450,
+          "expectedPointRateByCost": 0.5209302325581395,
+          "pointRate": 0.96,
+          "costAdjustedPointRate": 0.43906976744186044,
+          "valueIndex": 1.8428571428571427
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Human",
+          "opponent": "Dwarf",
+          "className": "Human Assassin",
+          "stats": {
+            "hp": 396,
+            "damage": 80,
+            "defense": 75,
+            "accuracy": 105,
+            "agility": 80,
+            "speed": 76
+          },
+          "cost": 15450,
+          "opponentCost": 16800,
+          "expectedPointRateByCost": 0.4790697674418605,
+          "pointRate": 0.040000000000000036,
+          "costAdjustedPointRate": -0.43906976744186044,
+          "valueIndex": 0.08349514563106804
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Dwarf",
+          "opponent": "Goblin",
+          "className": "Dwarf Berserker",
+          "stats": {
+            "hp": 564,
+            "damage": 110,
+            "defense": 114,
+            "accuracy": 85,
+            "agility": 53,
+            "speed": 57
+          },
+          "cost": 16800,
+          "opponentCost": 13890,
+          "expectedPointRateByCost": 0.5474095796676441,
+          "pointRate": 0.97,
+          "costAdjustedPointRate": 0.42259042033235583,
+          "valueIndex": 1.771982142857143
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Goblin",
+          "opponent": "Dwarf",
+          "className": "Goblin Lord",
+          "stats": {
+            "hp": 188,
+            "damage": 50,
+            "defense": 44,
+            "accuracy": 67,
+            "agility": 93,
+            "speed": 162
+          },
+          "cost": 13890,
+          "opponentCost": 16800,
+          "expectedPointRateByCost": 0.45259042033235586,
+          "pointRate": 0.030000000000000027,
+          "costAdjustedPointRate": -0.42259042033235583,
+          "valueIndex": 0.06628509719222467
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Orc",
+          "opponent": "Human",
+          "className": "Orc Warlord",
+          "stats": {
+            "hp": 364,
+            "damage": 187,
+            "defense": 43,
+            "accuracy": 44,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 13770,
+          "opponentCost": 15450,
+          "expectedPointRateByCost": 0.47125256673511295,
+          "pointRate": 0.08,
+          "costAdjustedPointRate": -0.39125256673511294,
+          "valueIndex": 0.16976034858387798
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Human",
+          "opponent": "Orc",
+          "className": "Human Assassin",
+          "stats": {
+            "hp": 396,
+            "damage": 80,
+            "defense": 75,
+            "accuracy": 105,
+            "agility": 80,
+            "speed": 76
+          },
+          "cost": 15450,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.528747433264887,
+          "pointRate": 0.92,
+          "costAdjustedPointRate": 0.391252566735113,
+          "valueIndex": 1.7399611650485438
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Orc",
+          "opponent": "Goblin",
+          "className": "Orc Warlord",
+          "stats": {
+            "hp": 364,
+            "damage": 187,
+            "defense": 43,
+            "accuracy": 44,
+            "agility": 47,
+            "speed": 47
+          },
+          "cost": 13770,
+          "opponentCost": 13890,
+          "expectedPointRateByCost": 0.49783080260303686,
+          "pointRate": 0.03,
+          "costAdjustedPointRate": -0.4678308026030369,
+          "valueIndex": 0.06026143790849673
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Goblin",
+          "opponent": "Orc",
+          "className": "Goblin Lord",
+          "stats": {
+            "hp": 188,
+            "damage": 50,
+            "defense": 44,
+            "accuracy": 67,
+            "agility": 93,
+            "speed": 162
+          },
+          "cost": 13890,
+          "opponentCost": 13770,
+          "expectedPointRateByCost": 0.5021691973969631,
+          "pointRate": 0.97,
+          "costAdjustedPointRate": 0.4678308026030369,
+          "valueIndex": 1.9316198704103673
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Human",
+          "opponent": "Goblin",
+          "className": "Human Assassin",
+          "stats": {
+            "hp": 396,
+            "damage": 80,
+            "defense": 75,
+            "accuracy": 105,
+            "agility": 80,
+            "speed": 76
+          },
+          "cost": 15450,
+          "opponentCost": 13890,
+          "expectedPointRateByCost": 0.5265848670756647,
+          "pointRate": 1,
+          "costAdjustedPointRate": 0.47341513292433535,
+          "valueIndex": 1.899029126213592
+        },
+        {
+          "bucket": "45/55/45/50/45",
+          "race": "Goblin",
+          "opponent": "Human",
+          "className": "Goblin Lord",
+          "stats": {
+            "hp": 188,
+            "damage": 50,
+            "defense": 44,
+            "accuracy": 67,
+            "agility": 93,
+            "speed": 162
+          },
+          "cost": 13890,
+          "opponentCost": 15450,
+          "expectedPointRateByCost": 0.47341513292433535,
+          "pointRate": 0,
+          "costAdjustedPointRate": -0.47341513292433535,
+          "valueIndex": 0
+        }
+      ],
+      "dominanceSpread": 0.2296875,
+      "costAdjustedSpread": 0.20377880705141777,
+      "valueSpread": 0.39403964587730944
+    }
+  ]
+}

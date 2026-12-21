@@ -1,5 +1,5 @@
 import { renderLogEvents } from "./logs.ts";
-import { hatesRace } from "./models.ts";
+import { buildV2Model, hatesRace } from "./models.ts";
 import { SeededRng } from "./random.ts";
 import type {
   BattleInput,
@@ -640,4 +640,50 @@ function computeTargetFocus(counts: Map<string, number>): number {
   }
 
   return maxSelections / totalSelections;
+}
+
+// Batch V2 experiments need only the result. Skip empty ticks without consuming
+// randomness and reuse the engine's ordering, targeting and damage rules.
+const seasonModel = buildV2Model();
+export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[]): BattleOutcome {
+  if (winningAttackerIds) winningAttackerIds.length = 0;
+  const rng = new SeededRng(seed);
+  const alive = livingWarriors([...buildBattleSide(attacker, "attacker"), ...buildBattleSide(defender, "defender")]);
+  const limit = scaledActionLimit(attacker.level ?? 1, defender.level ?? 1, alive.length);
+  let attackers = alive.filter(w => w.side === "attacker").length;
+  let defenders = alive.length - attackers;
+  if (!attackers) return "defender_win";
+  function victory(): BattleOutcome {
+    if (winningAttackerIds) for (const w of alive) winningAttackerIds.push(w.id);
+    return "attacker_win";
+  }
+  if (!defenders) return victory();
+  let actions = 0;
+  while (actions < limit) {
+    let ticks = Infinity;
+    for (const w of alive) ticks = Math.min(ticks, Math.ceil((INITIATIVE_THRESHOLD - w.initiative) / w.stats.speed));
+    if (!Number.isFinite(ticks)) throw new Error("No active warrior can act");
+    const ready: BattleStateWarrior[] = [];
+    for (const w of alive) {
+      w.initiative += Math.max(1, ticks) * w.stats.speed;
+      if (w.initiative >= INITIATIVE_THRESHOLD) ready.push(w);
+    }
+    for (const actor of ready.length === 1 ? ready : orderEligibleWarriors(ready, rng)) {
+      if (actor.currentHp <= 0) continue;
+      const target = selectTarget(actor, alive, rng);
+      actor.initiative -= INITIATIVE_THRESHOLD;
+      if (rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel)) {
+        const roll = rollDamage(actor, seasonModel, rng);
+        const { adjustedDamage } = applyHatred(roll, actor, target, seasonModel);
+        target.currentHp -= applyDefense(adjustedDamage, target, seasonModel);
+        if (target.currentHp <= 0) {
+          alive.splice(alive.indexOf(target), 1);
+          if (target.side === "attacker" && --attackers === 0) return "defender_win";
+          if (target.side === "defender" && --defenders === 0) return victory();
+        }
+      }
+      if (++actions === limit) return "draw";
+    }
+  }
+  return "draw";
 }

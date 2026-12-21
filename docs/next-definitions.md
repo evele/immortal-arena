@@ -19,8 +19,18 @@ This file tracks what must be defined next before or during early implementation
 
 ### 2. Progression
 
-- Define lord and warrior XP curves, rewards, stat growth and point allocation.
-- Define roster slots by lord level and how wounded warriors affect availability.
+Use [three months and one daily refresh](design-notes.md#2026-12-14--season-length-and-progression) as a trial. Compare the time to unlock and buy Dwarf Berserker for committed players with the progress of late arrivals. Keep seasonal carryover and financial mechanics outside the simulation.
+
+The approved PvP range is −10 to +15 lord levels. The [initial population experiment](population-study.md) used ±10. The repeat-target lock per reset remains a hypothesis. Test XP and gold multipliers based solely on the difference in lord levels. No maximum lord level has been set.
+
+Five daily PvP attacks are confirmed. The following are hypotheses for the first progression comparison.
+
+- Model one lord point per level. Let players spend it on salary, an extra daily attack, an extra warrior slot or extra daily training. Slot growth would depend on point allocation.
+- Model lord XP only for the attacker on a win or draw. After spending the level 2 point on attacks or salary, compare days to level 4 and gold available for a newly unlocked warrior.
+- The [level 1 snapshot](examples/source-guild-snapshot.md) shows a salary of 50 gold, five daily training sessions, one slot and 300 XP to reach level 2. It does not establish the salary increment.
+- Test +50 daily gold for the first salary point and compare fixed increments with increments that track market prices. The original upgrade formula is unknown.
+- For later training, compare +1 session against the [Iceman guide](iceman-newbie-guide.md) rule based on owned warriors. Check whether buying slots first gives a permanent advantage. The recalled training match pits a selected warrior against a trainer of a chosen level. XP on a training draw remains unverified.
+- Review the [warrior progression trial](progression-study.md). Compare daily training credits, test mixed stat allocations and settle PvP draws and wound rules.
 - Preserve the [approved combat rules](stats-and-formulas.md) as the control for later equipment trials.
 
 ### 3. Items And Equipment

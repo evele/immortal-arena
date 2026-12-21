@@ -1,0 +1,68 @@
+# Design session notes
+
+Keep short dated entries. Label decisions, memories, source evidence and ideas separately. Move confirmed rules to [current decisions](current-decisions.md). Keep the original note when a later session resolves a question.
+
+## 2026-12-14 · Lord progression and opponent availability
+
+- **Confirmed.** Start with five PvP attacks per day. Keep the lord's total XP across level-ups, including overflow. Increase both XP required per level and base XP rewards as levels rise. Exact curves remain open.
+- **Recollection.** Only the attacking lord gained XP on wins or draws. It took about ten wins to reach level 2. The [level 1 snapshot](examples/source-guild-snapshot.md) shows 30 XP toward 300. It does not establish the reward for a single win. Test 30 XP for a same-level win and 15 for a draw.
+- **Recollection.** Opponents could be up to ten lord levels above or below. Each attacker could challenge each rival once per reset. Confirm the endpoints and whether the lock lasted a day or one reset interval. The [beginner's guide](beginners-guide.md#server-resets) mentions two resets a day. It does not specify the target lock.
+- **Observed effect.** Lords far ahead of the population could stockpile more attacks than they could spend. With eight attacks and three eligible rivals left, only three attacks are usable before reset if eligibility stays unchanged. This reduces the value of extra attacks and can slow leaders down.
+- **Test.** Compare attacks, salary, slots and training with sparse and dense opponent pools. Track eligible rivals, attacks spent, unused balance, overflow lost at the cap and days to the next unlock. Count distinct eligible lords rather than levels. Include a leader with no eligible rival and a lord who levels up mid-reset.
+- **Recollection.** One point per lord level bought salary, attacks, warrior capacity or training. Salary felt weak and attacks attractive. The first salary increase may have been 50 gold. The snapshot only confirms a salary of 50. The [Iceman guide](iceman-newbie-guide.md#lord-stats) ties training gains to owned warriors at purchase. Recalculating later is an alternative to test.
+- **Training.** The player recalls choosing one warrior and a trainer level. A [win](examples/training-won-example.md) shows warrior XP and gold. The [draw](examples/training-tie-example.md) reports no reward amount. Keep training XP separate from lord XP.
+
+### XP references
+
+[D&D's advancement table](https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character#LevelAdvancement) uses cumulative thresholds. [Pathfinder 2e's XP awards](https://pathfinder2.dragonlash.com/rules/game-mastering/rewards/experience-points/) vary with relative opponent level. Test cumulative thresholds and a relative difficulty modifier separately. Set the intended same-level wins per level first, then multiply by the base win reward to derive the XP increment. Apply the modifier only to rewards.
+
+## 2026-12-14 · Population trials
+
+- **Goal.** Players arriving later should have a viable progression path. Compare at equal account age across the [three schedules](population-study.md).
+- **Observation.** With five arrivals per day and random targeting, the last cohort spent 150 attacks on average yet 20% stayed at level 1. Prioritizing nearby levels reduced that share to 7%. Offering one same-level simulated opponent per day when only stronger targets remained at levels 1–3 reduced it to zero in this sample.
+- **Open.** Test the effect of player choice, inactive accounts, salary and progressively larger armies. A simulated opponent is an experimental option. It has not been added to the game rules.
+
+## 2026-12-14 · Challenging higher-level lords
+
+- **Decision.** The attacker can choose a rival from 10 levels below to 15 above, inclusive. A level 20 lord can challenge level 35, but the level 35 lord cannot initiate the reverse matchup. This gives a strong army more opponents without widening the range for attacks on weaker lords.
+- **Open.** Keep the challenge voluntary. Test a reward for beating stronger rivals separately. The population simulator reports attacks against rivals 11–15 levels above as `attacksAbove10`. Use `--legacy-window` to compare against ±10.
+
+## 2026-12-14 · PvP rewards and progression
+
+- **Decision.** Use defender lord level minus attacker lord level to evaluate reward difficulty. A strong army can earn more by beating higher-level lords without a penalty for its own strength. The multiplier values remain open.
+- **Clarification.** Seven warriors at level 50 is a remembered example. Progression has no agreed endpoint.
+
+## 2026-12-14 · Season length and progression
+
+- **Recollection.** Early BloodArena rounds lasted about three months with one daily reset. Later rounds may have been shorter. The guide describing two daily resets may reflect another period. A committed player could reach Dwarf Berserker.
+- **Trial.** Model three months as 90 days with one daily refresh. Measure when active players unlock Dwarf Berserker at lord level 55, when they can afford its 16,800 gold price, and how much of the season remains to use it. Check for long stretches without new goals and the wait until a fresh start for late arrivals.
+- **Sanity check.** At ten same-level wins per level, reaching lord level 55 takes 540 wins. Five attacks per day yield only 450 attempts over 90 days. Test investment in attacks and difficulty rewards before choosing the XP curve. Level 55 is a milestone, not a cap.
+
+## 2026-12-14 · Future ideas outside MVP 0
+
+- **Seasonal legacy.** A full wipe was part of the original game. Explore letting a player keep one warrior or one legendary weapon, possibly through NFT ownership. What resets and what persists remain undecided.
+- **Immortality.** A warrior reaching personal level 100 could become Immortal. This is a warrior milestone independent of lord level. Its effects across seasons are open.
+- **Deferred economy idea.** Explore whether crypto locked against a character could generate yield for prizes. No economic mechanism, NFT requirement or blockchain work is part of the current progression study.
+
+## 2026-12-14 · First 90-day trials
+
+- **Experiment.** [Season study](season-study.md) compares five investment plans, two purchasing orders and a separate catch-up test. The level 55 purchase was attainable within 90 days. No new economy rules are approved.
+- **Observation.** Salary and balanced plans did well. Army expansion depended heavily on filling new slots before replacing existing classes. Restoring missed attacks helped late arrivals early, but a substantial final gap remained.
+- **Open.** Check salary against real expenses, training against a trainer model, and late-player opponent quality before setting permanent rates.
+
+## Training discussion
+
+- **Proposal.** [Training draft](training.md) separates personal warrior progression from lord XP. Check trainer scaling across radically different classes before replacing the season proxy. No numeric rewards or trainer rules have been approved.
+
+## Starting gold and early equipment
+
+- **Recollection.** Starting gold covered one warrior. Waiting until roughly four daily attack allowances had accumulated made a first item affordable. The remembered 500 gold is uncertain. Check the pacing with the current catalog.
+- **Trial.** Keep the season study's 720 starting gold and 50 per daily payout for now. All five starters are available and none leaves enough for a level 1 item. With no other income the universal 168-gold Hammer becomes affordable after 2 payouts for Elf, Orc and Dwarf, 3 for Goblin and 4 for Human. The 210-gold Cloth Vest takes 3, 3 and 5 payouts respectively.
+- **Timing.** Five attacks on signup plus three daily refreshes already reach 20 stored attacks. If salary starts at the first refresh, that yields 150 gold by then. Test 750 starting gold as an alternative that lets every race afford a first item by that point.
+- **Later check.** When adding equipment, compare personal warrior levels at purchase with item level gates, especially for late recruits. Revisit training XP and assigned stat gains together. Keep the current training numbers provisional.
+
+- **Trainer clarification.** Use a universal, neutral trainer with balanced stats. Starter classes should be favored at level 1, and powerful fresh recruits can challenge higher levels immediately. [Evidence and trial results](training.md#source-evidence-and-first-calibration) support 13 HP as a candidate. The original growth curve is unknown.
+
+- **Training pace.** Strong recruits should progress faster by facing stronger trainers while gaining at most one personal level per session. Test the [bounded XP proposal](training.md#reward-trial). The player recalls that training may have been unarmed. The source logs do not establish whether gear bonuses applied.
+
+- **Pacing revision.** Use 20 equal-level training wins per warrior level because survivors also earn PvP XP. Target twice the training XP for the entire warrior pool on comparable PvP victories. Surviving attackers split that pool equally. The lord keeps the full lord award. The [shared XP curve](training.md#reward-trial), training ceiling and treatment of low-level recruits in high-level PvP remain proposals.

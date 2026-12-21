@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "scenarios:list": "bun run scripts/list-scenarios.ts",
+    "simulate:population": "bun run scripts/simulate-population.ts",
+    "simulate:season": "bun run scripts/simulate-season.ts",
+    "simulate:progression": "bun run scripts/study-progression.ts",
+    "report:progression": "bun run scripts/report-progression.ts",
+    "report:season": "bun run scripts/season-report.ts",
     "simulate:one": "bun run scripts/simulate-one.ts",
     "simulate:scenario": "bun run scripts/simulate-scenario.ts",
     "simulate:all": "bun run scripts/simulate-all-models.ts",
@@ -13,6 +18,7 @@
     "analyze:races": "bun run scripts/analyze-race-matchups.ts",
     "analyze:mixed": "bun run scripts/analyze-mixed-armies.ts",
     "analyze:mirrors": "bun run scripts/analyze-mirror-duels.ts",
+    "analyze:training": "bun run scripts/analyze-training.ts",
     "analyze:speed": "bun run scripts/analyze-late-game-speed.ts"
   }
 }

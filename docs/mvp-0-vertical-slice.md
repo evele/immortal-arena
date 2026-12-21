@@ -95,7 +95,7 @@ Each battle should log text events for:
 ## Rewards And Progression
 
 - Winner receives lord XP and gold according to the MVP economy rules.
-- Each surviving warrior on the winning side receives warrior XP according to the MVP progression rules.
+- On a PvP attack victory, surviving attackers split a separate XP pool equal to the full XP earned by the lord. Fallen warriors receive no XP.
 - Draw rewards are defined by the MVP economy rules.
 - Defeat gives no MVP 0 reward.
 - Lord and warrior level curves are defined by the MVP progression rules.
@@ -111,7 +111,8 @@ Each battle should log text events for:
 
 ## Daily Attacks
 
-- New lords start with `2` daily attacks and max daily attacks `2`.
+- New lords start with `5` available attacks and an initial daily allowance of `5`.
+- A lord may initiate PvP against rivals from 10 levels below to 15 levels above, inclusive. Check the current lord levels before each attack.
 - Each attack consumes `1` daily attack.
 - MVP 0 can include a manual demo reset that restores daily attacks to max.
 - Real scheduled resets, attack stacking, salary payout, and training session resets are later design work.

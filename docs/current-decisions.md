@@ -17,7 +17,10 @@ This document records decisions made during early design discussion.
 - A lord can be created automatically when the player starts; if wallet login is added, first wallet connection can trigger lord creation.
 - Lord names should be globally unique.
 - Lord name changes may be allowed, but this is undecided.
-- The lord should have level and experience.
+- No maximum lord level has been set. Level 50 is a roster example and level 55 anchors the combat action budget.
+- PvP reward difficulty depends only on the difference between defender and attacker lord levels. Army size, warrior stats, equipment and training do not enter the XP or gold calculation.
+- On a PvP attack victory, surviving attackers split a separate XP pool equal to the full XP earned by the lord. Fallen warriors receive no XP.
+- Lord XP is cumulative. Carry excess XP across level-ups. Both XP required per level and base victory XP increase with level. Exact values remain open.
 - The lord owns and manages warriors.
 - The lord does not start with a free warrior by default.
 - The lord starts with an initial amount of gold and buys the first warrior.
@@ -70,7 +73,8 @@ This document records decisions made during early design discussion.
 - Warriors can be wounded.
 - Fatigue is not currently part of the design.
 - Daily action limits should exist.
-- A baseline of two attacks per day, with stacking over multiple days, is acceptable.
+- A lord may initiate PvP against rivals from 10 levels below to 15 levels above, inclusive. Check the current lord levels before each attack.
+- New lords start with five PvP attacks per day. The stacking cap and reset schedule remain open.
 - Salary should exist, similar to the original.
 - Seasons are likely a good fit, but the exact reset/persistence model is undecided.
 - The MVP races are Human, Orc, Elf, Dwarf, and Goblin.

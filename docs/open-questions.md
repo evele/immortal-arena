@@ -4,6 +4,8 @@ This document tracks unresolved decisions.
 
 ## Seasons And Resets
 
+See [session notes](design-notes.md) for the three-month trial, possible carryover of one warrior or legendary weapon, and deferred character-linked prizes.
+
 - Should Immortal Arena use seasonal resets?
 - How long should a season last?
 - What should reset at the end of a season?
@@ -74,7 +76,6 @@ This document tracks unresolved decisions.
 
 ## Daily Limits
 
-- Should the base be exactly two attacks per day?
 - How many days of attacks can stack?
 - Should training sessions stack using the same rules?
 - Should higher lord level increase daily attacks?
