@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Taller de guerreros</title>
+<style>
+*{box-sizing:border-box}body{--ink:#ece8df;--soft:#b9b7ba;--line:#5b5d68;--ac:#e0a552;margin:0;background:#33353d;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1500px,94%);margin:auto;padding:24px 0 60px}h1{font:700 28px/1.2 Georgia,serif;margin:0 0 14px}h2{font:700 21px/1.2 Georgia,serif;margin:0}p{margin:0;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer}button:hover:not(:disabled){border-color:currentColor}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri,[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#211e22}
+#niv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#est{position:sticky;top:0;z-index:1;background:#33353d;border-block:1px solid var(--line);padding:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#est span{flex:1 1 260px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}.cab{display:grid;gap:8px;margin-bottom:16px}.cab form{display:flex;gap:8px;flex-wrap:wrap}.cab input{flex:1 1 260px}input,textarea{font:inherit;color:inherit;background:#282a31;border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}textarea{min-height:110px;margin-top:8px}summary{cursor:pointer;color:var(--soft)}
+.v{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}figure{margin:0}figure img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;cursor:zoom-in;border:3px solid transparent}.ele img{border-color:var(--ac)}figcaption{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:15px}
+dialog{border:0;padding:16px;width:100vw;height:100dvh;max-width:none;max-height:none;background:#33353d;cursor:zoom-out}dialog img{width:100%;height:100%;object-fit:contain}
+</style>
+<main><h1>Taller de guerreros</h1><nav id="niv" aria-label="Escalón"></nav><div id="est"><span role="status"></span><button id="parar" hidden>Parar</button></div><div id="g"></div></main>
+<dialog id="zoom" aria-label="Imagen ampliada"><img alt=""></dialog>
+<script type="module">
+import{recortar}from'./recorte.js'
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+let E,esc_=2,firma='',aviso='';const notas={},textos={}
+const post=async(u,body)=>{const r=await fetch(u,{method:'POST',body});const j=await r.json();aviso=r.ok?'':j.error;await leer(true);return r.ok}
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return(s/60|0)+':'+String(s%60).padStart(2,'0')}
+function estado(){const t=E.tanda,g=t&&E.guerreros.find(x=>x.id===t.id);let m=aviso?aviso+' ':'';
+if(t)m+=t.activa?`${t.mensaje}: ${g.nombre}, ${t.hechas} de ${t.total} listas. Van ${mmss(E.ahora-t.inicio)}.`:`${g.nombre}: ${t.hechas} de ${t.total} en ${mmss(t.fin-t.inicio)}, máximo ${t.tmax} °C. ${t.mensaje}`
+else m+=`Sin tandas en marcha. Cada una hace ${E.total} imágenes y corta a los ${E.maxMin} minutos.`
+$('#est span').textContent=m+(E.temp?` Placa: ${E.temp} °C.`:'');$('#parar').hidden=!t?.activa}
+function pintar(){$('#niv').innerHTML=[1,2,3,4,5,6,7,8].map(i=>{const q=E.guerreros.filter(x=>x.escalon===i&&x.elegida).length;return`<button data-e="${i}" aria-pressed="${i===esc_}">${i>1?`Escalón ${i} (${q}/5)`:'Rehacer nivel 1'}</button>`}).join('')
+$('#g').innerHTML=E.guerreros.filter(x=>x.escalon===esc_&&(esc_>1||x.lista)).map(x=>`<section data-id="${x.id}"><div class="cab"><h2>${esc(x.nombre)}</h2><p>Nivel de lord ${x.nivel}. ${esc(x.idea)}</p>${x.lista?`<form><input name="nota" aria-label="Ajuste para la próxima tanda" placeholder="Ajuste opcional, por ejemplo: más viejo, sin casco" value="${esc(notas[x.id]??'')}"><button class="pri" ${E.tanda?.activa?'disabled':''}>Generar tanda</button></form><details><summary>Editar el pedido completo</summary><textarea aria-label="Pedido completo, en inglés">${esc(textos[x.id]??x.cambio)}</textarea></details>`:'<p>Primero elegí el escalón anterior.</p>'}</div>
+<div class="v">${x.lista?`<figure><img src="/elegida/${x.anterior}.png" alt="Referencia"><figcaption>${x.escalon>1?'Nivel anterior':'Original'}</figcaption></figure>`:''}${x.variantes.map(n=>`<figure class="${n===x.elegida?'ele':''}"><img src="/variante/${x.id}/${n}.png" alt="${esc(x.nombre)}, variante ${n}"><figcaption>${n===x.elegida?`Elegida (${n})`:`<button data-ok="${n}">Elegir ${n}</button><button data-no="${n}">Descartar</button>`}</figcaption></figure>`).join('')}</div></section>`).join('')}
+async function leer(ya){try{E=await(await fetch('/api/estado')).json()}catch{$('#est span').textContent='El taller está apagado. Volvé a arrancar el script.';return}
+estado();const f=JSON.stringify([esc_,E.tanda?.activa,E.guerreros.map(x=>[x.variantes,x.elegida,x.lista])]);const esc=/INPUT|TEXTAREA/.test(document.activeElement?.tagName);if(f!==firma&&(ya||!esc)){firma=f;pintar()}}
+document.addEventListener('input',e=>{const id=e.target.closest('section')?.dataset.id;if(id)(e.target.tagName==='TEXTAREA'?textos:notas)[id]=e.target.value})
+document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.closest('section').dataset.id;post('/api/tanda?id='+id,JSON.stringify({nota:notas[id],cambio:textos[id]}))})
+document.addEventListener('click',async e=>{const b=e.target,id=b.closest('section')?.dataset.id;
+if(b.dataset.e){esc_=+b.dataset.e;leer(true)}else if(b.id==='parar')post('/api/parar')
+else if(b.dataset.no)post(`/api/descartar?id=${id}&n=${b.dataset.no}`)
+else if(b.dataset.ok){b.disabled=true;b.textContent='Recortando';try{const r=await recortar(`/variante/${id}/${b.dataset.ok}.png`);await post(`/api/elegir?id=${id}&n=${b.dataset.ok}&w=${r.w}&h=${r.h}`,r.blob)}catch(x){aviso='No pude recortarla: '+x;firma='';leer(true)}}
+else if(b.matches('figure img')){const i=zoom.querySelector('img');i.src=b.src;i.alt=b.alt;zoom.showModal()}})
+zoom.onclick=()=>zoom.close();leer(true);setInterval(leer,2000)
+</script></html>

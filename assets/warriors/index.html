@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guerreros de nivel 1 · Immortal Arena</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#33353d;--ink:#ece8df;--soft:#b9b7ba;--line:#5b5d68;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{--bg:#d8d3c8;--ink:#211e22;--soft:#575259;--line:#a39d92}
+main{width:min(1500px,94%);margin:auto;padding:28px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font:700 30px/1.15 Georgia,serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:currentColor}:focus-visible{outline:3px solid #cf9139;outline-offset:2px}
+.pic{border:0;padding:0;display:block;cursor:zoom-in}
+.line{display:flex;justify-content:center;align-items:flex-end;margin:24px 0 48px;height:min(590px,33vw)}
+.line .pic{height:calc(var(--h)*1%);margin:0 1%}.line img{height:100%;display:block}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px}
+.row .pic{position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-bottom:1px solid var(--line)}.row img{position:absolute;top:4%;height:auto;max-width:none}
+h2{font:700 20px/1.2 Georgia,serif;margin:14px 0 4px}p{margin:0;color:var(--soft);font-size:15px}.st{color:inherit;margin-bottom:6px}
+dialog{border:0;padding:16px;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);cursor:zoom-out}
+dialog img{width:100%;height:100%;object-fit:contain}
+#evo h2{font-size:26px;margin:48px 0 20px}#evo h3{font:700 20px/1.2 Georgia,serif;margin:14px 0 4px}#evo .pic{aspect-ratio:3/4;border:0}#evo .pic img{position:static;width:100%;height:100%;object-fit:contain;object-position:bottom}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><header><h1>Guerreros de nivel 1</h1><button id="bg" aria-pressed="false">Fondo claro</button></header><div class="line"></div><div class="row"></div><div id="evo"></div></main>
+<dialog id="zoom" aria-label="Imagen ampliada"><img alt=""></dialog>
+<script src="elegidos/elegidos.js"></script>
+<script>
+// archivo, nombre, ancho y alto del recorte, alto en la fila (%), centro x de la cabeza, lado del retrato, oro, stats V2, texto
+const G=[['wretched-orc','Wretched Orc',1573,1917,97,573,850,630,[21,8,2,2,2,2],'Le pusieron un yugo de buey. Lo partió y se quedó con el pedazo.'],
+['human-wretch','Human Wretch',994,2192,90,658,850,720,[18,4,4,5,3,3],'Un pan robado y ningún amigo. Pelea por lo que lleva en brazos.'],
+['scrawny-goblin','Scrawny Goblin',1446,2101,78,900,1200,660,[12,3,2,3,4,7],'Junta lo que otros tiran. La cuchara de plata no se vende.'],
+['elf-slave','Elf Slave',684,2304,100,366,800,630,[12,4,2,4,4,4],'Un grillete ya está abierto. El otro es cuestión de paciencia.'],
+['dwarf-slave','Dwarf Slave',484,863,80,290,450,630,[17,5,5,3,3,3],'Le encadenaron una bola de hierro. Ahora la lleva a cuestas.']];
+const pic=(f,n,css,img='')=>`<button class="pic" style="${css}" data-src="${f}.webp" aria-label="Ampliar ${n}"><img src="${f}.webp" alt="${n}" style="${img}"></button>`;
+document.querySelector('.line').innerHTML=G.map(([f,n,,,h])=>pic(f,n,`--h:${h}`)).join('');
+document.querySelector('.row').innerHTML=G.map(([f,n,w,,,x,c,g,s,d])=>`<article>${pic(f,n,'',`width:${w/c*100}%;left:${50-x/c*100}%`)}<h2>${n}</h2><p class="st">${g} oro · Vida ${s[0]} · Daño ${s[1]} · Defensa ${s[2]} · Precisión ${s[3]} · Agilidad ${s[4]} · Velocidad ${s[5]}</p><p>${d}</p></article>`).join('');
+// guerreros elegidos en el taller, por escalón
+const EV=Object.entries(window.ELEGIDOS||{});
+evo.innerHTML=[2,3,4,5,6,7,8].map(k=>{const q=EV.filter(([,g])=>g.escalon===k);return q.length?`<h2>Escalón ${k}</h2><div class="row">${q.map(([id,g])=>`<article>${pic('elegidos/'+id,g.nombre,'')}<h3>${g.nombre}</h3><p class="st">${g.oro} oro · Vida ${g.stats.hp} · Daño ${g.stats.damage} · Defensa ${g.stats.defense} · Precisión ${g.stats.accuracy} · Agilidad ${g.stats.agility} · Velocidad ${g.stats.speed}</p><p>${g.idea}</p></article>`).join('')}</div>`:''}).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.pic');if(b){const i=zoom.querySelector('img');i.src=b.dataset.src;i.alt=b.querySelector('img').alt;zoom.showModal()}});
+zoom.onclick=()=>zoom.close();
+bg.onclick=()=>bg.setAttribute('aria-pressed',document.body.classList.toggle('light'));
+</script>
+</html>
