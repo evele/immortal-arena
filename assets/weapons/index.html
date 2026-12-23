@@ -27,6 +27,15 @@ small{letter-spacing:.5px;color:#cbbda3;display:block;font-size:10px}
 em{color:#d8a85e;font:12px system-ui;display:block;margin-bottom:8px}
 a{color:#e1b774}footer{letter-spacing:1px;font-size:10px;padding-top:20px}
 @media(max-width:880px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}section{--weapon-size:min(55vw,320px)}nav{gap:4px}button{padding:8px 9px}h3{min-height:32px}}
+figure{cursor:zoom-in}figure:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid #e2bf85;outline-offset:-3px}
+#zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse at center,#3e4653,#14161c 75%);color:#f3e8d2;text-align:center;cursor:zoom-out}
+#zoom.light{background:radial-gradient(ellipse at center,#f4e7c6,#af9877);color:#2a1f16}
+#zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:20px 16px}
+#zoom .ia-weapon{width:auto;height:auto}
+#zoom .ia-weapon::before{height:min(100dvh - 170px,(100vw - 40px)/(var(--aspect)));transform:none}
+#zoom h3{font-size:26px;margin:8px 0 2px}#zoom p{color:inherit;margin:0 0 10px}
+#zoom button{min-width:44px;margin:0 4px}
 </style>
 <main>
 <header><div><b>Immortal Arena</b><h1>Armería</h1></div>
@@ -36,6 +45,7 @@ a{color:#e1b774}footer{letter-spacing:1px;font-size:10px;padding-top:20px}
 <section></section>
 <footer><span>Estudio de armas · 03 · 72 piezas</span><a href="./v1/index.html">Ver primera versión</a></footer>
 </main>
+<dialog id="zoom" aria-labelledby="zoom-name"><div id="zoom-art"></div><div><h3 id="zoom-name"></h3><p id="zoom-info"></p><button data-step="-1" aria-label="Arma anterior">←</button><button id="zoom-close">Cerrar</button><button data-step="1" aria-label="Arma siguiente">→</button></div></dialog>
 <script>
 const grid=document.querySelector('section');
 const weapons=[
@@ -131,12 +141,41 @@ function render(size){
  grid.style.setProperty('--weapon-size',size?'min('+size+'px,27vw)':'');
  grid.innerHTML=groups.filter(([title])=>family==='Todas'||family===title).map(([title,start,end])=>
  '<h2>'+(start===63?'Premios de torneo':start===22?'Archivo · Armas de asta fuera del MVP':'Mercado · '+title)+' · '+(end-start)+'</h2><div class="rack">'+weapons.slice(start,end).map(([name,level,price,grip])=>
- '<article><figure><span class="ia-weapon '+(size?'':'ia-scale ')+'ia-'+name.toLowerCase().replaceAll(' ','-')+'"></span></figure><h3>'+name+'</h3><em>'+grip+'</em><small>Nv. '+level+' · '+(price?price.toLocaleString('es-AR')+' oro':'Torneo')+'</small></article>').join('')+'</div>').join('');
+ '<article><figure tabindex="0" role="button" aria-label="Ampliar '+name+'"><span class="ia-weapon '+(size?'':'ia-scale ')+'ia-'+name.toLowerCase().replaceAll(' ','-')+'"></span></figure><h3>'+name+'</h3><em>'+grip+'</em><small>Nv. '+level+' · '+(price?price.toLocaleString('es-AR')+' oro':'Torneo')+'</small></article>').join('')+'</div>').join('');
  for(const b of buttons)b.setAttribute('aria-pressed',String(+b.dataset.size===size));
 }
 for(const button of buttons)button.onclick=()=>render(+button.dataset.size);
 const bg=document.getElementById('bg');
 bg.onclick=()=>bg.textContent=grid.classList.toggle('light')?'Fondo oscuro':'Fondo claro';
+// Ampliar: clic o Enter abre, flechas recorren lo filtrado, Esc o clic cierra.
+const zoom=document.getElementById('zoom');
+let zoomIndex=0;
+function showZoom(index){
+ const figures=[...grid.querySelectorAll('figure')];
+ zoomIndex=(index+figures.length)%figures.length;
+ const card=figures[zoomIndex].parentElement;
+ const art=card.querySelector('.ia-weapon').cloneNode();
+ art.classList.remove('ia-scale');
+ document.getElementById('zoom-art').replaceChildren(art);
+ document.getElementById('zoom-name').textContent=card.querySelector('h3').textContent;
+ document.getElementById('zoom-info').textContent=card.querySelector('em').textContent+' · '+card.querySelector('small').textContent;
+ zoom.classList.toggle('light',grid.classList.contains('light'));
+ if(!zoom.open)zoom.showModal();
+}
+function openFrom(event){
+ const figure=event.target.closest('figure');
+ if(figure)showZoom([...grid.querySelectorAll('figure')].indexOf(figure));
+}
+grid.addEventListener('click',openFrom);
+grid.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openFrom(event)}});
+zoom.addEventListener('click',event=>{
+ const step=event.target.closest('[data-step]');
+ if(step)showZoom(zoomIndex+Number(step.dataset.step));else zoom.close();
+});
+zoom.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft')showZoom(zoomIndex-1);
+ if(event.key==='ArrowRight')showZoom(zoomIndex+1);
+});
 render(0);
 </script>
 </html>

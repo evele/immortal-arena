@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce armas pintadas · Immortal Arena</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#24252b;--ink:#ece8df;--soft:#aaa9ad;--line:#4a4b54;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{--bg:#d8d3c8;--ink:#211e22;--soft:#575259;--line:#a39d92}
+main{width:min(1500px,94%);margin:auto;padding:28px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font:700 30px/1.15 Georgia,serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:currentColor}:focus-visible{outline:3px solid #cf9139;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px;margin-top:32px}
+figure{margin:0}img{display:block;width:100%;height:auto}
+h2{font:700 20px/1.2 Georgia,serif;margin:14px 0 4px}p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:800px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><header><h1>Doce armas, doce ideas</h1><button id="bg" aria-pressed="false">Fondo claro</button></header><div class="row"></div></main>
+<script>
+const W=[['devil-blade','Devil Blade','Espada','Hoja viva con una vena de lava, calavera y cuernos en la guarda.'],
+['razor-sword','Razor Sword','Espada','Dos filos paralelos de distinto largo, unidos por puentes de oro.'],
+['slicer','Slicer','Hacha','Luna creciente con una piedra lunar en el centro.'],
+['devil-cutter','Devil Cutter','Hacha','La mandíbula de una bestia atada a un palo. Los dientes son el filo.'],
+['death-hammer','Death Hammer','Martillo','Rey muerto con corona de hierro, entre dos mazas y con mango de vértebras.'],
+['mjollir','Mjollir','Martillo','Mango corto, trenza de oro incrustada y correa para la muñeca.'],
+['trident','Trident','Asta','Bronce comido por el mar, con un tentáculo todavía aferrado.'],
+['fauchard','Fauchard','Asta','Un ala de plumas de acero abierta como guadaña.'],
+['bow-of-destruction','Bow of Destruction','Arco','La columna de un monstruo, con las espinas hacia el enemigo.'],
+['hellfire','Hellfire','Arco','Hierro negro en forma de llamas, agrietado por la lava.'],
+['staff-of-light','Staff of Light','Báculo','Esfera armilar con un sol atrapado adentro.'],
+['sorcerers-staff','Sorcerers Staff','Báculo','Una serpiente sube por la vara y custodia un ojo.']];
+document.querySelector('.row').innerHTML=W.map(([f,n,k,d])=>`<figure><a href="${f}.webp"><img src="${f}.webp" width="600" height="1500" alt="${n}"></a><figcaption><h2>${n}</h2><p>${k}. ${d}</p></figcaption></figure>`).join('');
+bg.onclick=()=>bg.setAttribute('aria-pressed',document.body.classList.toggle('light'));
+</script>
+</html>
