@@ -6,7 +6,7 @@ Discussion draft for the next season simulation. The [first season study](season
 
 1. The lord picks one available warrior and a trainer level. Show the trainer's stats and potential rewards before spending a session.
 2. Spend one training credit on confirmation, even on a loss. PvP attacks, opponent locks and the lord's battle record remain unchanged.
-3. Resolve an automatic seeded 1v1 using V2 initiative, hit, damage and defense. The trainer is neutral so hatred never applies. For the trial use the existing duel action limit with both sides set to the lord's level. Use full HP copies. For the trial include base stats and permanent stat allocations, ignoring equipment bonuses without changing equipped items. The original equipment rule is unknown. Training neither heals nor wounds the owned warrior.
+3. Resolve an automatic seeded 1v1 using V2 initiative, hit, damage and defense. The trainer is neutral so hatred never applies. For the trial use the existing duel action limit with both sides set to the lord's level. Use full HP copies. Keep both training modes open. Barehanded uses base stats and permanent allocations. Armed adds equipped bonuses after personal growth. Neither mode changes inventory. See the [opening comparison](first-item.md). The original equipment rule is unknown. Training neither heals nor wounds the owned warrior.
 4. Award personal XP only to the selected warrior. Any gold goes to the lord. No lord XP. Record the result, multiplier and rewards in the log.
 
 ## Daily credits
@@ -39,7 +39,7 @@ Both Human Assassin templates won all 1,000 attempts against trainer 20 on each 
 
 ## Personal progression
 
-Use twenty equal-level training victories per personal level as the pacing reference. Keep overflow. Each level grants one manually assigned point. Test +6% of the chosen base stat per point, accumulating fractional bonuses before rounding once. Compare concentrated Speed, Damage, Accuracy and HP investments against a balanced allocation. This replaces the old automatic bonus in the experiment. Evaluate both sources together before setting the final rates.
+Use twenty equal-level training victories per personal level as the pacing reference. Keep overflow. Each level grants one manually assigned point. Each point adds 4 HP or 1 to the chosen non-HP attribute. Add equipment bonuses last. The exact increments are based on player recollection. The [guide](iceman-newbie-guide.md#warrior-advice) recommends HP but gives no increment. Compare concentrated Speed, Damage, Accuracy and HP investments against a balanced allocation. This replaces the old automatic bonus in the experiment. Evaluate both sources together before setting the final rates.
 
 ## Reward trial
 

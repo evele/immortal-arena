@@ -36,19 +36,14 @@ Five daily PvP attacks are confirmed. The following are hypotheses for the first
 ### 3. Items And Equipment
 
 - Whether equipment enters MVP 1 or later.
-- Item classes and slots.
-- Item subclasses or restrictions by warrior class/race.
-- Stat bonuses per item type.
-- Minimum warrior level requirements.
-- Purchase/equip/unequip rules.
-- Whether items persist, bind, break, or can be sold later.
-
-Target doc: `docs/items-and-equipment.md`.
+- Use the [agreed equipment rules](items-and-equipment.md#first-equipment-trial). Compare opening affordability before tuning stats.
+- Extend the [first item study](first-item.md) to include PvP gold and the choice between saving attacks and spending them.
+- Review the [equipment study](equipment-study.md). Test moving training from the protected veteran to a new recruit. Review the [65% resale and armour trial](equipment-trade.md) before fixing the weakness percentage.
 
 ### 4. Economy And Rewards
 
 - Starting gold final MVP value.
-- Battle gold reward formula.
+- Use the [50% PvP gold baseline](economy-and-rewards.md) for equipment trials. Confirm draw payouts and rounding later.
 - XP reward formula.
 - Salary rules.
 - Healing/recovery costs.
@@ -75,7 +70,7 @@ Target doc: `docs/daily-loop-and-recovery.md`.
 - Example battle/training logs.
 - Original market unlock rhythm.
 - Salary, reset, and attack stacking behavior.
-- Tournament, fame, seasons, and special attributes are later inspiration, not MVP 0 requirements.
+- Tournaments, fame, seasons and special attributes are outside MVP 0. Revisit [prizes and training restrictions](design-notes.md#tournaments-deferred) when designing tournaments.
 
 ## Next Session Suggested Order
 

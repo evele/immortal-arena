@@ -37,6 +37,7 @@ function clamp(value: number, min: number, max: number): number {
 function buildBattleSide(side: BattleSide, sideId: SideId): BattleStateWarrior[] {
   return side.warriors.map((warrior) => ({
     id: warrior.id,
+    matchup: warrior.matchup,
     name: warrior.name,
     race: warrior.race,
     side: sideId,
@@ -177,13 +178,20 @@ function applyHatred(rolledDamage: number, attacker: BattleStateWarrior, defende
   };
 }
 
-function applyDefense(adjustedDamage: number, defender: BattleStateWarrior, model: CombatModel): number {
+// Trial: a matching weapon bypasses one quarter of the armour item's Defense only.
+export function effectiveDefense(attacker: Pick<BattleStateWarrior, "matchup">, defender: Pick<BattleStateWarrior, "stats" | "matchup">) {
+  const armour = defender.matchup?.armour;
+  if (!armour || attacker.matchup?.weapon !== armour.weakTo) return defender.stats.defense;
+  return defender.stats.defense - Math.min(defender.stats.defense, armour.defense) * 0.25;
+}
+
+function applyDefense(adjustedDamage: number, attacker: BattleStateWarrior, defender: BattleStateWarrior, model: CombatModel): number {
   if (model.defenseResolution === "H") {
     return Math.max(0, adjustedDamage - defender.stats.defense * DEFENSE_EFFECTIVE_RATE);
   }
 
   const defenseScale = model.diminishingDefenseScale ?? DIMINISHING_DEFENSE_SCALE;
-  return Math.floor((adjustedDamage * defenseScale) / (defender.stats.defense + defenseScale));
+  return Math.floor((adjustedDamage * defenseScale) / (effectiveDefense(attacker, defender) + defenseScale));
 }
 
 function buildOutcome(
@@ -334,7 +342,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
       } else {
         const rolledDamage = rollDamage(actor, model, rng);
         const { adjustedDamage, hatredApplied } = applyHatred(rolledDamage, actor, target, model);
-        const defendedDamage = applyDefense(adjustedDamage, target, model);
+        const defendedDamage = applyDefense(adjustedDamage, actor, target, model);
         let finalDamage = defendedDamage;
         const fullyAbsorbed =
           model.defenseResolution === "H" &&
@@ -675,7 +683,7 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
       if (rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel)) {
         const roll = rollDamage(actor, seasonModel, rng);
         const { adjustedDamage } = applyHatred(roll, actor, target, seasonModel);
-        target.currentHp -= applyDefense(adjustedDamage, target, seasonModel);
+        target.currentHp -= applyDefense(adjustedDamage, actor, target, seasonModel);
         if (target.currentHp <= 0) {
           alive.splice(alive.indexOf(target), 1);
           if (target.side === "attacker" && --attackers === 0) return "defender_win";

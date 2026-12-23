@@ -1,0 +1,601 @@
+/* <span class="ia-weapon ia-fire-axe" role="img" aria-label="Fire Axe"></span>
+   Set --weapon-size on the container. Add ia-scale for an upright comparison.
+   Crop boxes refer to the 1774 x 887 transparent sheets. */
+.ia-weapon {
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  width:var(--weapon-size,64px);
+  height:var(--weapon-size,64px);
+  vertical-align:middle;
+}
+.ia-weapon::before {
+  content:""; flex:none;
+  height:var(--icon-height);
+  aspect-ratio:var(--aspect);
+  background:var(--art) var(--origin) / var(--atlas-size) no-repeat;
+  transform:rotate(39deg);
+}
+.ia-weapon.ia-scale {
+  width:calc(var(--weapon-size,64px) / 2);
+  align-items:end;
+}
+.ia-weapon.ia-scale::before {
+  height:var(--relative-height);
+  transform:none;
+}
+.ia-rusty-sword {
+  --art:url("./forja.png");
+  --aspect:141 / 507;
+  --origin:7.47091% 96.05263%;
+  --atlas-size:1258.15603% 174.95069%;
+  --relative-height:45%;
+  --icon-height:86.45455%;
+}
+.ia-hatchet {
+  --art:url("./forja.png");
+  --aspect:148 / 324;
+  --origin:23.12423% 97.3357%;
+  --atlas-size:1198.64865% 273.76543%;
+  --relative-height:28.5%;
+  --icon-height:78.95455%;
+}
+.ia-hammer {
+  --art:url("./forja.png");
+  --aspect:162 / 291;
+  --origin:38.58561% 97.48322%;
+  --atlas-size:1095.06173% 304.811%;
+  --relative-height:25%;
+  --icon-height:77.36364%;
+}
+.ia-two-handed-sword {
+  --art:url("./forja.png");
+  --aspect:234 / 848;
+  --origin:56.1039% 61.53846%;
+  --atlas-size:758.11966% 104.59906%;
+  --relative-height:81.5%;
+  --icon-height:103.04545%;
+}
+.ia-two-handed-broad-axe {
+  --art:url("./forja.png");
+  --aspect:269 / 765;
+  --origin:76.14618% 87.70492%;
+  --atlas-size:659.47955% 115.94771%;
+  --relative-height:73%;
+  --icon-height:99.18182%;
+}
+.ia-two-handed-warhammer {
+  --art:url("./forja.png");
+  --aspect:224 / 777;
+  --origin:94.58065% 86.36364%;
+  --atlas-size:791.96429% 114.15701%;
+  --relative-height:75%;
+  --icon-height:100.09091%;
+}
+.ia-staff-of-power {
+  --art:url("./reliquias.png");
+  --aspect:141 / 840;
+  --origin:23.14758% 36.17021%;
+  --atlas-size:1258.15603% 105.59524%;
+  --relative-height:95%;
+  --icon-height:109.18182%;
+}
+.ia-fire-axe {
+  --art:url("./reliquias.png");
+  --aspect:273 / 692;
+  --origin:56.69554% 84.61538%;
+  --atlas-size:649.81685% 128.17919%;
+  --relative-height:70%;
+  --icon-height:97.81818%;
+}
+.ia-mjollir {
+  --art:url("./reliquias.png");
+  --aspect:259 / 385;
+  --origin:74.19142% 93.42629%;
+  --atlas-size:684.94208% 230.38961%;
+  --relative-height:38%;
+  --icon-height:83.27273%;
+}
+.ia-soul-slicer {
+  --art:url("./reliquias.png");
+  --aspect:228 / 765;
+  --origin:94.30789% 75.40984%;
+  --atlas-size:778.07018% 115.94771%;
+  --relative-height:75%;
+  --icon-height:100.09091%;
+}
+.ia-common-sword {
+  --art:url("./hojas.png");
+  --aspect:201 / 717;
+  --origin:1.52575% 72.94118%;
+  --atlas-size:882.58706% 123.7099%;
+  --relative-height:49%;
+  --icon-height:88.27273%;
+}
+.ia-cutlass {
+  --art:url("./hojas.png");
+  --aspect:161 / 630;
+  --origin:14.87911% 81.71206%;
+  --atlas-size:1101.86335% 140.79365%;
+  --relative-height:42%;
+  --icon-height:85.09091%;
+}
+.ia-silver-rapier {
+  --art:url("./hojas.png");
+  --aspect:168 / 840;
+  --origin:28.08219% 6.38298%;
+  --atlas-size:1055.95238% 105.59524%;
+  --relative-height:72.5%;
+  --icon-height:98.95455%;
+}
+.ia-bastard-sword {
+  --art:url("./hojas.png");
+  --aspect:217 / 780;
+  --origin:41.6185% 58.8785%;
+  --atlas-size:817.51152% 113.71795%;
+  --relative-height:65%;
+  --icon-height:95.54545%;
+}
+.ia-falchion {
+  --art:url("./hojas.png");
+  --aspect:185 / 696;
+  --origin:55.38074% 76.96335%;
+  --atlas-size:958.91892% 127.44253%;
+  --relative-height:49.5%;
+  --icon-height:88.5%;
+}
+.ia-razor-sword {
+  --art:url("./hojas.png");
+  --aspect:179 / 737;
+  --origin:68.21317% 70.66667%;
+  --atlas-size:991.06145% 120.35278%;
+  --relative-height:61.5%;
+  --icon-height:93.95455%;
+}
+.ia-devil-blade {
+  --art:url("./hojas.png");
+  --aspect:228 / 735;
+  --origin:82.85899% 71.71053%;
+  --atlas-size:778.07018% 120.68027%;
+  --relative-height:74.5%;
+  --icon-height:99.86364%;
+}
+.ia-sword-of-damocles {
+  --art:url("./hojas.png");
+  --aspect:247 / 815;
+  --origin:99.01768% 34.72222%;
+  --atlas-size:718.21862% 108.83436%;
+  --relative-height:77%;
+  --icon-height:101%;
+}
+.ia-reflex-bow {
+  --art:url("./arcos-altos.png");
+  --aspect:198 / 877;
+  --origin:4.56853% 30%;
+  --atlas-size:895.9596% 101.14025%;
+  --relative-height:66.5%;
+  --icon-height:96.22727%;
+}
+.ia-heartseeker {
+  --art:url("./arcos-altos.png");
+  --aspect:196 / 878;
+  --origin:22.87706% 33.33333%;
+  --atlas-size:905.10204% 101.02506%;
+  --relative-height:80%;
+  --icon-height:102.36364%;
+}
+.ia-war-bow {
+  --art:url("./arcos-altos.png");
+  --aspect:219 / 877;
+  --origin:41.09325% 30%;
+  --atlas-size:810.04566% 101.14025%;
+  --relative-height:85%;
+  --icon-height:104.63636%;
+}
+.ia-fire-bow {
+  --art:url("./arcos-altos.png");
+  --aspect:214 / 876;
+  --origin:59.48718% 27.27273%;
+  --atlas-size:828.97196% 101.25571%;
+  --relative-height:78%;
+  --icon-height:101.45455%;
+}
+.ia-bow-of-destruction {
+  --art:url("./arcos-altos.png");
+  --aspect:225 / 877;
+  --origin:78.95416% 30%;
+  --atlas-size:788.44444% 101.14025%;
+  --relative-height:87%;
+  --icon-height:105.54545%;
+}
+.ia-hellfire {
+  --art:url("./arcos-altos.png");
+  --aspect:221 / 877;
+  --origin:97.61751% 30%;
+  --atlas-size:802.71493% 101.14025%;
+  --relative-height:83%;
+  --icon-height:103.72727%;
+}
+.ia-axe {
+  --art:url("./hachas.png");
+  --aspect:173 / 482;
+  --origin:0.93691% 90.37037%;
+  --atlas-size:1025.43353% 184.0249%;
+  --relative-height:33.5%;
+  --icon-height:81.22727%;
+}
+.ia-war-axe {
+  --art:url("./hachas.png");
+  --aspect:226 / 586;
+  --origin:15.31008% 87.70764%;
+  --atlas-size:784.95575% 151.36519%;
+  --relative-height:41.5%;
+  --icon-height:84.86364%;
+}
+.ia-broad-axe {
+  --art:url("./hachas.png");
+  --aspect:228 / 614;
+  --origin:31.88875% 86.44689%;
+  --atlas-size:778.07018% 144.46254%;
+  --relative-height:45%;
+  --icon-height:86.45455%;
+}
+.ia-two-handed-axe {
+  --art:url("./hachas.png");
+  --aspect:232 / 806;
+  --origin:48.31388% 50.61728%;
+  --atlas-size:764.65517% 110.04963%;
+  --relative-height:66%;
+  --icon-height:96%;
+}
+.ia-great-axe {
+  --art:url("./hachas.png");
+  --aspect:307 / 821;
+  --origin:67.621% 50%;
+  --atlas-size:577.85016% 108.03898%;
+  --relative-height:79%;
+  --icon-height:101.90909%;
+}
+.ia-slicer {
+  --art:url("./hachas.png");
+  --aspect:169 / 809;
+  --origin:81.68224% 53.84615%;
+  --atlas-size:1049.70414% 109.64153%;
+  --relative-height:69.5%;
+  --icon-height:97.59091%;
+}
+.ia-devil-cutter {
+  --art:url("./hachas.png");
+  --aspect:268 / 819;
+  --origin:99.7344% 48.52941%;
+  --atlas-size:661.9403% 108.30281%;
+  --relative-height:74%;
+  --icon-height:99.63636%;
+}
+.ia-heavy-hammer {
+  --art:url("./martillos.png");
+  --aspect:207 / 426;
+  --origin:0.63816% 86.11714%;
+  --atlas-size:857.00483% 208.21596%;
+  --relative-height:31%;
+  --icon-height:80.09091%;
+}
+.ia-long-hafted-hammer {
+  --art:url("./martillos.png");
+  --aspect:153 / 746;
+  --origin:13.3868% 57.44681%;
+  --atlas-size:1159.47712% 118.9008%;
+  --relative-height:55%;
+  --icon-height:91%;
+}
+.ia-two-handed-hammer {
+  --art:url("./martillos.png");
+  --aspect:190 / 787;
+  --origin:23.61111% 41%;
+  --atlas-size:933.68421% 112.70648%;
+  --relative-height:65%;
+  --icon-height:95.54545%;
+}
+.ia-warhammer {
+  --art:url("./martillos.png");
+  --aspect:201 / 731;
+  --origin:35.85505% 61.53846%;
+  --atlas-size:882.58706% 121.34063%;
+  --relative-height:56.5%;
+  --icon-height:91.68182%;
+}
+.ia-heavy-warhammer {
+  --art:url("./martillos.png");
+  --aspect:213 / 765;
+  --origin:49.32735% 50.81967%;
+  --atlas-size:832.86385% 115.94771%;
+  --relative-height:70.5%;
+  --icon-height:98.04545%;
+}
+.ia-admantium-hammer {
+  --art:url("./martillos.png");
+  --aspect:181 / 728;
+  --origin:61.77024% 61.63522%;
+  --atlas-size:980.1105% 121.84066%;
+  --relative-height:61.5%;
+  --icon-height:93.95455%;
+}
+.ia-thunder-hammer {
+  --art:url("./martillos.png");
+  --aspect:205 / 740;
+  --origin:74.37859% 55.10204%;
+  --atlas-size:865.36585% 119.86486%;
+  --relative-height:64.5%;
+  --icon-height:95.31818%;
+}
+.ia-storm-hammer {
+  --art:url("./martillos.png");
+  --aspect:197 / 763;
+  --origin:87.06405% 51.6129%;
+  --atlas-size:900.50761% 116.25164%;
+  --relative-height:72%;
+  --icon-height:98.72727%;
+}
+.ia-death-hammer {
+  --art:url("./martillos.png");
+  --aspect:199 / 779;
+  --origin:99.74603% 44.44444%;
+  --atlas-size:891.45729% 113.86393%;
+  --relative-height:75.5%;
+  --icon-height:100.31818%;
+}
+.ia-common-staff {
+  --art:url("./baculos.png");
+  --aspect:103 / 858;
+  --origin:4.54817% 34.48276%;
+  --atlas-size:1722.3301% 103.37995%;
+  --relative-height:84.5%;
+  --icon-height:104.40909%;
+}
+.ia-strengthened-staff {
+  --art:url("./baculos.png");
+  --aspect:78 / 857;
+  --origin:15.97877% 33.33333%;
+  --atlas-size:2274.35897% 103.50058%;
+  --relative-height:86%;
+  --icon-height:105.09091%;
+}
+.ia-composite-staff {
+  --art:url("./baculos.png");
+  --aspect:93 / 862;
+  --origin:27.00773% 24%;
+  --atlas-size:1907.52688% 102.90023%;
+  --relative-height:89%;
+  --icon-height:106.45455%;
+}
+.ia-iron-staff {
+  --art:url("./baculos.png");
+  --aspect:97 / 860;
+  --origin:38.40191% 29.62963%;
+  --atlas-size:1828.86598% 103.13953%;
+  --relative-height:87%;
+  --icon-height:105.54545%;
+}
+.ia-wizards-staff {
+  --art:url("./baculos.png");
+  --aspect:166 / 860;
+  --origin:50% 29.62963%;
+  --atlas-size:1068.6747% 103.13953%;
+  --relative-height:92%;
+  --icon-height:107.81818%;
+}
+.ia-adamantium-staff {
+  --art:url("./baculos.png");
+  --aspect:139 / 863;
+  --origin:61.95719% 25%;
+  --atlas-size:1276.25899% 102.781%;
+  --relative-height:89.5%;
+  --icon-height:106.68182%;
+}
+.ia-staff-of-light {
+  --art:url("./baculos.png");
+  --aspect:179 / 861;
+  --origin:74.42006% 26.92308%;
+  --atlas-size:991.06145% 103.01974%;
+  --relative-height:94%;
+  --icon-height:108.72727%;
+}
+.ia-rune-staff {
+  --art:url("./baculos.png");
+  --aspect:154 / 863;
+  --origin:86.04938% 25%;
+  --atlas-size:1151.94805% 102.781%;
+  --relative-height:92.5%;
+  --icon-height:108.04545%;
+}
+.ia-sorcerers-staff {
+  --art:url("./baculos.png");
+  --aspect:197 / 860;
+  --origin:99.30247% 33.33333%;
+  --atlas-size:900.50761% 103.13953%;
+  --relative-height:96.5%;
+  --icon-height:109.86364%;
+}
+.ia-bec-de-corbin {
+  --art:url("./astas.png");
+  --aspect:190 / 808;
+  --origin:2.08333% 88.60759%;
+  --atlas-size:933.68421% 109.77723%;
+  --relative-height:83%;
+  --icon-height:103.72727%;
+}
+.ia-bill-hook {
+  --art:url("./astas.png");
+  --aspect:121 / 792;
+  --origin:15.24501% 90.52632%;
+  --atlas-size:1466.1157% 111.99495%;
+  --relative-height:87%;
+  --icon-height:105.54545%;
+}
+.ia-glaive {
+  --art:url("./astas.png");
+  --aspect:88 / 858;
+  --origin:27.04626% 72.41379%;
+  --atlas-size:2015.90909% 103.37995%;
+  --relative-height:92.5%;
+  --icon-height:108.04545%;
+}
+.ia-pike {
+  --art:url("./astas.png");
+  --aspect:62 / 873;
+  --origin:38.37617% 35.71429%;
+  --atlas-size:2861.29032% 101.60367%;
+  --relative-height:100%;
+  --icon-height:110%;
+}
+.ia-fauchard {
+  --art:url("./astas.png");
+  --aspect:175 / 819;
+  --origin:50.46904% 86.76471%;
+  --atlas-size:1013.71429% 108.30281%;
+  --relative-height:94%;
+  --icon-height:108.72727%;
+}
+.ia-corseque {
+  --art:url("./astas.png");
+  --aspect:196 / 849;
+  --origin:62.35741% 78.94737%;
+  --atlas-size:905.10204% 104.47585%;
+  --relative-height:93%;
+  --icon-height:108.27273%;
+}
+.ia-bardiche {
+  --art:url("./astas.png");
+  --aspect:168 / 828;
+  --origin:74.22167% 86.44068%;
+  --atlas-size:1055.95238% 107.1256%;
+  --relative-height:88%;
+  --icon-height:106%;
+}
+.ia-halberd {
+  --art:url("./astas.png");
+  --aspect:193 / 875;
+  --origin:87.47628% 33.33333%;
+  --atlas-size:919.17098% 101.37143%;
+  --relative-height:95.5%;
+  --icon-height:109.40909%;
+}
+.ia-trident {
+  --art:url("./astas.png");
+  --aspect:160 / 874;
+  --origin:98.51301% 38.46154%;
+  --atlas-size:1108.75% 101.48741%;
+  --relative-height:92%;
+  --icon-height:107.81818%;
+}
+.ia-short-bow {
+  --art:url("./arcos.png");
+  --aspect:168 / 631;
+  --origin:5.35492% 76.5625%;
+  --atlas-size:1055.95238% 140.57052%;
+  --relative-height:54%;
+  --icon-height:90.54545%;
+}
+.ia-bow {
+  --art:url("./arcos.png");
+  --aspect:180 / 769;
+  --origin:23.65119% 88.13559%;
+  --atlas-size:985.55556% 115.3446%;
+  --relative-height:72%;
+  --icon-height:98.72727%;
+}
+.ia-long-bow {
+  --art:url("./arcos.png");
+  --aspect:158 / 887;
+  --origin:41.15099% NaN%;
+  --atlas-size:1122.78481% 100%;
+  --relative-height:91%;
+  --icon-height:107.36364%;
+}
+.ia-composite-short-bow {
+  --art:url("./arcos.png");
+  --aspect:201 / 723;
+  --origin:59.822% 79.26829%;
+  --atlas-size:882.58706% 122.68326%;
+  --relative-height:57%;
+  --icon-height:91.90909%;
+}
+.ia-composite-bow {
+  --art:url("./arcos.png");
+  --aspect:190 / 765;
+  --origin:78.47222% 86.06557%;
+  --atlas-size:933.68421% 115.94771%;
+  --relative-height:71.5%;
+  --icon-height:98.5%;
+}
+.ia-composite-long-bow {
+  --art:url("./arcos.png");
+  --aspect:182 / 887;
+  --origin:96.29397% NaN%;
+  --atlas-size:974.72527% 100%;
+  --relative-height:89%;
+  --icon-height:106.45455%;
+}
+.ia-neptunes-trident {
+  --art:url("./torneo.png");
+  --aspect:216 / 809;
+  --origin:1.54044% 17.94872%;
+  --atlas-size:821.2963% 109.64153%;
+  --relative-height:92.5%;
+  --icon-height:108.04545%;
+}
+.ia-soul-piercer {
+  --art:url("./torneo.png");
+  --aspect:178 / 772;
+  --origin:16.10276% 34.78261%;
+  --atlas-size:996.62921% 114.89637%;
+  --relative-height:81%;
+  --icon-height:102.81818%;
+}
+.ia-spirit-glaive {
+  --art:url("./torneo.png");
+  --aspect:144 / 819;
+  --origin:29.5092% 4.41176%;
+  --atlas-size:1231.94444% 108.30281%;
+  --relative-height:94%;
+  --icon-height:108.72727%;
+}
+.ia-ethereal-carver {
+  --art:url("./torneo.png");
+  --aspect:257 / 678;
+  --origin:41.52933% 67.94258%;
+  --atlas-size:690.27237% 130.82596%;
+  --relative-height:67.5%;
+  --icon-height:96.68182%;
+}
+.ia-soul-carver {
+  --art:url("./torneo.png");
+  --aspect:242 / 673;
+  --origin:57.96345% 68.69159%;
+  --atlas-size:733.05785% 131.79792%;
+  --relative-height:65%;
+  --icon-height:95.54545%;
+}
+.ia-ethereal-slicer {
+  --art:url("./torneo.png");
+  --aspect:196 / 821;
+  --origin:71.60963% 1.51515%;
+  --atlas-size:905.10204% 108.03898%;
+  --relative-height:78%;
+  --icon-height:101.45455%;
+}
+.ia-ethereal-piercer {
+  --art:url("./torneo.png");
+  --aspect:208 / 780;
+  --origin:84.73819% 34.57944%;
+  --atlas-size:852.88462% 113.71795%;
+  --relative-height:84.5%;
+  --icon-height:104.40909%;
+}
+.ia-ethereal-crusher {
+  --art:url("./torneo.png");
+  --aspect:214 / 822;
+  --origin:99.67949% 1.53846%;
+  --atlas-size:828.97196% 107.90754%;
+  --relative-height:95%;
+  --icon-height:109.18182%;
+}

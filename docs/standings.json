@@ -1,0 +1,1908 @@
+[
+  {
+    "armed": false,
+    "worlds": 27,
+    "all": {
+      "n": 2700,
+      "titles": 27,
+      "podium": 81,
+      "top10": 270,
+      "bottom10": 270,
+      "last": 27,
+      "mean30": 50.15,
+      "mean60": 50.5,
+      "meanRank": 50.5,
+      "medianRank": 50.5,
+      "meanLevel": 37.26,
+      "highestAttackWins": 27,
+      "highestTotalWins": 27,
+      "attack": {
+        "fights": 2225227,
+        "wins": 1099599,
+        "draws": 9670,
+        "losses": 1115958,
+        "winPct": 49.42
+      },
+      "defense": {
+        "fights": 2225227,
+        "wins": 1115958,
+        "draws": 9670,
+        "losses": 1099599,
+        "winPct": 50.15
+      }
+    },
+    "plans": {
+      "army": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 252,
+        "last": 27,
+        "mean30": 89.51,
+        "mean60": 89.64,
+        "meanRank": 85.17,
+        "medianRank": 89,
+        "meanLevel": 22.64,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 295770,
+          "wins": 122192,
+          "draws": 1016,
+          "losses": 172562,
+          "winPct": 41.31
+        },
+        "defense": {
+          "fights": 299205,
+          "wins": 160321,
+          "draws": 1018,
+          "losses": 137866,
+          "winPct": 53.58
+        }
+      },
+      "attacks": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 84,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 32.48,
+        "mean60": 32.72,
+        "meanRank": 35.29,
+        "medianRank": 39,
+        "meanLevel": 43.72,
+        "highestAttackWins": 27,
+        "highestTotalWins": 12,
+        "attack": {
+          "fights": 779025,
+          "wins": 302818,
+          "draws": 1105,
+          "losses": 475102,
+          "winPct": 38.87
+        },
+        "defense": {
+          "fights": 490785,
+          "wins": 163447,
+          "draws": 754,
+          "losses": 326584,
+          "winPct": 33.3
+        }
+      },
+      "balanced": {
+        "n": 540,
+        "titles": 27,
+        "podium": 81,
+        "top10": 186,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 30.9,
+        "mean60": 18.84,
+        "meanRank": 19.59,
+        "medianRank": 17,
+        "meanLevel": 49.37,
+        "highestAttackWins": 0,
+        "highestTotalWins": 15,
+        "attack": {
+          "fights": 489165,
+          "wins": 296152,
+          "draws": 5555,
+          "losses": 187458,
+          "winPct": 60.54
+        },
+        "defense": {
+          "fights": 543807,
+          "wins": 281121,
+          "draws": 5471,
+          "losses": 257215,
+          "winPct": 51.69
+        }
+      },
+      "salary": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 4,
+        "last": 0,
+        "mean30": 30.99,
+        "mean60": 42.29,
+        "meanRank": 46.83,
+        "medianRank": 43,
+        "meanLevel": 38.37,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 340195,
+          "wins": 206151,
+          "draws": 1537,
+          "losses": 132507,
+          "winPct": 60.6
+        },
+        "defense": {
+          "fights": 517197,
+          "wins": 305002,
+          "draws": 1929,
+          "losses": 210266,
+          "winPct": 58.97
+        }
+      },
+      "training": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 14,
+        "last": 0,
+        "mean30": 66.88,
+        "mean60": 68.99,
+        "meanRank": 65.62,
+        "medianRank": 68,
+        "meanLevel": 32.21,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 321072,
+          "wins": 172286,
+          "draws": 457,
+          "losses": 148329,
+          "winPct": 53.66
+        },
+        "defense": {
+          "fights": 374233,
+          "wins": 206067,
+          "draws": 498,
+          "losses": 167668,
+          "winPct": 55.06
+        }
+      }
+    },
+    "policies": {
+      "mixed": {
+        "n": 900,
+        "titles": 0,
+        "podium": 0,
+        "top10": 25,
+        "bottom10": 36,
+        "last": 7,
+        "mean30": 48.52,
+        "mean60": 45.57,
+        "meanRank": 50.11,
+        "medianRank": 49,
+        "meanLevel": 37.4,
+        "highestAttackWins": 15,
+        "highestTotalWins": 1,
+        "attack": {
+          "fights": 751753,
+          "wins": 366165,
+          "draws": 2765,
+          "losses": 382823,
+          "winPct": 48.71
+        },
+        "defense": {
+          "fights": 769156,
+          "wins": 371469,
+          "draws": 2767,
+          "losses": 394920,
+          "winPct": 48.3
+        }
+      },
+      "recruits": {
+        "n": 900,
+        "titles": 27,
+        "podium": 81,
+        "top10": 244,
+        "bottom10": 39,
+        "last": 7,
+        "mean30": 50.98,
+        "mean60": 43.17,
+        "meanRank": 33.55,
+        "medianRank": 27,
+        "meanLevel": 43.91,
+        "highestAttackWins": 4,
+        "highestTotalWins": 25,
+        "attack": {
+          "fights": 757593,
+          "wins": 444673,
+          "draws": 5964,
+          "losses": 306956,
+          "winPct": 58.7
+        },
+        "defense": {
+          "fights": 781551,
+          "wins": 436553,
+          "draws": 6008,
+          "losses": 338990,
+          "winPct": 55.86
+        }
+      },
+      "veterans": {
+        "n": 900,
+        "titles": 0,
+        "podium": 0,
+        "top10": 1,
+        "bottom10": 195,
+        "last": 13,
+        "mean30": 50.95,
+        "mean60": 62.76,
+        "meanRank": 67.84,
+        "medianRank": 73,
+        "meanLevel": 30.48,
+        "highestAttackWins": 8,
+        "highestTotalWins": 1,
+        "attack": {
+          "fights": 715881,
+          "wins": 288761,
+          "draws": 941,
+          "losses": 426179,
+          "winPct": 40.34
+        },
+        "defense": {
+          "fights": 674520,
+          "wins": 307936,
+          "draws": 895,
+          "losses": 365689,
+          "winPct": 45.65
+        }
+      }
+    },
+    "combinations": {
+      "army/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 36,
+        "last": 7,
+        "mean30": 89.22,
+        "mean60": 87.07,
+        "meanRank": 81.27,
+        "medianRank": 80.5,
+        "meanLevel": 25.3,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 99959,
+          "wins": 45050,
+          "draws": 483,
+          "losses": 54426,
+          "winPct": 45.07
+        },
+        "defense": {
+          "fights": 102779,
+          "wins": 55605,
+          "draws": 475,
+          "losses": 46699,
+          "winPct": 54.1
+        }
+      },
+      "army/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 39,
+        "last": 7,
+        "mean30": 89.24,
+        "mean60": 87.12,
+        "meanRank": 78.87,
+        "medianRank": 78,
+        "meanLevel": 26.06,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 100149,
+          "wins": 46379,
+          "draws": 443,
+          "losses": 53327,
+          "winPct": 46.31
+        },
+        "defense": {
+          "fights": 102881,
+          "wins": 57099,
+          "draws": 452,
+          "losses": 45330,
+          "winPct": 55.5
+        }
+      },
+      "army/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 177,
+        "last": 13,
+        "mean30": 90.05,
+        "mean60": 94.72,
+        "meanRank": 95.37,
+        "medianRank": 95,
+        "meanLevel": 16.55,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 95662,
+          "wins": 30763,
+          "draws": 90,
+          "losses": 64809,
+          "winPct": 32.16
+        },
+        "defense": {
+          "fights": 93545,
+          "wins": 47617,
+          "draws": 91,
+          "losses": 45837,
+          "winPct": 50.9
+        }
+      },
+      "attacks/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 4,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 29.05,
+        "mean60": 28.91,
+        "meanRank": 39.43,
+        "medianRank": 42,
+        "meanLevel": 41.67,
+        "highestAttackWins": 15,
+        "highestTotalWins": 1,
+        "attack": {
+          "fights": 264694,
+          "wins": 97348,
+          "draws": 204,
+          "losses": 167142,
+          "winPct": 36.78
+        },
+        "defense": {
+          "fights": 165188,
+          "wins": 52526,
+          "draws": 150,
+          "losses": 112512,
+          "winPct": 31.8
+        }
+      },
+      "attacks/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 80,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 35.01,
+        "mean60": 24.16,
+        "meanRank": 12.79,
+        "medianRank": 11,
+        "meanLevel": 52.5,
+        "highestAttackWins": 4,
+        "highestTotalWins": 10,
+        "attack": {
+          "fights": 261663,
+          "wins": 125770,
+          "draws": 687,
+          "losses": 135206,
+          "winPct": 48.07
+        },
+        "defense": {
+          "fights": 178380,
+          "wins": 64911,
+          "draws": 466,
+          "losses": 113003,
+          "winPct": 36.39
+        }
+      },
+      "attacks/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 33.37,
+        "mean60": 45.09,
+        "meanRank": 53.64,
+        "medianRank": 56,
+        "meanLevel": 37,
+        "highestAttackWins": 8,
+        "highestTotalWins": 1,
+        "attack": {
+          "fights": 252668,
+          "wins": 79700,
+          "draws": 214,
+          "losses": 172754,
+          "winPct": 31.54
+        },
+        "defense": {
+          "fights": 147217,
+          "wins": 46010,
+          "draws": 138,
+          "losses": 101069,
+          "winPct": 31.25
+        }
+      },
+      "balanced/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 21,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 28.89,
+        "mean60": 13.55,
+        "meanRank": 19,
+        "medianRank": 17,
+        "meanLevel": 48.74,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 164807,
+          "wins": 95969,
+          "draws": 1521,
+          "losses": 67317,
+          "winPct": 58.23
+        },
+        "defense": {
+          "fights": 189246,
+          "wins": 86021,
+          "draws": 1488,
+          "losses": 101737,
+          "winPct": 45.45
+        }
+      },
+      "balanced/recruits": {
+        "n": 180,
+        "titles": 27,
+        "podium": 81,
+        "top10": 164,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 28.07,
+        "mean60": 9.61,
+        "meanRank": 5.01,
+        "medianRank": 4,
+        "meanLevel": 57.09,
+        "highestAttackWins": 0,
+        "highestTotalWins": 15,
+        "attack": {
+          "fights": 169805,
+          "wins": 122816,
+          "draws": 3646,
+          "losses": 43343,
+          "winPct": 72.33
+        },
+        "defense": {
+          "fights": 168419,
+          "wins": 100705,
+          "draws": 3593,
+          "losses": 64121,
+          "winPct": 59.79
+        }
+      },
+      "balanced/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 1,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 35.75,
+        "mean60": 33.36,
+        "meanRank": 34.76,
+        "medianRank": 35,
+        "meanLevel": 42.28,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 154553,
+          "wins": 77367,
+          "draws": 388,
+          "losses": 76798,
+          "winPct": 50.06
+        },
+        "defense": {
+          "fights": 186142,
+          "wins": 94395,
+          "draws": 390,
+          "losses": 91357,
+          "winPct": 50.71
+        }
+      },
+      "salary/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 29.47,
+        "mean60": 30.56,
+        "meanRank": 41.99,
+        "medianRank": 43,
+        "meanLevel": 40.13,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 115362,
+          "wins": 71993,
+          "draws": 446,
+          "losses": 42923,
+          "winPct": 62.41
+        },
+        "defense": {
+          "fights": 190003,
+          "wins": 116087,
+          "draws": 542,
+          "losses": 73374,
+          "winPct": 61.1
+        }
+      },
+      "salary/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 34.13,
+        "mean60": 34.41,
+        "meanRank": 27.38,
+        "medianRank": 28,
+        "meanLevel": 44.42,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 116164,
+          "wins": 79448,
+          "draws": 941,
+          "losses": 35775,
+          "winPct": 68.39
+        },
+        "defense": {
+          "fights": 192850,
+          "wins": 122047,
+          "draws": 1208,
+          "losses": 69595,
+          "winPct": 63.29
+        }
+      },
+      "salary/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 4,
+        "last": 0,
+        "mean30": 29.36,
+        "mean60": 61.92,
+        "meanRank": 71.11,
+        "medianRank": 72,
+        "meanLevel": 30.58,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 108669,
+          "wins": 54710,
+          "draws": 150,
+          "losses": 53809,
+          "winPct": 50.35
+        },
+        "defense": {
+          "fights": 134344,
+          "wins": 66868,
+          "draws": 179,
+          "losses": 67297,
+          "winPct": 49.77
+        }
+      },
+      "training/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 65.98,
+        "mean60": 67.76,
+        "meanRank": 68.87,
+        "medianRank": 68,
+        "meanLevel": 31.16,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 106931,
+          "wins": 55805,
+          "draws": 111,
+          "losses": 51015,
+          "winPct": 52.19
+        },
+        "defense": {
+          "fights": 121940,
+          "wins": 61230,
+          "draws": 112,
+          "losses": 60598,
+          "winPct": 50.21
+        }
+      },
+      "training/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 68.43,
+        "mean60": 60.54,
+        "meanRank": 43.67,
+        "medianRank": 43.5,
+        "meanLevel": 39.48,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 109812,
+          "wins": 70260,
+          "draws": 247,
+          "losses": 39305,
+          "winPct": 63.98
+        },
+        "defense": {
+          "fights": 139021,
+          "wins": 91791,
+          "draws": 289,
+          "losses": 46941,
+          "winPct": 66.03
+        }
+      },
+      "training/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 14,
+        "last": 0,
+        "mean30": 66.23,
+        "mean60": 78.68,
+        "meanRank": 84.32,
+        "medianRank": 85,
+        "meanLevel": 25.99,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 104329,
+          "wins": 46221,
+          "draws": 99,
+          "losses": 58009,
+          "winPct": 44.3
+        },
+        "defense": {
+          "fights": 113272,
+          "wins": 53046,
+          "draws": 97,
+          "losses": 60129,
+          "winPct": 46.83
+        }
+      }
+    },
+    "arrivals": {
+      "first": {
+        "n": 1800,
+        "titles": 24,
+        "podium": 61,
+        "top10": 195,
+        "bottom10": 152,
+        "last": 9,
+        "mean30": 45.37,
+        "mean60": 48.83,
+        "meanRank": 49.47,
+        "medianRank": 50,
+        "meanLevel": 38.03,
+        "highestAttackWins": 26,
+        "highestTotalWins": 25,
+        "attack": {
+          "fights": 1515819,
+          "wins": 760039,
+          "draws": 7008,
+          "losses": 748772,
+          "winPct": 50.14
+        },
+        "defense": {
+          "fights": 1516934,
+          "wins": 752761,
+          "draws": 7058,
+          "losses": 757115,
+          "winPct": 49.62
+        }
+      },
+      "later": {
+        "n": 900,
+        "titles": 3,
+        "podium": 20,
+        "top10": 75,
+        "bottom10": 118,
+        "last": 18,
+        "mean30": 59.7,
+        "mean60": 53.82,
+        "meanRank": 52.57,
+        "medianRank": 52,
+        "meanLevel": 35.73,
+        "highestAttackWins": 1,
+        "highestTotalWins": 2,
+        "attack": {
+          "fights": 709408,
+          "wins": 339560,
+          "draws": 2662,
+          "losses": 367186,
+          "winPct": 47.87
+        },
+        "defense": {
+          "fights": 708293,
+          "wins": 363197,
+          "draws": 2612,
+          "losses": 342484,
+          "winPct": 51.28
+        }
+      }
+    },
+    "versus": {
+      "army": {
+        "army": {
+          "fights": 206397,
+          "wins": 85166,
+          "draws": 854,
+          "losses": 120377,
+          "winPct": 41.26
+        },
+        "attacks": {
+          "fights": 8655,
+          "wins": 3304,
+          "draws": 36,
+          "losses": 5315,
+          "winPct": 38.17
+        },
+        "balanced": {
+          "fights": 8671,
+          "wins": 2488,
+          "draws": 39,
+          "losses": 6144,
+          "winPct": 28.69
+        },
+        "salary": {
+          "fights": 16608,
+          "wins": 7376,
+          "draws": 54,
+          "losses": 9178,
+          "winPct": 44.41
+        },
+        "training": {
+          "fights": 55439,
+          "wins": 23858,
+          "draws": 33,
+          "losses": 31548,
+          "winPct": 43.03
+        }
+      },
+      "attacks": {
+        "army": {
+          "fights": 13503,
+          "wins": 7873,
+          "draws": 49,
+          "losses": 5581,
+          "winPct": 58.31
+        },
+        "attacks": {
+          "fights": 216289,
+          "wins": 114655,
+          "draws": 216,
+          "losses": 101418,
+          "winPct": 53.01
+        },
+        "balanced": {
+          "fights": 237826,
+          "wins": 84692,
+          "draws": 210,
+          "losses": 152924,
+          "winPct": 35.61
+        },
+        "salary": {
+          "fights": 225511,
+          "wins": 68064,
+          "draws": 533,
+          "losses": 156914,
+          "winPct": 30.18
+        },
+        "training": {
+          "fights": 85896,
+          "wins": 27534,
+          "draws": 97,
+          "losses": 58265,
+          "winPct": 32.06
+        }
+      },
+      "balanced": {
+        "army": {
+          "fights": 10258,
+          "wins": 7392,
+          "draws": 49,
+          "losses": 2817,
+          "winPct": 72.06
+        },
+        "attacks": {
+          "fights": 138505,
+          "wins": 110700,
+          "draws": 234,
+          "losses": 27571,
+          "winPct": 79.92
+        },
+        "balanced": {
+          "fights": 192031,
+          "wins": 108075,
+          "draws": 5076,
+          "losses": 78880,
+          "winPct": 56.28
+        },
+        "salary": {
+          "fights": 119456,
+          "wins": 55207,
+          "draws": 160,
+          "losses": 64089,
+          "winPct": 46.22
+        },
+        "training": {
+          "fights": 28915,
+          "wins": 14778,
+          "draws": 36,
+          "losses": 14101,
+          "winPct": 51.11
+        }
+      },
+      "salary": {
+        "army": {
+          "fights": 16456,
+          "wins": 9044,
+          "draws": 33,
+          "losses": 7379,
+          "winPct": 54.96
+        },
+        "attacks": {
+          "fights": 85804,
+          "wins": 68406,
+          "draws": 209,
+          "losses": 17189,
+          "winPct": 79.72
+        },
+        "balanced": {
+          "fights": 82059,
+          "wins": 50612,
+          "draws": 124,
+          "losses": 31323,
+          "winPct": 61.68
+        },
+        "salary": {
+          "fights": 96701,
+          "wins": 49105,
+          "draws": 1002,
+          "losses": 46594,
+          "winPct": 50.78
+        },
+        "training": {
+          "fights": 59175,
+          "wins": 28984,
+          "draws": 169,
+          "losses": 30022,
+          "winPct": 48.98
+        }
+      },
+      "training": {
+        "army": {
+          "fights": 52591,
+          "wins": 28391,
+          "draws": 33,
+          "losses": 24167,
+          "winPct": 53.98
+        },
+        "attacks": {
+          "fights": 41532,
+          "wins": 29519,
+          "draws": 59,
+          "losses": 11954,
+          "winPct": 71.08
+        },
+        "balanced": {
+          "fights": 23220,
+          "wins": 11348,
+          "draws": 22,
+          "losses": 11850,
+          "winPct": 48.87
+        },
+        "salary": {
+          "fights": 58921,
+          "wins": 30514,
+          "draws": 180,
+          "losses": 28227,
+          "winPct": 51.79
+        },
+        "training": {
+          "fights": 144808,
+          "wins": 72514,
+          "draws": 163,
+          "losses": 72131,
+          "winPct": 50.08
+        }
+      }
+    }
+  },
+  {
+    "armed": true,
+    "worlds": 27,
+    "all": {
+      "n": 2700,
+      "titles": 27,
+      "podium": 81,
+      "top10": 270,
+      "bottom10": 270,
+      "last": 27,
+      "mean30": 50.15,
+      "mean60": 50.5,
+      "meanRank": 50.5,
+      "medianRank": 50.5,
+      "meanLevel": 37.05,
+      "highestAttackWins": 27,
+      "highestTotalWins": 28,
+      "attack": {
+        "fights": 2211398,
+        "wins": 1088443,
+        "draws": 7375,
+        "losses": 1115580,
+        "winPct": 49.22
+      },
+      "defense": {
+        "fights": 2211398,
+        "wins": 1115580,
+        "draws": 7375,
+        "losses": 1088443,
+        "winPct": 50.45
+      }
+    },
+    "plans": {
+      "army": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 267,
+        "last": 27,
+        "mean30": 89.83,
+        "mean60": 90.18,
+        "meanRank": 88.33,
+        "medianRank": 90,
+        "meanLevel": 21.49,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 294931,
+          "wins": 116930,
+          "draws": 469,
+          "losses": 177532,
+          "winPct": 39.65
+        },
+        "defense": {
+          "fights": 298491,
+          "wins": 156734,
+          "draws": 477,
+          "losses": 141280,
+          "winPct": 52.51
+        }
+      },
+      "attacks": {
+        "n": 540,
+        "titles": 0,
+        "podium": 1,
+        "top10": 92,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 34.08,
+        "mean60": 36.08,
+        "meanRank": 37.76,
+        "medianRank": 43.5,
+        "meanLevel": 42.74,
+        "highestAttackWins": 25,
+        "highestTotalWins": 11,
+        "attack": {
+          "fights": 766229,
+          "wins": 291799,
+          "draws": 825,
+          "losses": 473605,
+          "winPct": 38.08
+        },
+        "defense": {
+          "fights": 474039,
+          "wins": 159442,
+          "draws": 570,
+          "losses": 314027,
+          "winPct": 33.63
+        }
+      },
+      "balanced": {
+        "n": 540,
+        "titles": 27,
+        "podium": 80,
+        "top10": 178,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 30.39,
+        "mean60": 19.31,
+        "meanRank": 20.46,
+        "medianRank": 19,
+        "meanLevel": 48.05,
+        "highestAttackWins": 2,
+        "highestTotalWins": 17,
+        "attack": {
+          "fights": 484458,
+          "wins": 288107,
+          "draws": 4495,
+          "losses": 191856,
+          "winPct": 59.47
+        },
+        "defense": {
+          "fights": 522002,
+          "wins": 261762,
+          "draws": 4386,
+          "losses": 255854,
+          "winPct": 50.15
+        }
+      },
+      "salary": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 29.86,
+        "mean60": 37.59,
+        "meanRank": 41.58,
+        "medianRank": 41,
+        "meanLevel": 40.03,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 343309,
+          "wins": 215230,
+          "draws": 1096,
+          "losses": 126983,
+          "winPct": 62.69
+        },
+        "defense": {
+          "fights": 531536,
+          "wins": 321432,
+          "draws": 1392,
+          "losses": 208712,
+          "winPct": 60.47
+        }
+      },
+      "training": {
+        "n": 540,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 3,
+        "last": 0,
+        "mean30": 66.59,
+        "mean60": 69.33,
+        "meanRank": 64.36,
+        "medianRank": 71,
+        "meanLevel": 32.92,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 322471,
+          "wins": 176377,
+          "draws": 490,
+          "losses": 145604,
+          "winPct": 54.7
+        },
+        "defense": {
+          "fights": 385330,
+          "wins": 216210,
+          "draws": 550,
+          "losses": 168570,
+          "winPct": 56.11
+        }
+      }
+    },
+    "policies": {
+      "mixed": {
+        "n": 900,
+        "titles": 0,
+        "podium": 0,
+        "top10": 14,
+        "bottom10": 50,
+        "last": 7,
+        "mean30": 47.44,
+        "mean60": 47.35,
+        "meanRank": 53.03,
+        "medianRank": 51,
+        "meanLevel": 36.16,
+        "highestAttackWins": 9,
+        "highestTotalWins": 2,
+        "attack": {
+          "fights": 742537,
+          "wins": 348659,
+          "draws": 1812,
+          "losses": 392066,
+          "winPct": 46.96
+        },
+        "defense": {
+          "fights": 751840,
+          "wins": 356585,
+          "draws": 1762,
+          "losses": 393493,
+          "winPct": 47.43
+        }
+      },
+      "recruits": {
+        "n": 900,
+        "titles": 27,
+        "podium": 81,
+        "top10": 256,
+        "bottom10": 46,
+        "last": 9,
+        "mean30": 52.01,
+        "mean60": 42.82,
+        "meanRank": 33.33,
+        "medianRank": 25,
+        "meanLevel": 43.23,
+        "highestAttackWins": 9,
+        "highestTotalWins": 26,
+        "attack": {
+          "fights": 753240,
+          "wins": 440085,
+          "draws": 4695,
+          "losses": 308460,
+          "winPct": 58.43
+        },
+        "defense": {
+          "fights": 763915,
+          "wins": 424148,
+          "draws": 4825,
+          "losses": 334942,
+          "winPct": 55.52
+        }
+      },
+      "veterans": {
+        "n": 900,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 174,
+        "last": 11,
+        "mean30": 50.99,
+        "mean60": 61.32,
+        "meanRank": 65.14,
+        "medianRank": 64,
+        "meanLevel": 31.74,
+        "highestAttackWins": 9,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 715621,
+          "wins": 299699,
+          "draws": 868,
+          "losses": 415054,
+          "winPct": 41.88
+        },
+        "defense": {
+          "fights": 695643,
+          "wins": 334847,
+          "draws": 788,
+          "losses": 360008,
+          "winPct": 48.13
+        }
+      }
+    },
+    "combinations": {
+      "army/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 50,
+        "last": 7,
+        "mean30": 89.84,
+        "mean60": 88.49,
+        "meanRank": 86.45,
+        "medianRank": 87,
+        "meanLevel": 23.16,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 99362,
+          "wins": 41740,
+          "draws": 199,
+          "losses": 57423,
+          "winPct": 42.01
+        },
+        "defense": {
+          "fights": 101467,
+          "wins": 53888,
+          "draws": 187,
+          "losses": 47392,
+          "winPct": 53.11
+        }
+      },
+      "army/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 46,
+        "last": 9,
+        "mean30": 89.79,
+        "mean60": 88.25,
+        "meanRank": 83.71,
+        "medianRank": 85,
+        "meanLevel": 24.31,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 99522,
+          "wins": 43679,
+          "draws": 174,
+          "losses": 55669,
+          "winPct": 43.89
+        },
+        "defense": {
+          "fights": 101969,
+          "wins": 55444,
+          "draws": 204,
+          "losses": 46321,
+          "winPct": 54.37
+        }
+      },
+      "army/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 171,
+        "last": 11,
+        "mean30": 89.84,
+        "mean60": 93.79,
+        "meanRank": 94.83,
+        "medianRank": 95,
+        "meanLevel": 16.99,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 96047,
+          "wins": 31511,
+          "draws": 96,
+          "losses": 64440,
+          "winPct": 32.81
+        },
+        "defense": {
+          "fights": 95055,
+          "wins": 47402,
+          "draws": 86,
+          "losses": 47567,
+          "winPct": 49.87
+        }
+      },
+      "attacks/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 30.53,
+        "mean60": 36.19,
+        "meanRank": 43.98,
+        "medianRank": 46,
+        "meanLevel": 40.11,
+        "highestAttackWins": 9,
+        "highestTotalWins": 2,
+        "attack": {
+          "fights": 257998,
+          "wins": 88182,
+          "draws": 191,
+          "losses": 169625,
+          "winPct": 34.18
+        },
+        "defense": {
+          "fights": 160973,
+          "wins": 53461,
+          "draws": 150,
+          "losses": 107362,
+          "winPct": 33.21
+        }
+      },
+      "attacks/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 1,
+        "top10": 92,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 36.34,
+        "mean60": 21.71,
+        "meanRank": 11.97,
+        "medianRank": 10,
+        "meanLevel": 51.79,
+        "highestAttackWins": 7,
+        "highestTotalWins": 9,
+        "attack": {
+          "fights": 259279,
+          "wins": 125021,
+          "draws": 444,
+          "losses": 133814,
+          "winPct": 48.22
+        },
+        "defense": {
+          "fights": 170222,
+          "wins": 60242,
+          "draws": 301,
+          "losses": 109679,
+          "winPct": 35.39
+        }
+      },
+      "attacks/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 35.36,
+        "mean60": 50.33,
+        "meanRank": 57.34,
+        "medianRank": 61,
+        "meanLevel": 36.33,
+        "highestAttackWins": 9,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 248952,
+          "wins": 78596,
+          "draws": 190,
+          "losses": 170166,
+          "winPct": 31.57
+        },
+        "defense": {
+          "fights": 142844,
+          "wins": 45739,
+          "draws": 119,
+          "losses": 96986,
+          "winPct": 32.02
+        }
+      },
+      "balanced/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 14,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 27.18,
+        "mean60": 14.73,
+        "meanRank": 21.78,
+        "medianRank": 20,
+        "meanLevel": 46.43,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 162537,
+          "wins": 91086,
+          "draws": 1010,
+          "losses": 70441,
+          "winPct": 56.04
+        },
+        "defense": {
+          "fights": 182791,
+          "wins": 78800,
+          "draws": 959,
+          "losses": 103032,
+          "winPct": 43.11
+        }
+      },
+      "balanced/recruits": {
+        "n": 180,
+        "titles": 27,
+        "podium": 80,
+        "top10": 164,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 27.99,
+        "mean60": 8.99,
+        "meanRank": 5.01,
+        "medianRank": 4,
+        "meanLevel": 56.06,
+        "highestAttackWins": 2,
+        "highestTotalWins": 17,
+        "attack": {
+          "fights": 168350,
+          "wins": 121139,
+          "draws": 3124,
+          "losses": 44087,
+          "winPct": 71.96
+        },
+        "defense": {
+          "fights": 161480,
+          "wins": 95963,
+          "draws": 3116,
+          "losses": 62401,
+          "winPct": 59.43
+        }
+      },
+      "balanced/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 36.01,
+        "mean60": 34.22,
+        "meanRank": 34.59,
+        "medianRank": 34,
+        "meanLevel": 41.68,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 153571,
+          "wins": 75882,
+          "draws": 361,
+          "losses": 77328,
+          "winPct": 49.41
+        },
+        "defense": {
+          "fights": 177731,
+          "wins": 86999,
+          "draws": 311,
+          "losses": 90421,
+          "winPct": 48.95
+        }
+      },
+      "salary/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 23.89,
+        "mean60": 28.55,
+        "meanRank": 41.63,
+        "medianRank": 41,
+        "meanLevel": 39.81,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 115471,
+          "wins": 71599,
+          "draws": 263,
+          "losses": 43609,
+          "winPct": 62.01
+        },
+        "defense": {
+          "fights": 183269,
+          "wins": 106638,
+          "draws": 295,
+          "losses": 76336,
+          "winPct": 58.19
+        }
+      },
+      "salary/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 37.77,
+        "mean60": 33.26,
+        "meanRank": 24.95,
+        "medianRank": 25,
+        "meanLevel": 44.17,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 115854,
+          "wins": 79257,
+          "draws": 720,
+          "losses": 35877,
+          "winPct": 68.41
+        },
+        "defense": {
+          "fights": 184753,
+          "wins": 114802,
+          "draws": 940,
+          "losses": 69011,
+          "winPct": 62.14
+        }
+      },
+      "salary/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 27.93,
+        "mean60": 50.97,
+        "meanRank": 58.15,
+        "medianRank": 57,
+        "meanLevel": 36.12,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 111984,
+          "wins": 64374,
+          "draws": 113,
+          "losses": 47497,
+          "winPct": 57.48
+        },
+        "defense": {
+          "fights": 163514,
+          "wins": 99992,
+          "draws": 157,
+          "losses": 63365,
+          "winPct": 61.15
+        }
+      },
+      "training/mixed": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 65.77,
+        "mean60": 68.76,
+        "meanRank": 71.32,
+        "medianRank": 71,
+        "meanLevel": 31.32,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 107169,
+          "wins": 56052,
+          "draws": 149,
+          "losses": 50968,
+          "winPct": 52.3
+        },
+        "defense": {
+          "fights": 123340,
+          "wins": 63798,
+          "draws": 171,
+          "losses": 59371,
+          "winPct": 51.73
+        }
+      },
+      "training/recruits": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 0,
+        "last": 0,
+        "mean30": 68.17,
+        "mean60": 61.9,
+        "meanRank": 40.99,
+        "medianRank": 40,
+        "meanLevel": 39.83,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 110235,
+          "wins": 70989,
+          "draws": 233,
+          "losses": 39013,
+          "winPct": 64.4
+        },
+        "defense": {
+          "fights": 145491,
+          "wins": 97697,
+          "draws": 264,
+          "losses": 47530,
+          "winPct": 67.15
+        }
+      },
+      "training/veterans": {
+        "n": 180,
+        "titles": 0,
+        "podium": 0,
+        "top10": 0,
+        "bottom10": 3,
+        "last": 0,
+        "mean30": 65.83,
+        "mean60": 77.32,
+        "meanRank": 80.78,
+        "medianRank": 81,
+        "meanLevel": 27.61,
+        "highestAttackWins": 0,
+        "highestTotalWins": 0,
+        "attack": {
+          "fights": 105067,
+          "wins": 49336,
+          "draws": 108,
+          "losses": 55623,
+          "winPct": 46.96
+        },
+        "defense": {
+          "fights": 116499,
+          "wins": 54715,
+          "draws": 115,
+          "losses": 61669,
+          "winPct": 46.97
+        }
+      }
+    },
+    "arrivals": {
+      "first": {
+        "n": 1800,
+        "titles": 25,
+        "podium": 65,
+        "top10": 190,
+        "bottom10": 148,
+        "last": 9,
+        "mean30": 45.43,
+        "mean60": 48.59,
+        "meanRank": 49.39,
+        "medianRank": 50,
+        "meanLevel": 37.86,
+        "highestAttackWins": 27,
+        "highestTotalWins": 26,
+        "attack": {
+          "fights": 1507789,
+          "wins": 755536,
+          "draws": 5352,
+          "losses": 746901,
+          "winPct": 50.11
+        },
+        "defense": {
+          "fights": 1506980,
+          "wins": 750512,
+          "draws": 5344,
+          "losses": 751124,
+          "winPct": 49.8
+        }
+      },
+      "later": {
+        "n": 900,
+        "titles": 2,
+        "podium": 16,
+        "top10": 80,
+        "bottom10": 122,
+        "last": 18,
+        "mean30": 59.59,
+        "mean60": 54.32,
+        "meanRank": 52.71,
+        "medianRank": 53,
+        "meanLevel": 35.41,
+        "highestAttackWins": 0,
+        "highestTotalWins": 2,
+        "attack": {
+          "fights": 703609,
+          "wins": 332907,
+          "draws": 2023,
+          "losses": 368679,
+          "winPct": 47.31
+        },
+        "defense": {
+          "fights": 704418,
+          "wins": 365068,
+          "draws": 2031,
+          "losses": 337319,
+          "winPct": 51.83
+        }
+      }
+    },
+    "versus": {
+      "army": {
+        "army": {
+          "fights": 222573,
+          "wins": 91881,
+          "draws": 322,
+          "losses": 130370,
+          "winPct": 41.28
+        },
+        "attacks": {
+          "fights": 8307,
+          "wins": 3057,
+          "draws": 33,
+          "losses": 5217,
+          "winPct": 36.8
+        },
+        "balanced": {
+          "fights": 8764,
+          "wins": 2513,
+          "draws": 30,
+          "losses": 6221,
+          "winPct": 28.67
+        },
+        "salary": {
+          "fights": 8116,
+          "wins": 2102,
+          "draws": 54,
+          "losses": 5960,
+          "winPct": 25.9
+        },
+        "training": {
+          "fights": 47171,
+          "wins": 17377,
+          "draws": 30,
+          "losses": 29764,
+          "winPct": 36.84
+        }
+      },
+      "attacks": {
+        "army": {
+          "fights": 12141,
+          "wins": 7770,
+          "draws": 39,
+          "losses": 4332,
+          "winPct": 64
+        },
+        "attacks": {
+          "fights": 198218,
+          "wins": 102501,
+          "draws": 152,
+          "losses": 95565,
+          "winPct": 51.71
+        },
+        "balanced": {
+          "fights": 215513,
+          "wins": 80626,
+          "draws": 163,
+          "losses": 134724,
+          "winPct": 37.41
+        },
+        "salary": {
+          "fights": 238637,
+          "wins": 68823,
+          "draws": 351,
+          "losses": 169463,
+          "winPct": 28.84
+        },
+        "training": {
+          "fights": 101720,
+          "wins": 32079,
+          "draws": 120,
+          "losses": 69521,
+          "winPct": 31.54
+        }
+      },
+      "balanced": {
+        "army": {
+          "fights": 10088,
+          "wins": 7319,
+          "draws": 45,
+          "losses": 2724,
+          "winPct": 72.55
+        },
+        "attacks": {
+          "fights": 126359,
+          "wins": 99822,
+          "draws": 159,
+          "losses": 26378,
+          "winPct": 79
+        },
+        "balanced": {
+          "fights": 183029,
+          "wins": 103606,
+          "draws": 4088,
+          "losses": 75335,
+          "winPct": 56.61
+        },
+        "salary": {
+          "fights": 132197,
+          "wins": 61106,
+          "draws": 158,
+          "losses": 70933,
+          "winPct": 46.22
+        },
+        "training": {
+          "fights": 32785,
+          "wins": 16254,
+          "draws": 45,
+          "losses": 16486,
+          "winPct": 49.58
+        }
+      },
+      "salary": {
+        "army": {
+          "fights": 8967,
+          "wins": 6749,
+          "draws": 27,
+          "losses": 2191,
+          "winPct": 75.26
+        },
+        "attacks": {
+          "fights": 92641,
+          "wins": 74299,
+          "draws": 169,
+          "losses": 18173,
+          "winPct": 80.2
+        },
+        "balanced": {
+          "fights": 88935,
+          "wins": 56037,
+          "draws": 83,
+          "losses": 32815,
+          "winPct": 63.01
+        },
+        "salary": {
+          "fights": 111173,
+          "wins": 56547,
+          "draws": 687,
+          "losses": 53939,
+          "winPct": 50.86
+        },
+        "training": {
+          "fights": 41593,
+          "wins": 21598,
+          "draws": 130,
+          "losses": 19865,
+          "winPct": 51.93
+        }
+      },
+      "training": {
+        "army": {
+          "fights": 44722,
+          "wins": 27561,
+          "draws": 44,
+          "losses": 17117,
+          "winPct": 61.63
+        },
+        "attacks": {
+          "fights": 48514,
+          "wins": 34348,
+          "draws": 57,
+          "losses": 14109,
+          "winPct": 70.8
+        },
+        "balanced": {
+          "fights": 25761,
+          "wins": 13072,
+          "draws": 22,
+          "losses": 12667,
+          "winPct": 50.74
+        },
+        "salary": {
+          "fights": 41413,
+          "wins": 20134,
+          "draws": 142,
+          "losses": 21137,
+          "winPct": 48.62
+        },
+        "training": {
+          "fights": 162061,
+          "wins": 81262,
+          "draws": 225,
+          "losses": 80574,
+          "winPct": 50.14
+        }
+      }
+    }
+  }
+]

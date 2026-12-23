@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armería · Immortal Arena</title>
+<link rel="stylesheet" href="arsenal.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#25262b,#11131a 75%);color:#f2e7d1;font:14px system-ui;min-height:100vh}
+main{width:min(860px,95%);margin:auto;padding:36px 0}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #946d3c80;padding:0 0 20px}
+b,small,footer{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d2ab72}
+h1{margin:5px 0 0;font:42px Georgia,serif}
+button{background:#15161b;color:#ebd8bf;border:1px solid #584c3c;border-radius:4px;padding:9px 11px;cursor:pointer}
+button[aria-pressed=true],button:hover{color:#17151a;background:#e2bf85}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,1vw,12px);margin:18px 0;--weapon-size:min(144px,25vw);--base:#20232b;--light:#404656}
+section.light{--base:#b49e78;--light:#f4e7c6}
+article{text-align:center;border:1px solid #514536;border-radius:6px;overflow:hidden;background:#1b1c22;padding-bottom:12px}
+figure{margin:0 0 10px;padding:12px 0;background:radial-gradient(ellipse closest-side,var(--light),var(--base));border-bottom:1px solid #66543780}
+.ia-weapon{filter:drop-shadow(0 4px 3px #0006)}
+h2{margin:4px 0;font:clamp(14px,2.3vw,21px) Georgia,serif}
+small{font-size:clamp(9px,1.4vw,11px);letter-spacing:.7px;color:#cab99b}
+footer{letter-spacing:1px;font-size:10px}
+</style>
+<main>
+<header><div><b>Immortal Arena</b><h1>Armería</h1></div>
+<nav aria-label="Vista previa"><button data-size="48">48 px</button><button data-size="80">80 px</button><button data-size="144" aria-pressed="true">144 px</button><button id="bg">Fondo claro</button></nav></header>
+<section></section>
+<footer><span>Estudio de armas · 01</span><span>9 piezas</span></footer>
+</main>
+<script>
+const grid=document.querySelector('section');
+const weapons=[
+ ['Rusty Sword',1,189],['Hatchet',1,189],['Hammer',1,168],
+ ['HeartSeeker',15,4200],['Staff of Power',15,4235],['Silver Rapier',8,1820],
+ ['Fire Axe',50,28000],['Mjollir',60,38560],['Soul Slicer',30,null]];
+grid.innerHTML=weapons.map(([name,level,price])=>
+ '<article><figure><span class="ia-weapon ia-'+name.toLowerCase().replaceAll(' ','-')+'"></span></figure><h2>'+name+'</h2><small>Nv. '+level+' · '+(price?price.toLocaleString('es-AR')+' oro':'Torneo')+'</small></article>').join('');
+const buttons=document.querySelectorAll('[data-size]');
+for(const button of buttons)button.onclick=()=>{
+ grid.style.setProperty('--weapon-size','min('+button.dataset.size+'px,25vw)');
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+};
+const bg=document.getElementById('bg');
+bg.onclick=()=>bg.textContent=grid.classList.toggle('light')?'Fondo oscuro':'Fondo claro';
+</script>
+</html>

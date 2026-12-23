@@ -1,5 +1,7 @@
 # Season experiment · 90 days
 
+> Historical results with superseded progression assumptions. The current scripts use [revised point allocation](warrior-catchup.md#point-allocation). See the [updated season comparison](equipment-trade.md) for current results.
+
 The question is whether an active lord can unlock and afford Dwarf Berserker before the season ends. These are simulation assumptions. Only the [V2 combat rules](stats-and-formulas.md), initial five attacks and −10/+15 opponent window are settled here. There is no level cap.
 
 ## Test setup

@@ -1,0 +1,17 @@
+/* <span class="ia-weapon ia-fire-axe" role="img" aria-label="Fire Axe"></span> */
+.ia-weapon {
+  display: inline-block;
+  width: var(--weapon-size, 64px);
+  height: var(--weapon-size, 64px);
+  vertical-align: middle;
+  background-image: url("./arsenal.png");
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  background-position: var(--ix, 0%) var(--iy, 0%);
+}
+.ia-hatchet, .ia-staff-of-power, .ia-mjollir { --ix: 50%; }
+.ia-hammer, .ia-silver-rapier, .ia-soul-slicer { --ix: 100%; }
+/* Offsets put the edges of each sprite inside the transparent gutters. */
+.ia-heartseeker, .ia-staff-of-power, .ia-silver-rapier { --iy: 49%; }
+.ia-fire-axe, .ia-mjollir, .ia-soul-slicer { --iy: 99%; }
+.ia-rusty-sword { --ix: 0%; --iy: 0%; }

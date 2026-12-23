@@ -1,5 +1,7 @@
 # Warrior progression over 90 days
 
+> Historical results with superseded progression assumptions. The current scripts use [revised point allocation](warrior-catchup.md#point-allocation). See the [updated season comparison](equipment-trade.md) for current results.
+
 The [season control](season-study.md) uses the old training proxy. This trial replaces it with individual V2 duels, [personal XP](training.md#reward-trial) and stat points. It keeps the same 100 lords, three arrival schedules, ten-win lord curve, upgrades before slots, no catch-up and no equipment. The results are simulation estimates.
 
 ## Assumptions

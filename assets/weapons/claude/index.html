@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armería, propuesta vectorial · Immortal Arena</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#262a33;--ink:#f1ecdf;--soft:#b9bcc6;--line:#444a58;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{--bg:#d9ccb2;--ink:#241c26;--soft:#55485a;--line:#a99a7e}
+main{width:min(1320px,92%);margin:auto;padding:32px 0 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font:700 30px/1.1 Georgia,serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:currentColor}button:focus-visible{outline:3px solid #cf9139;outline-offset:2px}
+.rack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px;margin-top:32px}
+figure{margin:0;display:flex;flex-direction:column}figcaption{flex:1;display:flex;flex-direction:column}.big{display:block;width:100%;height:auto}
+h2{font:700 19px/1.2 Georgia,serif;margin:18px 0 6px}p{margin:0;color:var(--soft);font-size:14px}
+.slots{display:flex;gap:10px;align-items:end;margin-top:auto;padding-top:14px}
+.slot{position:relative;overflow:hidden;background:#3a3f4c;border:1px solid var(--line);border-radius:4px}
+.light .slot{background:#c3b393}.slot img{position:absolute;left:50%;top:50%;height:118%;width:auto;max-width:none;transform:translate(-50%,-50%) rotate(45deg)}
+.hang .slot img{transform:translate(-50%,-50%) rotate(225deg)}
+@media(max-width:900px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header><h1>Una de cada familia</h1><button id="bg" aria-pressed="false">Fondo claro</button></header>
+<div class="rack"></div>
+</main>
+<script>
+const items=[
+['sword-of-damocles','Sword of Damocles','Pende de un pelo que ya se deshilacha. La guarda es la corona del rey.'],
+['fire-axe','Fire Axe','El filo no está encendido: el filo es la llama.'],
+['thunder-hammer','Thunder Hammer','Un rayo partió la cabeza en dos y quedó en el medio.'],
+['halberd','Halberd','Hacha, pica y gancho, con un pendón de guerra rasgado.'],
+['heartseeker','HeartSeeker','El arco tensado dibuja un corazón y la flecha lo atraviesa.'],
+['rune-staff','Rune Staff','Cinco piedras rúnicas flotan alrededor de un cristal.']];
+document.querySelector('.rack').innerHTML=items.map(([f,n,d],i)=>`<figure class="${i?'':'hang'}"><img class="big" src="${f}.svg" alt="${n}" width="360" height="900"><figcaption><h2>${n}</h2><p>${d}</p><div class="slots">${[48,80].map(s=>`<div class="slot" style="width:${s}px;height:${s}px"><img src="${f}.svg" alt=""></div>`).join('')}</div></figcaption></figure>`).join('');
+bg.onclick=()=>bg.setAttribute('aria-pressed',document.body.classList.toggle('light'));
+</script>
+</html>

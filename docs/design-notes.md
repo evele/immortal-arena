@@ -63,6 +63,29 @@ Keep short dated entries. Label decisions, memories, source evidence and ideas s
 
 - **Trainer clarification.** Use a universal, neutral trainer with balanced stats. Starter classes should be favored at level 1, and powerful fresh recruits can challenge higher levels immediately. [Evidence and trial results](training.md#source-evidence-and-first-calibration) support 13 HP as a candidate. The original growth curve is unknown.
 
-- **Training pace.** Strong recruits should progress faster by facing stronger trainers while gaining at most one personal level per session. Test the [bounded XP proposal](training.md#reward-trial). The player recalls that training may have been unarmed. The source logs do not establish whether gear bonuses applied.
+- **Training pace.** Strong recruits should progress faster by facing stronger trainers while gaining at most one personal level per session. Test the [bounded XP proposal](training.md#reward-trial). The player is unsure whether training included gear. Compare armed and barehanded training. The source logs do not establish whether gear bonuses applied.
 
 - **Pacing revision.** Use 20 equal-level training wins per warrior level because survivors also earn PvP XP. Target twice the training XP for the entire warrior pool on comparable PvP victories. Surviving attackers split that pool equally. The lord keeps the full lord award. The [shared XP curve](training.md#reward-trial), training ceiling and treatment of low-level recruits in high-level PvP remain proposals.
+
+- **Access to personal level 100.** Players should have a path to 100 without specializing in training. The [20/25/30 trial](training-tiers.md) changes rewards at warrior levels 50 and 75. Preserve PvP sharing when testing other paths.
+
+- **Progression paused for equipment.** Keep the existing experiments and daily credits unchanged. Neither the 20/25/30 trial nor a revised daily allowance is a final rule. Nearest-level targeting and the absence of equipment limit conclusions about attack investment. Test whether personal level requirements make experienced warriors worth retaining before revisiting XP balance.
+
+- **Equipment trading.** Resell normal items for 65% of purchase price rounded down per copy. The [revised study](equipment-trade.md) tests a 20% upgrade threshold and bypassing 25% of the armour bonus when damage type matches. Both percentages remain experimental.
+- **Reporting.** For replacement tests show initial gold, cost of the new warrior, equipment spend and unspent gold for both choices. For progression results count lords with at least one qualifying warrior, give the denominator per group and separate lord point allocation from shopping decisions.
+
+- **Personal point allocation.** The [replacement timing study](warrior-catchup.md) crosses five stat allocation strategies and separates them from lord points and purchases. Equipment season controls still use balanced personal allocation.
+
+- **Point correction.** A specialist allocates 5/1/1/1 points in favor of its priority and balanced allocates 2/2/2/2. Warrior gains are flat (+4 HP, +1 otherwise) per player recollection. The earlier simulator used a percentage of the base stat as an experimental assumption. [Replacement timing](warrior-catchup.md), [equipment seasons](equipment-trade.md) and [first item](first-item.md) have been rerun.
+
+- **Season performance.** Report [final standings](standings.md), top and bottom finishes and PvP wins, draws and losses on both sides alongside warrior milestones. Lord XP is the provisional ranking metric. Keep alternative victory rankings available.
+
+- **Expanded investment comparison.** The [17-plan study](standings-expanded.md) keeps 20 balanced lords and five per specialist or two-priority allocation. Report the share of each group reaching the top 10 alongside its number of titles because group sizes differ.
+
+- **Balanced point order.** The [24-order study](standings-orders.md) rotates 20 distinct sequences per world. Every sequence repeats after four points and gets 90 appearances across 108 seasons. Preserve the five-plan and 17-plan studies as separate baselines.
+
+## Tournaments (deferred)
+
+- **Original format.** The player recalls a weekly event where lords registered their warriors for a free-for-all until one warrior remained standing. Later editions grouped entrants into tiers by lord level. The [beginner guide](beginners-guide.md#the-tournament) says the gold entry fee increased with lord level.
+- **Prizes.** The player recalls gold prizes and an occasional [special item](items-and-equipment.md#special-non-market-item-source) for winning. The fee schedule, gold payouts, tier boundaries and item frequency for Immortal Arena remain open.
+- **Training question.** With free transfers, a lord could equip the same prize on each eligible warrior just before training. One rare weapon could then accelerate progression across the roster. When designing tournaments, consider ignoring special item bonuses during training, even if ordinary gear is allowed. This is a proposal only. Keep both ordinary training modes open.

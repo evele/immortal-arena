@@ -1,0 +1,607 @@
+[
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 15,
+    "cash": null,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6330,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 16,
+    "cash": null,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6330,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 15,
+    "cash": 6730,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [
+      "Staff of Power",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Rusty Sword",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1884,
+    "draws": 116,
+    "recruitWins": 0
+  },
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 16,
+    "cash": 6730,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [
+      "Staff of Power",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Rusty Sword",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1884,
+    "draws": 116,
+    "recruitWins": 0
+  },
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 15,
+    "cash": 25000,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [
+      "Staff of Power",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Rusty Sword",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1928,
+    "draws": 72,
+    "recruitWins": 0
+  },
+  {
+    "race": "Human",
+    "lord": 20,
+    "personal": 16,
+    "cash": 25000,
+    "veteran": "man-at-arms",
+    "recruit": "human-knight",
+    "veteranGear": [
+      "Staff of Power",
+      "Scalemail Armour",
+      "Glittering Ring"
+    ],
+    "recruitGear": [
+      "Rusty Sword",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 15311,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1976,
+    "draws": 24,
+    "recruitWins": 0
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 15,
+    "cash": null,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6330,
+    "veteranWins": 2,
+    "draws": 0,
+    "recruitWins": 1998
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 16,
+    "cash": null,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6330,
+    "veteranWins": 2,
+    "draws": 0,
+    "recruitWins": 1998
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 15,
+    "cash": 6730,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1980,
+    "draws": 0,
+    "recruitWins": 20
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 16,
+    "cash": 6730,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1982,
+    "draws": 0,
+    "recruitWins": 18
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 15,
+    "cash": 25000,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1998,
+    "draws": 0,
+    "recruitWins": 2
+  },
+  {
+    "race": "Orc",
+    "lord": 20,
+    "personal": 16,
+    "cash": 25000,
+    "veteran": "orc-fighter",
+    "recruit": "orc-warrior",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour",
+      "Rock Necklace"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 15671,
+    "recruitGearCost": 399,
+    "recruitPrice": 6330,
+    "veteranWins": 1998,
+    "draws": 0,
+    "recruitWins": 2
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 15,
+    "cash": null,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6360,
+    "veteranWins": 0,
+    "draws": 66,
+    "recruitWins": 1934
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 16,
+    "cash": null,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6360,
+    "veteranWins": 0,
+    "draws": 68,
+    "recruitWins": 1932
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 15,
+    "cash": 6760,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [
+      "Staff of Power",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hammer",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 378,
+    "recruitPrice": 6360,
+    "veteranWins": 1702,
+    "draws": 290,
+    "recruitWins": 8
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 16,
+    "cash": 6760,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [
+      "Staff of Power",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hammer",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 378,
+    "recruitPrice": 6360,
+    "veteranWins": 1702,
+    "draws": 290,
+    "recruitWins": 8
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 15,
+    "cash": 25000,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [
+      "Staff of Power",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hammer",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 378,
+    "recruitPrice": 6360,
+    "veteranWins": 1824,
+    "draws": 176,
+    "recruitWins": 0
+  },
+  {
+    "race": "Elf",
+    "lord": 20,
+    "personal": 16,
+    "cash": 25000,
+    "veteran": "elf-warrior",
+    "recruit": "rune-elf",
+    "veteranGear": [
+      "Staff of Power",
+      "Scalemail Armour",
+      "Shining Pendant"
+    ],
+    "recruitGear": [
+      "Hammer",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 15671,
+    "recruitGearCost": 378,
+    "recruitPrice": 6360,
+    "veteranWins": 1962,
+    "draws": 38,
+    "recruitWins": 0
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 15,
+    "cash": null,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6360,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 16,
+    "cash": null,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 6360,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 15,
+    "cash": 6760,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6360,
+    "veteranWins": 1952,
+    "draws": 2,
+    "recruitWins": 46
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 16,
+    "cash": 6760,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Ringmail Shirt"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 6323,
+    "recruitGearCost": 399,
+    "recruitPrice": 6360,
+    "veteranWins": 1954,
+    "draws": 2,
+    "recruitWins": 44
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 15,
+    "cash": 25000,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 6360,
+    "veteranWins": 1982,
+    "draws": 4,
+    "recruitWins": 14
+  },
+  {
+    "race": "Goblin",
+    "lord": 20,
+    "personal": 16,
+    "cash": 25000,
+    "veteran": "dark-goblin",
+    "recruit": "rune-goblin",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour",
+      "Warped Ring"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 15671,
+    "recruitGearCost": 399,
+    "recruitPrice": 6360,
+    "veteranWins": 2000,
+    "draws": 0,
+    "recruitWins": 0
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 15,
+    "cash": null,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 7770,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 16,
+    "cash": null,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [],
+    "recruitGear": [],
+    "veteranGearCost": 0,
+    "recruitGearCost": 0,
+    "recruitPrice": 7770,
+    "veteranWins": 0,
+    "draws": 0,
+    "recruitWins": 2000
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 15,
+    "cash": 8170,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 7770,
+    "veteranWins": 2000,
+    "draws": 0,
+    "recruitWins": 0
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 16,
+    "cash": 8170,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 7770,
+    "veteranWins": 2000,
+    "draws": 0,
+    "recruitWins": 0
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 15,
+    "cash": 25000,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 8111,
+    "recruitGearCost": 399,
+    "recruitPrice": 7770,
+    "veteranWins": 2000,
+    "draws": 0,
+    "recruitWins": 0
+  },
+  {
+    "race": "Dwarf",
+    "lord": 25,
+    "personal": 16,
+    "cash": 25000,
+    "veteran": "dwarf-defender",
+    "recruit": "rune-dwarf",
+    "veteranGear": [
+      "Two-Handed Broad Axe",
+      "Scalemail Armour",
+      "Rune Stone"
+    ],
+    "recruitGear": [
+      "Hatchet",
+      "Cloth Vest"
+    ],
+    "veteranGearCost": 15311,
+    "recruitGearCost": 399,
+    "recruitPrice": 7770,
+    "veteranWins": 2000,
+    "draws": 0,
+    "recruitWins": 0
+  }
+]

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armería · Immortal Arena</title>
+<link rel="stylesheet" href="arsenal.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#28282b,#101218 78%);color:#f3e8d2;font:15px system-ui;min-height:100vh}
+main{width:min(1180px,95%);margin:auto;padding:32px 0}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #946d3c80;padding:0 0 18px}
+b,small,footer,h2{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d2ab72}
+h1{margin:5px 0 0;font:42px Georgia,serif}
+button{background:#15161b;color:#ebd8bf;border:1px solid #584c3c;border-radius:4px;padding:10px 13px;cursor:pointer}
+button[aria-pressed=true],button:hover{color:#17151a;background:#e2bf85}
+h2{margin:25px 0 11px;letter-spacing:2.6px}
+p{color:#b7b2aa;line-height:1.5}
+section{--weapon-size:min(29vw,360px);--base:#1c2029;--light:#3e4653;overflow:auto}
+section.light{--base:#af9877;--light:#f4e7c6}
+.rack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+article{text-align:center;border:1px solid #544839;border-radius:5px;background:#1b1c22;padding-bottom:12px}
+figure{display:grid;place-items:end center;height:calc(var(--weapon-size) + 28px);margin:0 0 10px;padding:14px 0;background:radial-gradient(ellipse at bottom,var(--light),var(--base));border-bottom:1px solid #8b754b}
+.ia-weapon{filter:drop-shadow(0 4px 3px #0006)}
+h3{overflow-wrap:anywhere;margin:4px 0 7px;font:clamp(14px,1.45vw,18px) Georgia,serif;text-wrap:balance}
+small{letter-spacing:.5px;color:#cbbda3;display:block;font-size:10px}
+em{color:#d8a85e;font:12px system-ui;display:block;margin-bottom:8px}
+a{color:#e1b774}footer{letter-spacing:1px;font-size:10px;padding-top:20px}
+@media(max-width:880px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}section{--weapon-size:min(55vw,320px)}nav{gap:4px}button{padding:8px 9px}h3{min-height:32px}}
+</style>
+<main>
+<header><div><b>Immortal Arena</b><h1>Armería</h1></div>
+<nav aria-label="Vista previa"><button data-size="0" aria-pressed="true">A escala</button><button data-size="48">48 px</button><button data-size="80">80 px</button><button data-size="144">144 px</button><button id="bg">Fondo claro</button></nav></header>
+<p id="description"></p>
+<nav id="families" aria-label="Familia"></nav>
+<section></section>
+<footer><span>Estudio de armas · 03 · 72 piezas</span><a href="./v1/index.html">Ver primera versión</a></footer>
+</main>
+<script>
+const grid=document.querySelector('section');
+const weapons=[
+ ["Hatchet",1,189,"Una mano"],
+ ["Axe",3,552,"Una mano"],
+ ["War Axe",5,1025,"Una mano"],
+ ["Broad Axe",7,1512,"Una mano"],
+ ["Two Handed Axe",10,2370,"Dos manos"],
+ ["Two-Handed Broad Axe",15,4235,"Dos manos"],
+ ["Great Axe",20,6360,"Dos manos"],
+ ["Slicer",25,9000,"Dos manos"],
+ ["Devil Cutter",35,15400,"Dos manos"],
+ ["Fire Axe",50,28000,"Dos manos"],
+ ["Hammer",1,168,"Una mano"],
+ ["Heavy hammer",2,352,"Una mano"],
+ ["Long-hafted hammer",4,768,"Dos manos"],
+ ["Two handed hammer",8,1820,"Dos manos"],
+ ["Warhammer",15,4200,"Dos manos"],
+ ["Heavy warhammer",18,5434,"Dos manos"],
+ ["Two handed warhammer",24,8492,"Dos manos"],
+ ["Admantium hammer",29,11368,"Dos manos"],
+ ["Thunder hammer",34,14742,"Dos manos"],
+ ["Storm hammer",41,20008,"Dos manos"],
+ ["Death hammer",50,28070,"Dos manos"],
+ ["Mjollir",60,38560,"Una mano"],
+ ["Bec de Corbin",1,189,"Asta"],
+ ["Bill Hook",2,352,"Asta"],
+ ["Glaive",4,744,"Asta"],
+ ["Pike",8,1792,"Asta"],
+ ["Fauchard",10,2400,"Asta"],
+ ["Corseque",15,4200,"Asta"],
+ ["Bardiche",22,7392,"Asta"],
+ ["Halberd",30,12000,"Asta"],
+ ["Trident",50,28000,"Asta"],
+ ["Short Bow",1,168,"Arco"],
+ ["Bow",2,330,"Arco"],
+ ["Long Bow",3,529,"Arco"],
+ ["Composite Short Bow",5,1025,"Arco"],
+ ["Composite Bow",7,1512,"Arco"],
+ ["Composite Long Bow",9,2059,"Arco"],
+ ["Reflex Bow",12,3104,"Arco"],
+ ["HeartSeeker",15,4200,"Arco"],
+ ["War Bow",20,6360,"Arco"],
+ ["Fire Bow",30,12050,"Arco"],
+ ["Bow of Destruction",37,16986,"Arco"],
+ ["Hellfire",40,18600,"Arco"],
+ ["Common Staff",1,168,"Báculo"],
+ ["Strengthened Staff",2,352,"Báculo"],
+ ["Composite Staff",3,552,"Báculo"],
+ ["Iron Staff",5,1000,"Báculo"],
+ ["Wizards Staff",7,1539,"Báculo"],
+ ["Adamantium Staff",9,2117,"Báculo"],
+ ["Staff of Light",12,3072,"Báculo"],
+ ["Staff of Power",15,4235,"Báculo"],
+ ["Rune Staff",20,6400,"Báculo"],
+ ["Sorcerers Staff",30,12000,"Báculo"],
+ ["Rusty Sword",1,189,"Una mano"],
+ ["Common Sword",2,352,"Una mano"],
+ ["Cutlass",4,768,"Una mano"],
+ ["Silver Rapier",8,1820,"Una mano"],
+ ["Bastard Sword",10,2430,"Mano y media"],
+ ["Falchion",14,3842,"Una mano"],
+ ["Two-Handed Sword",21,6970,"Dos manos"],
+ ["Razor Sword",28,10800,"Dos manos"],
+ ["Devil Blade",35,15510,"Dos manos"],
+ ["Sword of Damocles",50,28000,"Dos manos"],
+ ["Soul Slicer",30,null,"Dos manos"],
+ ["Neptunes Trident",60,null,"Asta"],
+ ["Soul Piercer",30,null,"Arco"],
+ ["Spirit Glaive",32,null,"Asta"],
+ ["Ethereal Carver",60,null,"Dos manos"],
+ ["Soul Carver",30,null,"Dos manos"],
+ ["Ethereal Slicer",60,null,"Dos manos"],
+ ["Ethereal Piercer",60,null,"Arco"],
+ ["Ethereal Crusher",60,null,"Báculo"]];
+const buttons=document.querySelectorAll('[data-size]');
+const groups=[
+ ['Espadas',53,63],['Arcos',31,43],['Hachas',0,10],['Martillos',10,22],['Báculos',43,53],
+ ['Torneo',63,72],['Archivo · Armas de asta',22,31]
+];
+let family='Todas',currentSize=0;
+const menu=document.getElementById('families');
+for(const label of ['Todas',...groups.map(g=>g[0])]){
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.onclick=()=>{family=label;render(currentSize)};
+ menu.append(button);
+}
+function render(size){
+ currentSize=size;
+ for(const b of menu.children)b.setAttribute('aria-pressed',String(b.textContent===family));
+ document.getElementById('description').textContent=size?'Vista de inventario · Los íconos se amplían para que se lean en espacios pequeños.':'Escala relativa · Las armas se alinean por la base. El agarre es una referencia visual, sin efecto en combate.';
+ grid.style.setProperty('--weapon-size',size?'min('+size+'px,27vw)':'');
+ grid.innerHTML=groups.filter(([title])=>family==='Todas'||family===title).map(([title,start,end])=>
+ '<h2>'+(start===63?'Premios de torneo':start===22?'Archivo · Armas de asta fuera del MVP':'Mercado · '+title)+' · '+(end-start)+'</h2><div class="rack">'+weapons.slice(start,end).map(([name,level,price,grip])=>
+ '<article><figure><span class="ia-weapon '+(size?'':'ia-scale ')+'ia-'+name.toLowerCase().replaceAll(' ','-')+'"></span></figure><h3>'+name+'</h3><em>'+grip+'</em><small>Nv. '+level+' · '+(price?price.toLocaleString('es-AR')+' oro':'Torneo')+'</small></article>').join('')+'</div>').join('');
+ for(const b of buttons)b.setAttribute('aria-pressed',String(+b.dataset.size===size));
+}
+for(const button of buttons)button.onclick=()=>render(+button.dataset.size);
+const bg=document.getElementById('bg');
+bg.onclick=()=>bg.textContent=grid.classList.toggle('light')?'Fondo oscuro':'Fondo claro';
+render(0);
+</script>
+</html>

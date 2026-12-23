@@ -32,7 +32,14 @@ export interface StatLine {
   speed: number;
 }
 
+export type DamageType = "BASHING" | "SLASHING" | "PIERCING";
+export interface EquipmentMatchup {
+  weapon?: DamageType;
+  armour?: { weakTo: DamageType; defense: number };
+}
+
 export interface WarriorSnapshot {
+  matchup?: EquipmentMatchup;
   id: string;
   name: string;
   race: Race;
@@ -160,6 +167,7 @@ export interface ScenarioAggregate {
 }
 
 export interface BattleStateWarrior {
+  matchup?: EquipmentMatchup | undefined;
   id: string;
   name: string;
   race: Race;

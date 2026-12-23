@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immortal Arena · Clasificaciones</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101619;color:#f1f1e8;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1320px;margin:auto;padding:36px 4% 64px}
+header{display:flex;gap:16px;align-items:center;color:#edbc72;font-size:12px;font-weight:700;letter-spacing:3px}header:after{content:"";height:1px;background:#41443e;flex:1}
+h1,h2{font:normal clamp(30px,5vw,52px)/1.15 Georgia,serif;margin:22px 0 10px}h2{font-size:28px;margin-top:36px}p{color:#b4c1c6;margin:6px 0 16px}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}label{font-size:13px;color:#c3ced0}select{display:block;font:inherit;font-size:15px;color:#fff;background:#1c272c;border:1px solid #475961;border-radius:6px;padding:10px;margin-top:5px;max-width:100%}
+.box{overflow:auto;border:1px solid #36474d;border-radius:9px;background:#172125}.tall{max-height:68vh}table{width:100%;border-spacing:0;white-space:nowrap;text-align:right;font-size:14px}td,th{border-bottom:1px solid #2d3b40;padding:11px 14px}th{background:#233137;position:sticky;top:0;font-weight:500;color:#c0cdd1;font-size:13px;z-index:2}
+tr:last-child td{border:0}tr:hover{background:#26363d}td:first-child,th:first-child{text-align:left}td:first-child{color:#edbc72;font-weight:650}strong{color:#f1c887}.bar{background:linear-gradient(90deg,#254e49 var(--size),transparent var(--size));color:#b1f4df}small{font-size:13px;color:#a9b9bf}#leaders{padding:12px 16px;background:#202a2b;border-left:3px solid #edbc72;color:#d7e1df}#rank td:first-child{position:sticky;left:0;background:#19252a}#rank th:first-child{left:0;z-index:3}
+@media(max-width:650px){main{padding:22px 12px}td,th{padding:10px}label{max-width:100%}}
+</style>
+<main>
+<header>IMMORTAL ARENA  /  SIMULACIÓN</header>
+<h1>Clasificación de temporada</h1>
+<p>90 días · 100 lords por temporada · <span id="count">54</span> temporadas. El puesto se calcula por XP del lord dentro de cada temporada.</p>
+<div class="controls">
+<label>Entrenamientos<select id="mode"><option value="1">Con equipo</option><option value="0">A mano limpia</option></select></label>
+<label>Agrupar por<select id="group"><option value="plan">Inversión de puntos</option><option value="policy">Estrategia de compra</option><option value="both">Inversión y compra</option></select></label>
+</div>
+<p id="note"></p>
+<div class="box"><table><thead><tr><th>Prioridad</th><th>Lords</th><th>Campeones</th><th>Top 10</th><th>Últimos 10</th><th>Puesto medio</th><th>Gana en ataque</th><th>Gana en defensa</th></tr></thead><tbody id="summary"></tbody></table></div>
+<h2>Los 100 puestos de cada temporada</h2>
+<div class="controls">
+<label>Ingreso de lords<select id="batch"><option value="0">100 el primer día</option><option value="10">50 iniciales y 10 por día</option><option value="5">50 iniciales y 5 por día</option></select></label>
+<label>Semilla<select id="seed"><option>1001</option><option>1002</option><option>1003</option></select></label>
+<label>Rotación de compra<select id="rot"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
+<label>Ordenar por<select id="sort"><option value="rank">XP del lord</option><option value="byWins">Victorias en ataque</option><option value="combined">Victorias en ataque y defensa</option></select></label>
+</div>
+<p id="leaders"></p>
+<p>Los puestos de los días 30, 60 y 90 siempre corresponden a la XP. Los registros de combate se leen en orden de <strong>victorias / empates / derrotas</strong>.</p>
+<div class="box tall"><table id="rank"><thead><tr><th>Lord</th><th>Inversión</th><th>Compra</th><th>Ingreso</th><th>Día 30</th><th>Día 60</th><th>Día 90</th><th>Nivel</th><th>XP</th><th>Ataque</th><th>Defensa</th><th>Mejor guerrero</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p><small>Cada rotación cambia la prioridad de compra que recibe cada lord. Los identificadores se reutilizan entre temporadas. Las posiciones iguales comparten puesto. La XP del lord solo se obtiene al atacar.</small></p>
+</main>
+<script>
+const data=/*SEASONS*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const labels={attacks:'Ataques',army:'Plazas',training:'Entrenamientos',balanced:'Equilibrada',salary:'Salario',mixed:'Mixta',veterans:'Veteranos',recruits:'Reclutas'};
+const permute=data[0].rows.some(r=>r.order);
+const steps={A:'Ataques',S:'Salario',T:'Entrenamientos',W:'Plazas'};
+const orderName=order=>[...order].map(code=>steps[code]).join(' → ');
+const strategy=r=>r.order?orderName(r.order):labels[r.plan];
+if(permute){
+  el('count').textContent=data.length;
+  el('seed').insertAdjacentHTML('beforeend','<option>1004</option><option>1005</option><option>1006</option>');
+  el('group').insertAdjacentHTML('afterbegin','<option value="order">24 órdenes equilibrados</option><option value="first">Primer punto de los equilibrados</option>');
+  el('group').value='order';
+}
+const expanded=data[0].rows.some(r=>r.plan.includes('-'));
+if(expanded){
+  for(const plan of new Set(data[0].rows.map(r=>r.plan))){
+    if(plan.includes('-'))labels[plan]=plan.split('-').map(p=>labels[p]).join(' + ');
+  }
+  for(const key of ['attacks','salary','army','training'])labels[key]+=' (5)';
+  el('mode').insertAdjacentHTML('beforeend','<option value="2">Ambas modalidades</option>');
+  el('mode').value='2';
+  if(permute)el('mode').closest('label').insertAdjacentHTML('beforebegin','<p>Se comparan los 24 órdenes posibles del reparto equilibrado. Cada lord repite la secuencia al completar los cuatro puntos. En cada temporada hay 20 lords equilibrados y 80 con otras prioridades. El puesto siempre se calcula entre los 100.</p>');
+  else el('mode').closest('label').insertAdjacentHTML('beforebegin','<p>17 estrategias · 20 lords con reparto 2/2/2/2 y 5 por cada alternativa. (5) indica 5/1/1/1. En cada pareja, la primera prioridad recibe 4 puntos y la segunda 2. Las otras dos reciben 1 cada una.</p>');
+  el('batch').closest('label').insertAdjacentHTML('beforebegin','<label id="chooseMode">Entrenamiento de la temporada<select id="seasonMode"><option value="1">Con equipo</option><option value="0">A mano limpia</option></select></label>');
+}
+const name=r=>'L'+String(r.id+1).padStart(3,'0');
+const fmt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1});
+const record=r=>[r.wins,r.draws,r.losses].join(' / ');
+const total=(rows,f)=>rows.reduce((a,r)=>a+f(r),0);
+function rate(rows){return fmt(100*total(rows,r=>r.wins)/total(rows,r=>r.wins+r.draws+r.losses))+'%'}
+function render(){
+ const both=val('mode')==='2';
+ if(expanded)el('chooseMode').hidden=!both;
+ const worlds=data.filter(w=>both||Number(w.armed)===+val('mode'));
+ const groups=new Map();
+ for(const r of worlds.flatMap(w=>w.rows)){
+   const grouping=val('group');
+   if((grouping==='order'||grouping==='first')&&!r.order)continue;
+   const key=grouping==='order'?orderName(r.order):grouping==='first'?steps[r.order[0]]:grouping==='both'?labels[r.plan]+' · '+labels[r.policy]:labels[r[val('group')]];
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(r);
+ }
+ const mean=a=>total(a,r=>r.rank)/a.length;
+ el('note').textContent=worlds.length+' temporadas incluidas. El top 10 incluye al campeón. Los últimos 10 ocupan los puestos 91 a 100.';
+ el('summary').innerHTML=[...groups].sort((a,b)=>mean(a[1])-mean(b[1])).map(([k,a])=>{
+   const n=f=>a.filter(f).length,top=n(r=>r.rank<=10);
+   return '<tr><td>'+k+'</td><td>'+a.length+'</td><td>'+n(r=>r.rank===1)+'</td><td class="bar" style="--size:'+100*top/a.length+'%">'+top+' ('+fmt(100*top/a.length)+'%)</td><td>'+n(r=>r.rank>90)+'</td><td>'+fmt(mean(a))+'</td><td>'+rate(a)+'</td><td>'+rate(a.map(r=>r.defense))+'</td></tr>'
+ }).join('');
+ const w=worlds.find(w=>(!both||Number(w.armed)===+val('seasonMode'))&&w.seed===+val('seed')&&w.batch===+val('batch')&&w.rotation===+val('rot'));
+ const first=key=>w.rows.filter(r=>r[key]===1).map(r=>name(r)+' ('+strategy(r)+')').join(', ');
+ el('leaders').textContent='Primer puesto por XP · '+first('rank')+'   /   Más victorias en ataque · '+first('byWins');
+ el('detail').innerHTML=[...w.rows].sort((a,b)=>a[val('sort')]-b[val('sort')]).map(r=>'<tr>'+[name(r),strategy(r),labels[r.policy],r.start,r.day30,r.day60,'<strong>'+r.rank+'</strong>',r.level,fmt(r.xp),record(r),record(r.defense),r.best].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ el('detail').closest('.box').scrollTop=0;
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=render);
+render();
+</script>
+</html>

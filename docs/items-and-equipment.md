@@ -12,25 +12,37 @@ Items are not part of MVP 0 unless the MVP scope is explicitly changed. For now,
 - Eligible MVP warrior classes are Dwarf, Elf, Goblin, Human, and Orc.
 - Undead item eligibility should be preserved for later if Undead are added.
 
+## First equipment trial
+
+The [beginner guide](beginners-guide.md#items) separates purchase from equipping and says recruits start at personal level 1. A lord may buy a high-tier class that still needs experience to use advanced gear. Test this source of veteran advantage before changing the XP curve.
+
+The [normal market catalog](#source-item-catalog) has 87 items available to at least one MVP race. It includes 54 weapons, 18 pieces of armour and 15 enchanted items. All five races can equip a Hammer (168 gold) and Cloth Vest (210 gold) at personal level 1. The first enchantment for each race requires personal level 16 and costs 7,200 or 7,560 gold.
+
+Agreed equipment rules for the off-chain experiment, outside MVP 0
+
+1. Buy into the lord's inventory. Check personal level, eligibility and the free slot when equipping. Each copy can equip one warrior at a time.
+2. Allow free removal and reassignment between eligible warriors outside combat. Return equipped items to inventory when replacing a warrior. A fresh recruit must qualify independently.
+3. Add flat item bonuses after rounding personal stat growth. Preserve the underlying stats. Use no durability. Apply the [trial weakness rule](equipment-trade.md) to matching damage types. Defer weaknesses and resale in the [opening comparison](first-item.md).
+4. Compare keeping a veteran against replacing it at the same lord level and gold budget. Record gear that the recruit cannot yet use, PvP outcomes and survivor XP. Include the level 15 to 16 transition to separate eligibility from affordability.
+
+See the [equipment study](equipment-study.md) for the paired replacement duels, purchase policies and both training modes.
+
 ## Later balance check
 
 Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First compare eligible warriors with and without weapons at the same warrior level. Then compare mixed armies at a shared total gold budget including gear. Track whether weapon bonuses change racial advantages, especially for fast attackers. Keep the unequipped V2 results separate.
 
 ## Open Equipment Questions
 
-- Which item classes and subclasses exist?
-- Can items be bought, sold, equipped, and unequipped freely?
-- Do items bind to warriors or remain transferable?
-- Do items have durability or breakage?
+- Should training include equipment bonuses or remain barehanded?
 - Are items ever NFTs, or always off-chain equipment?
-- How should item weaknesses such as attack-type vulnerabilities work?
+- How much of the armour bonus should a matching weapon bypass? The current trial uses 25%.
 
 ## Equipment Rules
 
 - A warrior can equip no more than one Armour item.
 - A warrior can equip no more than one Weapon item.
 - A warrior can equip no more than one Enchanted Item.
-- The warrior must satisfy the item's minimum level requirement.
+- The warrior's personal level must meet the item's minimum level requirement.
 - The warrior must be included in the item's eligible warrior classes.
 - Equipment subclass restrictions are enforced through the item's eligible warrior classes for now.
 
@@ -38,7 +50,7 @@ Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First 
 
 - Normal market items can be sold back to the system for gold.
 - Observed resale price appears to be `floor(item cost * 0.65)`.
-- This is probable source behavior, not yet final Immortal Arena economy design.
+- Immortal Arena uses 65% of purchase price rounded down per normal item copy. See the [resale study](equipment-trade.md).
 
 Observed examples:
 
@@ -154,7 +166,7 @@ Observed examples:
 
 ## Special Non-Market Item Source
 
-These items are source material for special items that are not bought from the normal market. The acquisition mechanic is extra design work and remains undefined.
+These items are source material for special items that are not bought from the normal market. The player recalls occasional tournament rewards. See [tournament notes](design-notes.md#tournaments-deferred) for the acquisition history and the proposed training restriction.
 
 Source note: posted 02 Nov 2012 17:27.
 

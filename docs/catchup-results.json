@@ -1,0 +1,3186 @@
+[
+  {
+    "sessions": 5,
+    "fixed": false,
+    "rich": false,
+    "armed": false,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1.2,
+          "drawsPct": 4.8,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.72,
+          "drawsPct": 4.62,
+          "veteranPct": 93.66,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1.66,
+          "drawsPct": 4.7,
+          "veteranPct": 93.65,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 1.5,
+          "drawsPct": 5,
+          "veteranPct": 93.5,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 1.66,
+          "drawsPct": 6.12,
+          "veteranPct": 92.22,
+          "recruitLevel": 5.99,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 1.9,
+          "drawsPct": 6.09,
+          "veteranPct": 92.02,
+          "recruitLevel": 6.58,
+          "veteranLevel": 15.1
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.26,
+          "drawsPct": 6.3,
+          "veteranPct": 91.44,
+          "recruitLevel": 7.09,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 1.85,
+          "drawsPct": 5.94,
+          "veteranPct": 92.21,
+          "recruitLevel": 7.97,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 3.5,
+          "drawsPct": 7.45,
+          "veteranPct": 89.05,
+          "recruitLevel": 8.24,
+          "veteranLevel": 16
+        },
+        {
+          "day": 9,
+          "recruitPct": 3.77,
+          "drawsPct": 7.6,
+          "veteranPct": 88.63,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 10,
+          "recruitPct": 3.28,
+          "drawsPct": 7.36,
+          "veteranPct": 89.36,
+          "recruitLevel": 9.28,
+          "veteranLevel": 16.04
+        },
+        {
+          "day": 11,
+          "recruitPct": 3.98,
+          "drawsPct": 6.56,
+          "veteranPct": 89.46,
+          "recruitLevel": 9.99,
+          "veteranLevel": 16.67
+        },
+        {
+          "day": 12,
+          "recruitPct": 4.64,
+          "drawsPct": 9.75,
+          "veteranPct": 85.61,
+          "recruitLevel": 10.22,
+          "veteranLevel": 17
+        },
+        {
+          "day": 13,
+          "recruitPct": 5.27,
+          "drawsPct": 9.06,
+          "veteranPct": 85.66,
+          "recruitLevel": 10.88,
+          "veteranLevel": 17
+        },
+        {
+          "day": 14,
+          "recruitPct": 5.02,
+          "drawsPct": 10.54,
+          "veteranPct": 84.44,
+          "recruitLevel": 11.14,
+          "veteranLevel": 17
+        },
+        {
+          "day": 15,
+          "recruitPct": 4.88,
+          "drawsPct": 9.16,
+          "veteranPct": 85.96,
+          "recruitLevel": 11.57,
+          "veteranLevel": 17
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1,
+          "drawsPct": 5,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.2,
+          "drawsPct": 6.2,
+          "veteranPct": 92.6,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1.2,
+          "drawsPct": 5.6,
+          "veteranPct": 93.2,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 0.8,
+          "drawsPct": 4.4,
+          "veteranPct": 94.8,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 1.6,
+          "drawsPct": 5.6,
+          "veteranPct": 92.8,
+          "recruitLevel": 5.99,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 1.8,
+          "drawsPct": 6.8,
+          "veteranPct": 91.4,
+          "recruitLevel": 6.57,
+          "veteranLevel": 15.09
+        },
+        {
+          "day": 6,
+          "recruitPct": 1.8,
+          "drawsPct": 6.8,
+          "veteranPct": 91.4,
+          "recruitLevel": 7.11,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 2,
+          "drawsPct": 6.6,
+          "veteranPct": 91.4,
+          "recruitLevel": 7.97,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 3.2,
+          "drawsPct": 9,
+          "veteranPct": 87.8,
+          "recruitLevel": 8.24,
+          "veteranLevel": 16
+        },
+        {
+          "day": 9,
+          "recruitPct": 4,
+          "drawsPct": 9,
+          "veteranPct": 87,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 10,
+          "recruitPct": 3.2,
+          "drawsPct": 6.4,
+          "veteranPct": 90.4,
+          "recruitLevel": 9.28,
+          "veteranLevel": 16
+        },
+        {
+          "day": 11,
+          "recruitPct": 2.4,
+          "drawsPct": 7.6,
+          "veteranPct": 90,
+          "recruitLevel": 9.99,
+          "veteranLevel": 16.73
+        },
+        {
+          "day": 12,
+          "recruitPct": 3.8,
+          "drawsPct": 8.4,
+          "veteranPct": 87.8,
+          "recruitLevel": 10.21,
+          "veteranLevel": 17
+        },
+        {
+          "day": 13,
+          "recruitPct": 4.6,
+          "drawsPct": 11.2,
+          "veteranPct": 84.2,
+          "recruitLevel": 10.9,
+          "veteranLevel": 17
+        },
+        {
+          "day": 14,
+          "recruitPct": 3.4,
+          "drawsPct": 10.6,
+          "veteranPct": 86,
+          "recruitLevel": 11.12,
+          "veteranLevel": 17
+        },
+        {
+          "day": 15,
+          "recruitPct": 4,
+          "drawsPct": 11.4,
+          "veteranPct": 84.6,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.72,
+          "drawsPct": 9.64,
+          "veteranPct": 85.64,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.64,
+          "drawsPct": 7.6,
+          "veteranPct": 86.76,
+          "recruitLevel": 11.63,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.4,
+          "drawsPct": 5.32,
+          "veteranPct": 89.28,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4,
+          "drawsPct": 12,
+          "veteranPct": 84,
+          "recruitLevel": 11.56,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.64,
+          "drawsPct": 11.24,
+          "veteranPct": 84.12,
+          "recruitLevel": 11.45,
+          "veteranLevel": 17
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 1.44,
+          "drawsPct": 18.28,
+          "veteranPct": 80.28,
+          "recruitLevel": 11.93,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 9.16,
+          "drawsPct": 0,
+          "veteranPct": 90.84,
+          "recruitLevel": 11.17,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 3.56,
+          "drawsPct": 27.48,
+          "veteranPct": 68.96,
+          "recruitLevel": 11.3,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 10.24,
+          "drawsPct": 0.04,
+          "veteranPct": 89.72,
+          "recruitLevel": 11.46,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 0,
+          "drawsPct": 0,
+          "veteranPct": 100,
+          "recruitLevel": 12,
+          "veteranLevel": 17.02
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 5,
+    "fixed": false,
+    "rich": false,
+    "armed": true,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1.2,
+          "drawsPct": 4.8,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.72,
+          "drawsPct": 4.62,
+          "veteranPct": 93.66,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1.66,
+          "drawsPct": 4.7,
+          "veteranPct": 93.65,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 1.5,
+          "drawsPct": 5,
+          "veteranPct": 93.5,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 1.66,
+          "drawsPct": 6.12,
+          "veteranPct": 92.22,
+          "recruitLevel": 6,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 1.9,
+          "drawsPct": 6.17,
+          "veteranPct": 91.94,
+          "recruitLevel": 6.86,
+          "veteranLevel": 15.2
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.26,
+          "drawsPct": 6.3,
+          "veteranPct": 91.44,
+          "recruitLevel": 7.19,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 1.85,
+          "drawsPct": 5.96,
+          "veteranPct": 92.19,
+          "recruitLevel": 8.04,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 3.65,
+          "drawsPct": 7.72,
+          "veteranPct": 88.63,
+          "recruitLevel": 8.64,
+          "veteranLevel": 16.2
+        },
+        {
+          "day": 9,
+          "recruitPct": 3.35,
+          "drawsPct": 7.15,
+          "veteranPct": 89.5,
+          "recruitLevel": 9.15,
+          "veteranLevel": 17
+        },
+        {
+          "day": 10,
+          "recruitPct": 3.3,
+          "drawsPct": 7.26,
+          "veteranPct": 89.44,
+          "recruitLevel": 9.87,
+          "veteranLevel": 17
+        },
+        {
+          "day": 11,
+          "recruitPct": 3.8,
+          "drawsPct": 6.44,
+          "veteranPct": 89.76,
+          "recruitLevel": 10.18,
+          "veteranLevel": 17
+        },
+        {
+          "day": 12,
+          "recruitPct": 4.41,
+          "drawsPct": 9.71,
+          "veteranPct": 85.88,
+          "recruitLevel": 10.84,
+          "veteranLevel": 17.95
+        },
+        {
+          "day": 13,
+          "recruitPct": 5.06,
+          "drawsPct": 8.89,
+          "veteranPct": 86.06,
+          "recruitLevel": 11.18,
+          "veteranLevel": 18
+        },
+        {
+          "day": 14,
+          "recruitPct": 4.92,
+          "drawsPct": 10.56,
+          "veteranPct": 84.52,
+          "recruitLevel": 11.72,
+          "veteranLevel": 18.2
+        },
+        {
+          "day": 15,
+          "recruitPct": 4.82,
+          "drawsPct": 9,
+          "veteranPct": 86.18,
+          "recruitLevel": 12.13,
+          "veteranLevel": 18.59
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1,
+          "drawsPct": 5,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.2,
+          "drawsPct": 6.2,
+          "veteranPct": 92.6,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1.2,
+          "drawsPct": 5.6,
+          "veteranPct": 93.2,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 0.8,
+          "drawsPct": 4.4,
+          "veteranPct": 94.8,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 1.6,
+          "drawsPct": 5.6,
+          "veteranPct": 92.8,
+          "recruitLevel": 6,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 1.6,
+          "drawsPct": 6.4,
+          "veteranPct": 92,
+          "recruitLevel": 6.87,
+          "veteranLevel": 15.2
+        },
+        {
+          "day": 6,
+          "recruitPct": 1.8,
+          "drawsPct": 6.8,
+          "veteranPct": 91.4,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 2,
+          "drawsPct": 6.6,
+          "veteranPct": 91.4,
+          "recruitLevel": 8.02,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 3.2,
+          "drawsPct": 9,
+          "veteranPct": 87.8,
+          "recruitLevel": 8.66,
+          "veteranLevel": 16.2
+        },
+        {
+          "day": 9,
+          "recruitPct": 4,
+          "drawsPct": 8.2,
+          "veteranPct": 87.8,
+          "recruitLevel": 9.14,
+          "veteranLevel": 17
+        },
+        {
+          "day": 10,
+          "recruitPct": 3.4,
+          "drawsPct": 6.4,
+          "veteranPct": 90.2,
+          "recruitLevel": 9.87,
+          "veteranLevel": 17
+        },
+        {
+          "day": 11,
+          "recruitPct": 2.4,
+          "drawsPct": 7.4,
+          "veteranPct": 90.2,
+          "recruitLevel": 10.18,
+          "veteranLevel": 17
+        },
+        {
+          "day": 12,
+          "recruitPct": 3.8,
+          "drawsPct": 8.6,
+          "veteranPct": 87.6,
+          "recruitLevel": 10.86,
+          "veteranLevel": 17.96
+        },
+        {
+          "day": 13,
+          "recruitPct": 4.4,
+          "drawsPct": 11.4,
+          "veteranPct": 84.2,
+          "recruitLevel": 11.17,
+          "veteranLevel": 18
+        },
+        {
+          "day": 14,
+          "recruitPct": 3.6,
+          "drawsPct": 11.4,
+          "veteranPct": 85,
+          "recruitLevel": 11.75,
+          "veteranLevel": 18.2
+        },
+        {
+          "day": 15,
+          "recruitPct": 4,
+          "drawsPct": 11.6,
+          "veteranPct": 84.4,
+          "recruitLevel": 12.12,
+          "veteranLevel": 18.63
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.48,
+          "drawsPct": 9.76,
+          "veteranPct": 85.76,
+          "recruitLevel": 12.12,
+          "veteranLevel": 18.59
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 6,
+          "drawsPct": 7.24,
+          "veteranPct": 86.76,
+          "recruitLevel": 12.18,
+          "veteranLevel": 18.59
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.6,
+          "drawsPct": 5.08,
+          "veteranPct": 89.32,
+          "recruitLevel": 12.13,
+          "veteranLevel": 18.59
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 3.6,
+          "drawsPct": 12.16,
+          "veteranPct": 84.24,
+          "recruitLevel": 12.09,
+          "veteranLevel": 18.59
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.44,
+          "drawsPct": 10.76,
+          "veteranPct": 84.8,
+          "recruitLevel": 12.15,
+          "veteranLevel": 18.59
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 1.28,
+          "drawsPct": 17.6,
+          "veteranPct": 81.12,
+          "recruitLevel": 12,
+          "veteranLevel": 18.43
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 9.04,
+          "drawsPct": 0,
+          "veteranPct": 90.96,
+          "recruitLevel": 12,
+          "veteranLevel": 18.73
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 3.72,
+          "drawsPct": 27.36,
+          "veteranPct": 68.92,
+          "recruitLevel": 12,
+          "veteranLevel": 18.23
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 10.04,
+          "drawsPct": 0.04,
+          "veteranPct": 89.92,
+          "recruitLevel": 12,
+          "veteranLevel": 18.56
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 0.04,
+          "drawsPct": 0,
+          "veteranPct": 99.96,
+          "recruitLevel": 12.67,
+          "veteranLevel": 19
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 5,
+    "fixed": false,
+    "rich": true,
+    "armed": false,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.48,
+          "drawsPct": 2.48,
+          "veteranPct": 97.04,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 3.74,
+          "drawsPct": 11.89,
+          "veteranPct": 84.38,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 4.69,
+          "drawsPct": 15.02,
+          "veteranPct": 80.29,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 9.78,
+          "drawsPct": 19.91,
+          "veteranPct": 70.31,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 10.86,
+          "drawsPct": 21.36,
+          "veteranPct": 67.78,
+          "recruitLevel": 5.99,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 20.7,
+          "drawsPct": 25.58,
+          "veteranPct": 53.72,
+          "recruitLevel": 6.58,
+          "veteranLevel": 15.1
+        },
+        {
+          "day": 6,
+          "recruitPct": 15.82,
+          "drawsPct": 28.22,
+          "veteranPct": 55.95,
+          "recruitLevel": 7.09,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 15.3,
+          "drawsPct": 28.41,
+          "veteranPct": 56.3,
+          "recruitLevel": 7.97,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 19.62,
+          "drawsPct": 28.75,
+          "veteranPct": 51.62,
+          "recruitLevel": 8.24,
+          "veteranLevel": 16
+        },
+        {
+          "day": 9,
+          "recruitPct": 27.59,
+          "drawsPct": 32.17,
+          "veteranPct": 40.24,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 10,
+          "recruitPct": 33.38,
+          "drawsPct": 32.3,
+          "veteranPct": 34.33,
+          "recruitLevel": 9.28,
+          "veteranLevel": 16.04
+        },
+        {
+          "day": 11,
+          "recruitPct": 31.22,
+          "drawsPct": 31.84,
+          "veteranPct": 36.94,
+          "recruitLevel": 9.99,
+          "veteranLevel": 16.67
+        },
+        {
+          "day": 12,
+          "recruitPct": 27.96,
+          "drawsPct": 33.13,
+          "veteranPct": 38.91,
+          "recruitLevel": 10.22,
+          "veteranLevel": 17
+        },
+        {
+          "day": 13,
+          "recruitPct": 34.46,
+          "drawsPct": 31.91,
+          "veteranPct": 33.63,
+          "recruitLevel": 10.88,
+          "veteranLevel": 17
+        },
+        {
+          "day": 14,
+          "recruitPct": 35.18,
+          "drawsPct": 32.86,
+          "veteranPct": 31.96,
+          "recruitLevel": 11.14,
+          "veteranLevel": 17
+        },
+        {
+          "day": 15,
+          "recruitPct": 39.68,
+          "drawsPct": 27.88,
+          "veteranPct": 32.44,
+          "recruitLevel": 11.57,
+          "veteranLevel": 17
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.4,
+          "drawsPct": 3.6,
+          "veteranPct": 96,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 3.2,
+          "drawsPct": 11.4,
+          "veteranPct": 85.4,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 2.8,
+          "drawsPct": 18.4,
+          "veteranPct": 78.8,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 7.8,
+          "drawsPct": 22,
+          "veteranPct": 70.2,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 9.6,
+          "drawsPct": 23.4,
+          "veteranPct": 67,
+          "recruitLevel": 5.99,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 16.8,
+          "drawsPct": 26.8,
+          "veteranPct": 56.4,
+          "recruitLevel": 6.57,
+          "veteranLevel": 15.09
+        },
+        {
+          "day": 6,
+          "recruitPct": 13.4,
+          "drawsPct": 29.2,
+          "veteranPct": 57.4,
+          "recruitLevel": 7.11,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 12.8,
+          "drawsPct": 31,
+          "veteranPct": 56.2,
+          "recruitLevel": 7.97,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 17,
+          "drawsPct": 31.4,
+          "veteranPct": 51.6,
+          "recruitLevel": 8.24,
+          "veteranLevel": 16
+        },
+        {
+          "day": 9,
+          "recruitPct": 23.4,
+          "drawsPct": 36,
+          "veteranPct": 40.6,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 10,
+          "recruitPct": 31.2,
+          "drawsPct": 33.6,
+          "veteranPct": 35.2,
+          "recruitLevel": 9.28,
+          "veteranLevel": 16
+        },
+        {
+          "day": 11,
+          "recruitPct": 26.8,
+          "drawsPct": 34.8,
+          "veteranPct": 38.4,
+          "recruitLevel": 9.99,
+          "veteranLevel": 16.73
+        },
+        {
+          "day": 12,
+          "recruitPct": 24,
+          "drawsPct": 36.6,
+          "veteranPct": 39.4,
+          "recruitLevel": 10.21,
+          "veteranLevel": 17
+        },
+        {
+          "day": 13,
+          "recruitPct": 34.8,
+          "drawsPct": 33.8,
+          "veteranPct": 31.4,
+          "recruitLevel": 10.9,
+          "veteranLevel": 17
+        },
+        {
+          "day": 14,
+          "recruitPct": 35.8,
+          "drawsPct": 34.6,
+          "veteranPct": 29.6,
+          "recruitLevel": 11.12,
+          "veteranLevel": 17
+        },
+        {
+          "day": 15,
+          "recruitPct": 37.2,
+          "drawsPct": 30.2,
+          "veteranPct": 32.6,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 38.24,
+          "drawsPct": 28.2,
+          "veteranPct": 33.56,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 45.88,
+          "drawsPct": 22.96,
+          "veteranPct": 31.16,
+          "recruitLevel": 11.63,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 41.96,
+          "drawsPct": 22.84,
+          "veteranPct": 35.2,
+          "recruitLevel": 11.6,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 35.72,
+          "drawsPct": 33.32,
+          "veteranPct": 30.96,
+          "recruitLevel": 11.56,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 36.6,
+          "drawsPct": 32.08,
+          "veteranPct": 31.32,
+          "recruitLevel": 11.45,
+          "veteranLevel": 17
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 21,
+          "drawsPct": 78.92,
+          "veteranPct": 0.08,
+          "recruitLevel": 11.93,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 43.2,
+          "drawsPct": 0.04,
+          "veteranPct": 56.76,
+          "recruitLevel": 11.17,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 33.92,
+          "drawsPct": 58.92,
+          "veteranPct": 7.16,
+          "recruitLevel": 11.3,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": 10,
+        "day15": {
+          "day": 15,
+          "recruitPct": 62.12,
+          "drawsPct": 0,
+          "veteranPct": 37.88,
+          "recruitLevel": 11.46,
+          "veteranLevel": 17
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 38.16,
+          "drawsPct": 1.52,
+          "veteranPct": 60.32,
+          "recruitLevel": 12,
+          "veteranLevel": 17.02
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 5,
+    "fixed": false,
+    "rich": true,
+    "armed": true,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.48,
+          "drawsPct": 2.48,
+          "veteranPct": 97.04,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 3.77,
+          "drawsPct": 11.89,
+          "veteranPct": 84.34,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 4.69,
+          "drawsPct": 15.02,
+          "veteranPct": 80.29,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 9.78,
+          "drawsPct": 19.91,
+          "veteranPct": 70.31,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 10.86,
+          "drawsPct": 21.37,
+          "veteranPct": 67.77,
+          "recruitLevel": 6,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 24.31,
+          "drawsPct": 32.75,
+          "veteranPct": 42.94,
+          "recruitLevel": 7,
+          "veteranLevel": 15.2
+        },
+        {
+          "day": 6,
+          "recruitPct": 15.89,
+          "drawsPct": 28.19,
+          "veteranPct": 55.92,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 18.48,
+          "drawsPct": 28.48,
+          "veteranPct": 53.04,
+          "recruitLevel": 8.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 27.3,
+          "drawsPct": 32.74,
+          "veteranPct": 39.95,
+          "recruitLevel": 9.17,
+          "veteranLevel": 16.2
+        },
+        {
+          "day": 9,
+          "recruitPct": 18.26,
+          "drawsPct": 31.86,
+          "veteranPct": 49.89,
+          "recruitLevel": 9.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 10,
+          "recruitPct": 29.91,
+          "drawsPct": 31.96,
+          "veteranPct": 38.13,
+          "recruitLevel": 10.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 11,
+          "recruitPct": 35.42,
+          "drawsPct": 32.27,
+          "veteranPct": 32.31,
+          "recruitLevel": 11.16,
+          "veteranLevel": 17
+        },
+        {
+          "day": 12,
+          "recruitPct": 33.5,
+          "drawsPct": 33.28,
+          "veteranPct": 33.22,
+          "recruitLevel": 11.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 13,
+          "recruitPct": 45.14,
+          "drawsPct": 22.62,
+          "veteranPct": 32.24,
+          "recruitLevel": 12.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 14,
+          "recruitPct": 49.57,
+          "drawsPct": 22.61,
+          "veteranPct": 27.82,
+          "recruitLevel": 12.9,
+          "veteranLevel": 18.2
+        },
+        {
+          "day": 15,
+          "recruitPct": 49.82,
+          "drawsPct": 22.38,
+          "veteranPct": 27.79,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.4,
+          "drawsPct": 3.6,
+          "veteranPct": 96,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 3.2,
+          "drawsPct": 11.4,
+          "veteranPct": 85.4,
+          "recruitLevel": 3,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 2.8,
+          "drawsPct": 18.4,
+          "veteranPct": 78.8,
+          "recruitLevel": 4,
+          "veteranLevel": 15
+        },
+        {
+          "day": 3,
+          "recruitPct": 7.8,
+          "drawsPct": 22,
+          "veteranPct": 70.2,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 4,
+          "recruitPct": 9.6,
+          "drawsPct": 23.4,
+          "veteranPct": 67,
+          "recruitLevel": 6,
+          "veteranLevel": 15
+        },
+        {
+          "day": 5,
+          "recruitPct": 21,
+          "drawsPct": 35.8,
+          "veteranPct": 43.2,
+          "recruitLevel": 7,
+          "veteranLevel": 15.2
+        },
+        {
+          "day": 6,
+          "recruitPct": 13.4,
+          "drawsPct": 29.2,
+          "veteranPct": 57.4,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 7,
+          "recruitPct": 16,
+          "drawsPct": 31.2,
+          "veteranPct": 52.8,
+          "recruitLevel": 8.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 8,
+          "recruitPct": 25.4,
+          "drawsPct": 33.4,
+          "veteranPct": 41.2,
+          "recruitLevel": 9.18,
+          "veteranLevel": 16.2
+        },
+        {
+          "day": 9,
+          "recruitPct": 14.6,
+          "drawsPct": 35,
+          "veteranPct": 50.4,
+          "recruitLevel": 9.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 10,
+          "recruitPct": 26,
+          "drawsPct": 34,
+          "veteranPct": 40,
+          "recruitLevel": 10.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 11,
+          "recruitPct": 33.4,
+          "drawsPct": 34.2,
+          "veteranPct": 32.4,
+          "recruitLevel": 11.17,
+          "veteranLevel": 17
+        },
+        {
+          "day": 12,
+          "recruitPct": 30.2,
+          "drawsPct": 35.6,
+          "veteranPct": 34.2,
+          "recruitLevel": 11.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 13,
+          "recruitPct": 47.2,
+          "drawsPct": 23.8,
+          "veteranPct": 29,
+          "recruitLevel": 12.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 14,
+          "recruitPct": 49.2,
+          "drawsPct": 24.8,
+          "veteranPct": 26,
+          "recruitLevel": 12.89,
+          "veteranLevel": 18.2
+        },
+        {
+          "day": 15,
+          "recruitPct": 47,
+          "drawsPct": 25,
+          "veteranPct": 28,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.97
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 49.16,
+          "drawsPct": 23.92,
+          "veteranPct": 26.92,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 54.44,
+          "drawsPct": 18.64,
+          "veteranPct": 26.92,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 50.2,
+          "drawsPct": 18.32,
+          "veteranPct": 31.48,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 46.96,
+          "drawsPct": 27.32,
+          "veteranPct": 25.72,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 48.36,
+          "drawsPct": 23.72,
+          "veteranPct": 27.92,
+          "recruitLevel": 13.2,
+          "veteranLevel": 18.96
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 20.56,
+          "drawsPct": 79.28,
+          "veteranPct": 0.16,
+          "recruitLevel": 13,
+          "veteranLevel": 18.84
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 45.4,
+          "drawsPct": 0.04,
+          "veteranPct": 54.56,
+          "recruitLevel": 13,
+          "veteranLevel": 19
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": 13,
+        "day15": {
+          "day": 15,
+          "recruitPct": 63,
+          "drawsPct": 30.4,
+          "veteranPct": 6.6,
+          "recruitLevel": 13,
+          "veteranLevel": 18.95
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": 10,
+        "day15": {
+          "day": 15,
+          "recruitPct": 61.56,
+          "drawsPct": 0,
+          "veteranPct": 38.44,
+          "recruitLevel": 13,
+          "veteranLevel": 18.99
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 58.6,
+          "drawsPct": 2.2,
+          "veteranPct": 39.2,
+          "recruitLevel": 14,
+          "veteranLevel": 19
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 15,
+    "fixed": false,
+    "rich": false,
+    "armed": false,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1.2,
+          "drawsPct": 4.8,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.86,
+          "drawsPct": 5.22,
+          "veteranPct": 92.92,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 2.1,
+          "drawsPct": 5.21,
+          "veteranPct": 92.69,
+          "recruitLevel": 7.09,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 1.81,
+          "drawsPct": 5.87,
+          "veteranPct": 92.32,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 4,
+          "recruitPct": 2.19,
+          "drawsPct": 7,
+          "veteranPct": 90.81,
+          "recruitLevel": 10.21,
+          "veteranLevel": 16.99
+        },
+        {
+          "day": 5,
+          "recruitPct": 2.4,
+          "drawsPct": 7.37,
+          "veteranPct": 90.23,
+          "recruitLevel": 11.58,
+          "veteranLevel": 17
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.98,
+          "drawsPct": 7.62,
+          "veteranPct": 89.41,
+          "recruitLevel": 12.78,
+          "veteranLevel": 17.98
+        },
+        {
+          "day": 7,
+          "recruitPct": 3.18,
+          "drawsPct": 7.43,
+          "veteranPct": 89.39,
+          "recruitLevel": 13.83,
+          "veteranLevel": 18.02
+        },
+        {
+          "day": 8,
+          "recruitPct": 4.97,
+          "drawsPct": 8.5,
+          "veteranPct": 86.53,
+          "recruitLevel": 14.77,
+          "veteranLevel": 18.91
+        },
+        {
+          "day": 9,
+          "recruitPct": 4.39,
+          "drawsPct": 8.86,
+          "veteranPct": 86.75,
+          "recruitLevel": 15.64,
+          "veteranLevel": 19.03
+        },
+        {
+          "day": 10,
+          "recruitPct": 4.76,
+          "drawsPct": 8.98,
+          "veteranPct": 86.26,
+          "recruitLevel": 16.46,
+          "veteranLevel": 19.81
+        },
+        {
+          "day": 11,
+          "recruitPct": 5.27,
+          "drawsPct": 8.64,
+          "veteranPct": 86.09,
+          "recruitLevel": 17.3,
+          "veteranLevel": 20.02
+        },
+        {
+          "day": 12,
+          "recruitPct": 6.12,
+          "drawsPct": 11.42,
+          "veteranPct": 82.46,
+          "recruitLevel": 18.18,
+          "veteranLevel": 20.59
+        },
+        {
+          "day": 13,
+          "recruitPct": 7.01,
+          "drawsPct": 11.01,
+          "veteranPct": 81.98,
+          "recruitLevel": 18.99,
+          "veteranLevel": 20.99
+        },
+        {
+          "day": 14,
+          "recruitPct": 6.38,
+          "drawsPct": 12.17,
+          "veteranPct": 81.46,
+          "recruitLevel": 19.6,
+          "veteranLevel": 21.28
+        },
+        {
+          "day": 15,
+          "recruitPct": 6.62,
+          "drawsPct": 11.14,
+          "veteranPct": 82.24,
+          "recruitLevel": 20.32,
+          "veteranLevel": 21.9
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1,
+          "drawsPct": 5,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.6,
+          "drawsPct": 5.4,
+          "veteranPct": 93,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1,
+          "drawsPct": 5.8,
+          "veteranPct": 93.2,
+          "recruitLevel": 7.11,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 1,
+          "drawsPct": 6.4,
+          "veteranPct": 92.6,
+          "recruitLevel": 8.99,
+          "veteranLevel": 16
+        },
+        {
+          "day": 4,
+          "recruitPct": 2.2,
+          "drawsPct": 6.2,
+          "veteranPct": 91.6,
+          "recruitLevel": 10.21,
+          "veteranLevel": 17
+        },
+        {
+          "day": 5,
+          "recruitPct": 2,
+          "drawsPct": 7.2,
+          "veteranPct": 90.8,
+          "recruitLevel": 11.61,
+          "veteranLevel": 17
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.4,
+          "drawsPct": 7.6,
+          "veteranPct": 90,
+          "recruitLevel": 12.8,
+          "veteranLevel": 18
+        },
+        {
+          "day": 7,
+          "recruitPct": 2.2,
+          "drawsPct": 7.8,
+          "veteranPct": 90,
+          "recruitLevel": 13.86,
+          "veteranLevel": 18
+        },
+        {
+          "day": 8,
+          "recruitPct": 4.2,
+          "drawsPct": 9.4,
+          "veteranPct": 86.4,
+          "recruitLevel": 14.82,
+          "veteranLevel": 18.97
+        },
+        {
+          "day": 9,
+          "recruitPct": 3.8,
+          "drawsPct": 10.6,
+          "veteranPct": 85.6,
+          "recruitLevel": 15.66,
+          "veteranLevel": 19
+        },
+        {
+          "day": 10,
+          "recruitPct": 2.8,
+          "drawsPct": 10,
+          "veteranPct": 87.2,
+          "recruitLevel": 16.47,
+          "veteranLevel": 19.9
+        },
+        {
+          "day": 11,
+          "recruitPct": 3.4,
+          "drawsPct": 10.8,
+          "veteranPct": 85.8,
+          "recruitLevel": 17.3,
+          "veteranLevel": 20
+        },
+        {
+          "day": 12,
+          "recruitPct": 4.4,
+          "drawsPct": 10.4,
+          "veteranPct": 85.2,
+          "recruitLevel": 18.2,
+          "veteranLevel": 20.66
+        },
+        {
+          "day": 13,
+          "recruitPct": 4.6,
+          "drawsPct": 13.4,
+          "veteranPct": 82,
+          "recruitLevel": 19.05,
+          "veteranLevel": 21
+        },
+        {
+          "day": 14,
+          "recruitPct": 3.2,
+          "drawsPct": 14.2,
+          "veteranPct": 82.6,
+          "recruitLevel": 19.63,
+          "veteranLevel": 21.29
+        },
+        {
+          "day": 15,
+          "recruitPct": 5.8,
+          "drawsPct": 12.2,
+          "veteranPct": 82,
+          "recruitLevel": 20.34,
+          "veteranLevel": 21.99
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 6.84,
+          "drawsPct": 11.72,
+          "veteranPct": 81.44,
+          "recruitLevel": 20.34,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 8.52,
+          "drawsPct": 6.96,
+          "veteranPct": 84.52,
+          "recruitLevel": 20.4,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 7.92,
+          "drawsPct": 4.84,
+          "veteranPct": 87.24,
+          "recruitLevel": 20.23,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.44,
+          "drawsPct": 18.48,
+          "veteranPct": 77.08,
+          "recruitLevel": 20.31,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.36,
+          "drawsPct": 13.72,
+          "veteranPct": 80.92,
+          "recruitLevel": 20.33,
+          "veteranLevel": 21.9
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 2.96,
+          "drawsPct": 23.4,
+          "veteranPct": 73.64,
+          "recruitLevel": 20.59,
+          "veteranLevel": 22
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 11.92,
+          "drawsPct": 0,
+          "veteranPct": 88.08,
+          "recruitLevel": 20,
+          "veteranLevel": 21.69
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.72,
+          "drawsPct": 32,
+          "veteranPct": 62.28,
+          "recruitLevel": 20.01,
+          "veteranLevel": 21.98
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 12.16,
+          "drawsPct": 0.2,
+          "veteranPct": 87.64,
+          "recruitLevel": 20.02,
+          "veteranLevel": 21.81
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 0.32,
+          "drawsPct": 0.12,
+          "veteranPct": 99.56,
+          "recruitLevel": 21,
+          "veteranLevel": 22
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 15,
+    "fixed": false,
+    "rich": false,
+    "armed": true,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1.2,
+          "drawsPct": 4.8,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.86,
+          "drawsPct": 5.22,
+          "veteranPct": 92.92,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 2.09,
+          "drawsPct": 5.21,
+          "veteranPct": 92.7,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 1.8,
+          "drawsPct": 5.74,
+          "veteranPct": 92.46,
+          "recruitLevel": 9.13,
+          "veteranLevel": 17
+        },
+        {
+          "day": 4,
+          "recruitPct": 2.19,
+          "drawsPct": 6.94,
+          "veteranPct": 90.86,
+          "recruitLevel": 10.69,
+          "veteranLevel": 17.94
+        },
+        {
+          "day": 5,
+          "recruitPct": 2.36,
+          "drawsPct": 7.26,
+          "veteranPct": 90.38,
+          "recruitLevel": 12.04,
+          "veteranLevel": 18.58
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.7,
+          "drawsPct": 7.45,
+          "veteranPct": 89.85,
+          "recruitLevel": 13.17,
+          "veteranLevel": 19.46
+        },
+        {
+          "day": 7,
+          "recruitPct": 2.9,
+          "drawsPct": 7.49,
+          "veteranPct": 89.62,
+          "recruitLevel": 14.21,
+          "veteranLevel": 20.31
+        },
+        {
+          "day": 8,
+          "recruitPct": 4.34,
+          "drawsPct": 8.26,
+          "veteranPct": 87.4,
+          "recruitLevel": 15.21,
+          "veteranLevel": 21.22
+        },
+        {
+          "day": 9,
+          "recruitPct": 4.23,
+          "drawsPct": 8.33,
+          "veteranPct": 87.44,
+          "recruitLevel": 16.22,
+          "veteranLevel": 22.2
+        },
+        {
+          "day": 10,
+          "recruitPct": 4.42,
+          "drawsPct": 8.39,
+          "veteranPct": 87.18,
+          "recruitLevel": 17.2,
+          "veteranLevel": 23.13
+        },
+        {
+          "day": 11,
+          "recruitPct": 4.67,
+          "drawsPct": 8.14,
+          "veteranPct": 87.19,
+          "recruitLevel": 18.16,
+          "veteranLevel": 23.84
+        },
+        {
+          "day": 12,
+          "recruitPct": 5.32,
+          "drawsPct": 11.02,
+          "veteranPct": 83.66,
+          "recruitLevel": 19.02,
+          "veteranLevel": 24.62
+        },
+        {
+          "day": 13,
+          "recruitPct": 5.99,
+          "drawsPct": 10.5,
+          "veteranPct": 83.51,
+          "recruitLevel": 19.77,
+          "veteranLevel": 25.38
+        },
+        {
+          "day": 14,
+          "recruitPct": 5.58,
+          "drawsPct": 11.4,
+          "veteranPct": 83.02,
+          "recruitLevel": 20.48,
+          "veteranLevel": 26.06
+        },
+        {
+          "day": 15,
+          "recruitPct": 5.84,
+          "drawsPct": 10.78,
+          "veteranPct": 83.38,
+          "recruitLevel": 21.28,
+          "veteranLevel": 26.74
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": null,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 1,
+          "drawsPct": 5,
+          "veteranPct": 94,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 1.6,
+          "drawsPct": 5.4,
+          "veteranPct": 93,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 1,
+          "drawsPct": 5.8,
+          "veteranPct": 93.2,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 1,
+          "drawsPct": 6,
+          "veteranPct": 93,
+          "recruitLevel": 9.12,
+          "veteranLevel": 17
+        },
+        {
+          "day": 4,
+          "recruitPct": 2,
+          "drawsPct": 6.4,
+          "veteranPct": 91.6,
+          "recruitLevel": 10.71,
+          "veteranLevel": 17.96
+        },
+        {
+          "day": 5,
+          "recruitPct": 2,
+          "drawsPct": 7,
+          "veteranPct": 91,
+          "recruitLevel": 12.02,
+          "veteranLevel": 18.58
+        },
+        {
+          "day": 6,
+          "recruitPct": 2.8,
+          "drawsPct": 8.2,
+          "veteranPct": 89,
+          "recruitLevel": 13.17,
+          "veteranLevel": 19.44
+        },
+        {
+          "day": 7,
+          "recruitPct": 1.8,
+          "drawsPct": 6.8,
+          "veteranPct": 91.4,
+          "recruitLevel": 14.21,
+          "veteranLevel": 20.28
+        },
+        {
+          "day": 8,
+          "recruitPct": 3.4,
+          "drawsPct": 9.2,
+          "veteranPct": 87.4,
+          "recruitLevel": 15.22,
+          "veteranLevel": 21.21
+        },
+        {
+          "day": 9,
+          "recruitPct": 3.2,
+          "drawsPct": 9.6,
+          "veteranPct": 87.2,
+          "recruitLevel": 16.24,
+          "veteranLevel": 22.2
+        },
+        {
+          "day": 10,
+          "recruitPct": 2.2,
+          "drawsPct": 7.8,
+          "veteranPct": 90,
+          "recruitLevel": 17.21,
+          "veteranLevel": 23.19
+        },
+        {
+          "day": 11,
+          "recruitPct": 3,
+          "drawsPct": 9,
+          "veteranPct": 88,
+          "recruitLevel": 18.2,
+          "veteranLevel": 24
+        },
+        {
+          "day": 12,
+          "recruitPct": 4.2,
+          "drawsPct": 10.4,
+          "veteranPct": 85.4,
+          "recruitLevel": 19.08,
+          "veteranLevel": 24.57
+        },
+        {
+          "day": 13,
+          "recruitPct": 3.8,
+          "drawsPct": 13,
+          "veteranPct": 83.2,
+          "recruitLevel": 19.82,
+          "veteranLevel": 25.38
+        },
+        {
+          "day": 14,
+          "recruitPct": 3.8,
+          "drawsPct": 13.6,
+          "veteranPct": 82.6,
+          "recruitLevel": 20.49,
+          "veteranLevel": 26.22
+        },
+        {
+          "day": 15,
+          "recruitPct": 4.2,
+          "drawsPct": 12.4,
+          "veteranPct": 83.4,
+          "recruitLevel": 21.31,
+          "veteranLevel": 26.86
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 6.36,
+          "drawsPct": 11.28,
+          "veteranPct": 82.36,
+          "recruitLevel": 21.31,
+          "veteranLevel": 26.74
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 7.56,
+          "drawsPct": 7.2,
+          "veteranPct": 85.24,
+          "recruitLevel": 21.37,
+          "veteranLevel": 26.74
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 7.2,
+          "drawsPct": 4.48,
+          "veteranPct": 88.32,
+          "recruitLevel": 21.22,
+          "veteranLevel": 26.74
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 3.52,
+          "drawsPct": 17.8,
+          "veteranPct": 78.68,
+          "recruitLevel": 21.25,
+          "veteranLevel": 26.74
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 4.56,
+          "drawsPct": 13.16,
+          "veteranPct": 82.28,
+          "recruitLevel": 21.27,
+          "veteranLevel": 26.74
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 2.72,
+          "drawsPct": 22.32,
+          "veteranPct": 74.96,
+          "recruitLevel": 21.41,
+          "veteranLevel": 26.51
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 10.4,
+          "drawsPct": 0,
+          "veteranPct": 89.6,
+          "recruitLevel": 21,
+          "veteranLevel": 26.79
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 5.28,
+          "drawsPct": 31.28,
+          "veteranPct": 63.44,
+          "recruitLevel": 21,
+          "veteranLevel": 26
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 10.68,
+          "drawsPct": 0.2,
+          "veteranPct": 89.12,
+          "recruitLevel": 21,
+          "veteranLevel": 26.37
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 0.12,
+          "drawsPct": 0.12,
+          "veteranPct": 99.76,
+          "recruitLevel": 22,
+          "veteranLevel": 28.03
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 15,
+    "fixed": false,
+    "rich": true,
+    "armed": false,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": 7,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.48,
+          "drawsPct": 2.48,
+          "veteranPct": 97.04,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 12.8,
+          "drawsPct": 21.82,
+          "veteranPct": 65.38,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 16.62,
+          "drawsPct": 26.78,
+          "veteranPct": 56.59,
+          "recruitLevel": 7.09,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 29.3,
+          "drawsPct": 32.74,
+          "veteranPct": 37.96,
+          "recruitLevel": 9,
+          "veteranLevel": 16
+        },
+        {
+          "day": 4,
+          "recruitPct": 28.21,
+          "drawsPct": 33.43,
+          "veteranPct": 38.36,
+          "recruitLevel": 10.21,
+          "veteranLevel": 16.99
+        },
+        {
+          "day": 5,
+          "recruitPct": 40.9,
+          "drawsPct": 28.53,
+          "veteranPct": 30.58,
+          "recruitLevel": 11.58,
+          "veteranLevel": 17
+        },
+        {
+          "day": 6,
+          "recruitPct": 45.49,
+          "drawsPct": 23.06,
+          "veteranPct": 31.46,
+          "recruitLevel": 12.78,
+          "veteranLevel": 17.98
+        },
+        {
+          "day": 7,
+          "recruitPct": 56.87,
+          "drawsPct": 19.75,
+          "veteranPct": 23.38,
+          "recruitLevel": 13.83,
+          "veteranLevel": 18.02
+        },
+        {
+          "day": 8,
+          "recruitPct": 70.75,
+          "drawsPct": 18.54,
+          "veteranPct": 10.71,
+          "recruitLevel": 14.77,
+          "veteranLevel": 18.91
+        },
+        {
+          "day": 9,
+          "recruitPct": 74.44,
+          "drawsPct": 18.55,
+          "veteranPct": 7.01,
+          "recruitLevel": 15.64,
+          "veteranLevel": 19.03
+        },
+        {
+          "day": 10,
+          "recruitPct": 59.96,
+          "drawsPct": 26.14,
+          "veteranPct": 13.9,
+          "recruitLevel": 16.46,
+          "veteranLevel": 19.81
+        },
+        {
+          "day": 11,
+          "recruitPct": 64.75,
+          "drawsPct": 25.74,
+          "veteranPct": 9.51,
+          "recruitLevel": 17.3,
+          "veteranLevel": 20.02
+        },
+        {
+          "day": 12,
+          "recruitPct": 65.71,
+          "drawsPct": 26.73,
+          "veteranPct": 7.56,
+          "recruitLevel": 18.18,
+          "veteranLevel": 20.59
+        },
+        {
+          "day": 13,
+          "recruitPct": 66.79,
+          "drawsPct": 25.41,
+          "veteranPct": 7.8,
+          "recruitLevel": 18.99,
+          "veteranLevel": 20.99
+        },
+        {
+          "day": 14,
+          "recruitPct": 65.27,
+          "drawsPct": 25.73,
+          "veteranPct": 9,
+          "recruitLevel": 19.6,
+          "veteranLevel": 21.28
+        },
+        {
+          "day": 15,
+          "recruitPct": 66.25,
+          "drawsPct": 25.6,
+          "veteranPct": 8.15,
+          "recruitLevel": 20.32,
+          "veteranLevel": 21.9
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": 11,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.4,
+          "drawsPct": 3.6,
+          "veteranPct": 96,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 11.2,
+          "drawsPct": 22.6,
+          "veteranPct": 66.2,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 15,
+          "drawsPct": 28.2,
+          "veteranPct": 56.8,
+          "recruitLevel": 7.11,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 27.2,
+          "drawsPct": 34,
+          "veteranPct": 38.8,
+          "recruitLevel": 8.99,
+          "veteranLevel": 16
+        },
+        {
+          "day": 4,
+          "recruitPct": 22.4,
+          "drawsPct": 35,
+          "veteranPct": 42.6,
+          "recruitLevel": 10.21,
+          "veteranLevel": 17
+        },
+        {
+          "day": 5,
+          "recruitPct": 40.4,
+          "drawsPct": 30.6,
+          "veteranPct": 29,
+          "recruitLevel": 11.61,
+          "veteranLevel": 17
+        },
+        {
+          "day": 6,
+          "recruitPct": 43,
+          "drawsPct": 25.4,
+          "veteranPct": 31.6,
+          "recruitLevel": 12.8,
+          "veteranLevel": 18
+        },
+        {
+          "day": 7,
+          "recruitPct": 53.2,
+          "drawsPct": 23.2,
+          "veteranPct": 23.6,
+          "recruitLevel": 13.86,
+          "veteranLevel": 18
+        },
+        {
+          "day": 8,
+          "recruitPct": 72.2,
+          "drawsPct": 19.4,
+          "veteranPct": 8.4,
+          "recruitLevel": 14.82,
+          "veteranLevel": 18.97
+        },
+        {
+          "day": 9,
+          "recruitPct": 72.8,
+          "drawsPct": 19.8,
+          "veteranPct": 7.4,
+          "recruitLevel": 15.66,
+          "veteranLevel": 19
+        },
+        {
+          "day": 10,
+          "recruitPct": 53.2,
+          "drawsPct": 31.4,
+          "veteranPct": 15.4,
+          "recruitLevel": 16.47,
+          "veteranLevel": 19.9
+        },
+        {
+          "day": 11,
+          "recruitPct": 61.4,
+          "drawsPct": 30.4,
+          "veteranPct": 8.2,
+          "recruitLevel": 17.3,
+          "veteranLevel": 20
+        },
+        {
+          "day": 12,
+          "recruitPct": 61.6,
+          "drawsPct": 31.4,
+          "veteranPct": 7,
+          "recruitLevel": 18.2,
+          "veteranLevel": 20.66
+        },
+        {
+          "day": 13,
+          "recruitPct": 62.4,
+          "drawsPct": 28.6,
+          "veteranPct": 9,
+          "recruitLevel": 19.05,
+          "veteranLevel": 21
+        },
+        {
+          "day": 14,
+          "recruitPct": 62,
+          "drawsPct": 30.4,
+          "veteranPct": 7.6,
+          "recruitLevel": 19.63,
+          "veteranLevel": 21.29
+        },
+        {
+          "day": 15,
+          "recruitPct": 61.4,
+          "drawsPct": 30,
+          "veteranPct": 8.6,
+          "recruitLevel": 20.34,
+          "veteranLevel": 21.99
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": 7,
+        "day15": {
+          "day": 15,
+          "recruitPct": 66.24,
+          "drawsPct": 26.2,
+          "veteranPct": 7.56,
+          "recruitLevel": 20.34,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": 7,
+        "day15": {
+          "day": 15,
+          "recruitPct": 69.96,
+          "drawsPct": 21.2,
+          "veteranPct": 8.84,
+          "recruitLevel": 20.4,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": 7,
+        "day15": {
+          "day": 15,
+          "recruitPct": 69.76,
+          "drawsPct": 19.64,
+          "veteranPct": 10.6,
+          "recruitLevel": 20.23,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": 8,
+        "day15": {
+          "day": 15,
+          "recruitPct": 62.32,
+          "drawsPct": 31.84,
+          "veteranPct": 5.84,
+          "recruitLevel": 20.31,
+          "veteranLevel": 21.9
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": 8,
+        "day15": {
+          "day": 15,
+          "recruitPct": 62.96,
+          "drawsPct": 29.12,
+          "veteranPct": 7.92,
+          "recruitLevel": 20.33,
+          "veteranLevel": 21.9
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 26.8,
+          "drawsPct": 73.08,
+          "veteranPct": 0.12,
+          "recruitLevel": 20.59,
+          "veteranLevel": 22
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": 8,
+        "day15": {
+          "day": 15,
+          "recruitPct": 81.2,
+          "drawsPct": 0,
+          "veteranPct": 18.8,
+          "recruitLevel": 20,
+          "veteranLevel": 21.69
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 44.72,
+          "drawsPct": 53.72,
+          "veteranPct": 1.56,
+          "recruitLevel": 20.01,
+          "veteranLevel": 21.98
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": 5,
+        "day15": {
+          "day": 15,
+          "recruitPct": 88.24,
+          "drawsPct": 0,
+          "veteranPct": 11.76,
+          "recruitLevel": 20.02,
+          "veteranLevel": 21.81
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": 7,
+        "day15": {
+          "day": 15,
+          "recruitPct": 90.28,
+          "drawsPct": 1.2,
+          "veteranPct": 8.52,
+          "recruitLevel": 21,
+          "veteranLevel": 22
+        }
+      }
+    ]
+  },
+  {
+    "sessions": 15,
+    "fixed": false,
+    "rich": true,
+    "armed": true,
+    "all": {
+      "duelsPerDay": 25000,
+      "sustainedFrom": 7,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.48,
+          "drawsPct": 2.48,
+          "veteranPct": 97.04,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 12.8,
+          "drawsPct": 21.82,
+          "veteranPct": 65.38,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 17.66,
+          "drawsPct": 26.88,
+          "veteranPct": 55.46,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 19.48,
+          "drawsPct": 31.3,
+          "veteranPct": 49.22,
+          "recruitLevel": 9.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 4,
+          "recruitPct": 33.03,
+          "drawsPct": 34.28,
+          "veteranPct": 32.69,
+          "recruitLevel": 11.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 5,
+          "recruitPct": 49.33,
+          "drawsPct": 23.3,
+          "veteranPct": 27.37,
+          "recruitLevel": 13.19,
+          "veteranLevel": 18.97
+        },
+        {
+          "day": 6,
+          "recruitPct": 52.25,
+          "drawsPct": 25.42,
+          "veteranPct": 22.34,
+          "recruitLevel": 14.96,
+          "veteranLevel": 19.94
+        },
+        {
+          "day": 7,
+          "recruitPct": 56.58,
+          "drawsPct": 27.98,
+          "veteranPct": 15.44,
+          "recruitLevel": 16.55,
+          "veteranLevel": 20.94
+        },
+        {
+          "day": 8,
+          "recruitPct": 60.47,
+          "drawsPct": 26.55,
+          "veteranPct": 12.98,
+          "recruitLevel": 17.91,
+          "veteranLevel": 22.14
+        },
+        {
+          "day": 9,
+          "recruitPct": 62.14,
+          "drawsPct": 25.44,
+          "veteranPct": 12.42,
+          "recruitLevel": 19.44,
+          "veteranLevel": 23.13
+        },
+        {
+          "day": 10,
+          "recruitPct": 60.9,
+          "drawsPct": 26.06,
+          "veteranPct": 13.05,
+          "recruitLevel": 20.69,
+          "veteranLevel": 24.11
+        },
+        {
+          "day": 11,
+          "recruitPct": 64.75,
+          "drawsPct": 25.78,
+          "veteranPct": 9.46,
+          "recruitLevel": 21.83,
+          "veteranLevel": 25.07
+        },
+        {
+          "day": 12,
+          "recruitPct": 64.99,
+          "drawsPct": 26.77,
+          "veteranPct": 8.24,
+          "recruitLevel": 23.01,
+          "veteranLevel": 25.99
+        },
+        {
+          "day": 13,
+          "recruitPct": 65.66,
+          "drawsPct": 25.98,
+          "veteranPct": 8.37,
+          "recruitLevel": 24.16,
+          "veteranLevel": 26.84
+        },
+        {
+          "day": 14,
+          "recruitPct": 65.26,
+          "drawsPct": 25.79,
+          "veteranPct": 8.94,
+          "recruitLevel": 25.22,
+          "veteranLevel": 27.68
+        },
+        {
+          "day": 15,
+          "recruitPct": 65.27,
+          "drawsPct": 25.97,
+          "veteranPct": 8.76,
+          "recruitLevel": 26.24,
+          "veteranLevel": 28.56
+        }
+      ]
+    },
+    "balancedPair": {
+      "duelsPerDay": 1000,
+      "sustainedFrom": 8,
+      "days": [
+        {
+          "day": 0,
+          "recruitPct": 0.4,
+          "drawsPct": 3.6,
+          "veteranPct": 96,
+          "recruitLevel": 1,
+          "veteranLevel": 15
+        },
+        {
+          "day": 1,
+          "recruitPct": 11.2,
+          "drawsPct": 22.6,
+          "veteranPct": 66.2,
+          "recruitLevel": 5,
+          "veteranLevel": 15
+        },
+        {
+          "day": 2,
+          "recruitPct": 14.8,
+          "drawsPct": 28.2,
+          "veteranPct": 57,
+          "recruitLevel": 7.2,
+          "veteranLevel": 16
+        },
+        {
+          "day": 3,
+          "recruitPct": 14.6,
+          "drawsPct": 33,
+          "veteranPct": 52.4,
+          "recruitLevel": 9.2,
+          "veteranLevel": 17
+        },
+        {
+          "day": 4,
+          "recruitPct": 31.4,
+          "drawsPct": 36.4,
+          "veteranPct": 32.2,
+          "recruitLevel": 11.2,
+          "veteranLevel": 18
+        },
+        {
+          "day": 5,
+          "recruitPct": 50.4,
+          "drawsPct": 26,
+          "veteranPct": 23.6,
+          "recruitLevel": 13.19,
+          "veteranLevel": 18.98
+        },
+        {
+          "day": 6,
+          "recruitPct": 49,
+          "drawsPct": 29.2,
+          "veteranPct": 21.8,
+          "recruitLevel": 14.94,
+          "veteranLevel": 19.97
+        },
+        {
+          "day": 7,
+          "recruitPct": 49.2,
+          "drawsPct": 34.8,
+          "veteranPct": 16,
+          "recruitLevel": 16.56,
+          "veteranLevel": 20.97
+        },
+        {
+          "day": 8,
+          "recruitPct": 56.2,
+          "drawsPct": 31,
+          "veteranPct": 12.8,
+          "recruitLevel": 17.87,
+          "veteranLevel": 22.17
+        },
+        {
+          "day": 9,
+          "recruitPct": 62,
+          "drawsPct": 28,
+          "veteranPct": 10,
+          "recruitLevel": 19.46,
+          "veteranLevel": 23.17
+        },
+        {
+          "day": 10,
+          "recruitPct": 56,
+          "drawsPct": 31,
+          "veteranPct": 13,
+          "recruitLevel": 20.75,
+          "veteranLevel": 24.14
+        },
+        {
+          "day": 11,
+          "recruitPct": 60.6,
+          "drawsPct": 30.4,
+          "veteranPct": 9,
+          "recruitLevel": 21.82,
+          "veteranLevel": 25.05
+        },
+        {
+          "day": 12,
+          "recruitPct": 59.4,
+          "drawsPct": 31.8,
+          "veteranPct": 8.8,
+          "recruitLevel": 23.01,
+          "veteranLevel": 26
+        },
+        {
+          "day": 13,
+          "recruitPct": 61.2,
+          "drawsPct": 30.6,
+          "veteranPct": 8.2,
+          "recruitLevel": 24.17,
+          "veteranLevel": 26.92
+        },
+        {
+          "day": 14,
+          "recruitPct": 61,
+          "drawsPct": 31.8,
+          "veteranPct": 7.2,
+          "recruitLevel": 25.24,
+          "veteranLevel": 27.8
+        },
+        {
+          "day": 15,
+          "recruitPct": 59.8,
+          "drawsPct": 31.8,
+          "veteranPct": 8.4,
+          "recruitLevel": 26.3,
+          "veteranLevel": 28.68
+        }
+      ]
+    },
+    "plans": [
+      {
+        "name": "balanced",
+        "sustainedFrom": 7,
+        "day15": {
+          "day": 15,
+          "recruitPct": 64.84,
+          "drawsPct": 27.48,
+          "veteranPct": 7.68,
+          "recruitLevel": 26.3,
+          "veteranLevel": 28.56
+        }
+      },
+      {
+        "name": "damageSpeed",
+        "sustainedFrom": 6,
+        "day15": {
+          "day": 15,
+          "recruitPct": 69.2,
+          "drawsPct": 21.24,
+          "veteranPct": 9.56,
+          "recruitLevel": 26.45,
+          "veteranLevel": 28.56
+        }
+      },
+      {
+        "name": "damageAccuracy",
+        "sustainedFrom": 6,
+        "day15": {
+          "day": 15,
+          "recruitPct": 70.4,
+          "drawsPct": 17.84,
+          "veteranPct": 11.76,
+          "recruitLevel": 26.42,
+          "veteranLevel": 28.56
+        }
+      },
+      {
+        "name": "hpDefense",
+        "sustainedFrom": 8,
+        "day15": {
+          "day": 15,
+          "recruitPct": 60.56,
+          "drawsPct": 33.16,
+          "veteranPct": 6.28,
+          "recruitLevel": 26.01,
+          "veteranLevel": 28.56
+        }
+      },
+      {
+        "name": "agilitySpeed",
+        "sustainedFrom": 8,
+        "day15": {
+          "day": 15,
+          "recruitPct": 61.36,
+          "drawsPct": 30.12,
+          "veteranPct": 8.52,
+          "recruitLevel": 26.02,
+          "veteranLevel": 28.56
+        }
+      }
+    ],
+    "races": [
+      {
+        "name": "Human",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 27.08,
+          "drawsPct": 72.84,
+          "veteranPct": 0.08,
+          "recruitLevel": 25.35,
+          "veteranLevel": 27.71
+        }
+      },
+      {
+        "name": "Orc",
+        "sustainedFrom": 6,
+        "day15": {
+          "day": 15,
+          "recruitPct": 82.52,
+          "drawsPct": 0.08,
+          "veteranPct": 17.4,
+          "recruitLevel": 26.96,
+          "veteranLevel": 28.9
+        }
+      },
+      {
+        "name": "Elf",
+        "sustainedFrom": null,
+        "day15": {
+          "day": 15,
+          "recruitPct": 42.68,
+          "drawsPct": 54.76,
+          "veteranPct": 2.56,
+          "recruitLevel": 24.62,
+          "veteranLevel": 28
+        }
+      },
+      {
+        "name": "Goblin",
+        "sustainedFrom": 4,
+        "day15": {
+          "day": 15,
+          "recruitPct": 87.16,
+          "drawsPct": 0,
+          "veteranPct": 12.84,
+          "recruitLevel": 26.6,
+          "veteranLevel": 28.29
+        }
+      },
+      {
+        "name": "Dwarf",
+        "sustainedFrom": 6,
+        "day15": {
+          "day": 15,
+          "recruitPct": 86.92,
+          "drawsPct": 2.16,
+          "veteranPct": 10.92,
+          "recruitLevel": 27.68,
+          "veteranLevel": 29.88
+        }
+      }
+    ]
+  }
+]

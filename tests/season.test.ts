@@ -2,16 +2,32 @@ import { expect, test } from "bun:test";
 import { createWarriorFromTemplate, WARRIOR_CATALOG } from "../src/combat/catalog.ts";
 import { simulateBattle, simulateV2Outcome } from "../src/combat/engine.ts";
 import { buildV2Model } from "../src/combat/models.ts";
-import { multiplier, plans } from "../scripts/simulate-season.ts";
+import { balancedOrder, balancedOrders, assignment, battleGold, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
 
 test("season multipliers use defender level minus attacker level", () => {
   expect([-10,-5,-2,0,2,5,10,15].map(multiplier)).toEqual([0.25,0.5,0.8,1,1.2,1.5,2,2.5]);
 });
 
-test("investment rotations are comparable and spend points on all four upgrades", () => {
-  for (const plan of Object.values(plans)) {
-    expect(plan.length).toBe(8);
-    expect([...new Set(plan)].sort()).toEqual(["A","S","T","W"]);
+test("every eight lord points follow the selected priority, including after 25 attacks", () => {
+  const expected = {
+    attacks: [5,1,1,1], salary: [1,5,1,1], army: [1,1,5,1],
+    training: [1,1,1,5], balanced: [2,2,2,2],
+  };
+  for (const plan of Object.keys(plans) as (keyof typeof plans)[]) {
+    expect(plans[plan].length).toBe(8);
+    for (const start of [5,24,25]) {
+      const lord = { plan, attacks: start, attackCredit: 0, salary: 0, slots: 1, training: 0, choices: 0, points: 0 };
+      for (let cycles = 1; cycles <= 3; cycles++) {
+        for (let i = 0; i < 8; i++) {
+          lord.points++;
+          invest(lord);
+        }
+        const attackPoints = lord.attacks - start + Math.max(0, lord.attacks - 25) + lord.attackCredit;
+        expect([attackPoints,lord.salary,lord.slots-1,lord.training]).toEqual(expected[plan].map(n => n*cycles));
+        expect(lord.attackCredit).toBeLessThan(2);
+        expect(lord.points).toBe(0);
+      }
+    }
   }
 });
 
@@ -40,4 +56,77 @@ test("batch combat matches the detailed V2 engine across sizes, wounds and initi
     expect(winners).toEqual(full.outcome === "attacker_win" ? living.map(w => w.id) : []);
   }
   expect(outcomes.size).toBe(3);
+});
+
+test("PvP gold uses the awarded lord XP before survivor sharing, rounded down per battle", () => {
+  expect(battleGold(0)).toBe(0);
+  expect(battleGold(15)).toBe(7);
+  expect(battleGold(30)).toBe(15);
+  expect(battleGold(1500)).toBe(750);
+  expect([40,50,60].map(rate => battleGold(30, rate))).toEqual([12,15,18]);
+});
+
+test("the 17-plan field retains balanced IDs, starter races and equal specialist coverage", () => {
+  expect(Object.keys(expandedPlans)).toHaveLength(17);
+  for (const seed of [1001,1002,1003]) {
+    const roster = Array.from({length:100}, (_,id) => assignment(id,seed,true));
+    roster.forEach(({plan,race},id) => {
+      const old = assignment(id,seed);
+      expect(plan.split("-")[0]).toBe(old.plan);
+      expect(race).toBe(old.race);
+    });
+    for (const plan in expandedPlans) {
+      const group = roster.filter(r => r.plan === plan);
+      for (let race = 0; race < 5; race++)
+        expect(group.filter(r => r.race === race).length).toBe(plan === "balanced" ? 4 : 1);
+    }
+  }
+});
+
+test("mixed priorities allocate 4/2/1/1 in the named order even beyond 25 attacks", () => {
+  for (const [plan,cycle] of Object.entries(expandedPlans)) {
+    if (!plan.includes("-")) continue;
+    const [main,secondary] = plan.split("-");
+    const lord = {plan, attacks:25, attackCredit:0, points:8, choices:0, salary:0, slots:1, training:0};
+    invest(lord);
+    expect(cycle.length).toBe(8);
+    const values = { attacks:(lord.attacks-25)*2 + lord.attackCredit, salary:lord.salary, army:lord.slots-1, training:lord.training };
+    for (const [name,points] of Object.entries(values)) expect(points).toBe(name === main ? 4 : name === secondary ? 2 : 1);
+  }
+});
+
+test("all 24 balanced cycles spend in order and repeat after four points", () => {
+  expect(new Set(balancedOrders).size).toBe(24);
+  for (const order of balancedOrders) {
+    expect(order.split("").sort().join("")).toBe("ASTW");
+    const lord = {plan:"balanced",order,attackCredit:0,attacks:5,slots:1,training:0,salary:0,points:0,choices:0};
+    for (let i=1; i<=8; i++) {
+      lord.points++;
+      invest(lord);
+      const used = (order+order).slice(0,i);
+      expect([lord.attacks-5,lord.salary,lord.training,lord.slots-1])
+        .toEqual([..."ASTW"].map(code => used.split(code).length-1));
+    }
+  }
+});
+
+test("each balanced order sees every race and arrival schedule with equal founder exposure", () => {
+  const appearances = new Map(balancedOrders.map(order => [order, new Set<string>()]));
+  const founders = new Map<string,number>();
+  for (let seed=1001; seed<=1006; seed++) for (const batch of [0,5,10]) {
+    const orders = new Set<string>();
+    for (let id=0; id<100; id++) {
+      const {plan,race} = assignment(id,seed,true);
+      if (plan !== "balanced") continue;
+      const order = balancedOrder(id,seed,batch,race);
+      orders.add(order);
+      appearances.get(order)!.add(batch+"-"+race);
+      if (!batch || id<50) founders.set(order,(founders.get(order) ?? 0)+1);
+    }
+    expect(orders.size).toBe(20);
+  }
+  for (const order of balancedOrders) {
+    expect(appearances.get(order)!.size).toBe(15);
+    expect(founders.get(order)).toBe(10);
+  }
 });
