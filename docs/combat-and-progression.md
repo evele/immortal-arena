@@ -66,7 +66,7 @@ Thorin blocks part of the blow and takes 6 damage.
 
 ## Warrior Availability And Defeat
 
-Wounded warriors can still defend.
+Both armies retain their exact remaining HP after PvP. Wounded warriors can attack, defend and train at current HP. A lord with no living warriors cannot initiate or receive attacks. Offline lords defend normally. See [wounds and recovery](daily-loop-and-recovery.md).
 
 Fatigue is not part of the current game design and should not be treated as an existing mechanic.
 

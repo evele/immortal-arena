@@ -1,3 +1,4 @@
+import { STARTING_GOLD } from "../src/economy.ts";
 import { season } from "./simulate-season.ts";
 import { readHammer } from "./study-first-item.ts";
 
@@ -12,7 +13,7 @@ for (const batch of [0, 10, 5] as const) {
   const rows = results.map(l => ({
     plan: l.plan, race: l.race, start: l.start, level: l.level, bought: Boolean(l.bought),
     gold: l.gold, ...l.economy, hammer: l.economy.day4 >= hammer.cost,
-    rosterCost: 720 + l.economy.salaryGold + l.economy.battleGold - l.gold,
+    rosterCost: STARTING_GOLD + l.economy.salaryGold + l.economy.battleGold - l.gold,
   }));
   console.log(JSON.stringify({ percent, seed, batch, rows }));
 }

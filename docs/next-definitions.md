@@ -42,7 +42,8 @@ Five daily PvP attacks are confirmed. The following are hypotheses for the first
 
 ### 4. Economy And Rewards
 
-- Starting gold final MVP value.
+Starting gold is set at 750 per lord.
+
 - Use the [50% PvP gold baseline](economy-and-rewards.md) for equipment trials. Confirm draw payouts and rounding later.
 - XP reward formula.
 - Salary rules.
@@ -54,14 +55,14 @@ Target doc: `docs/economy-and-rewards.md`.
 
 ### 5. Wounds, Recovery, And Daily Loop
 
-- Whether battle HP persists exactly after combat.
-- Whether defeated warriors can attack or only defend after recovery.
-- Free recovery vs paid healing vs timed healing.
+- Use [persistent HP and warrior availability](daily-loop-and-recovery.md). Calibrate the gold rate for healing based on remaining HP. Compare intervals for automatic full recovery with persistent damage from PvP and training.
 - Daily attack reset timing.
 - Attack stacking cap.
 - Whether training sessions share the same reset model.
 
-Target doc: `docs/daily-loop-and-recovery.md`.
+## Lord agents
+
+Review the [agent trial](lord-agents.md) before opening external access. Decide which lords a user-created agent can control, how automated play affects rankings and what the game can spend per active NPC.
 
 ## Useful BloodArena Source Material To Mine
 
@@ -74,7 +75,13 @@ Target doc: `docs/daily-loop-and-recovery.md`.
 
 ## Next Session Suggested Order
 
-1. Define lord and warrior progression, including XP and roster slots.
-2. Define starting gold, rewards, salaries and recovery costs.
-3. Review the playable off-chain slice against these decisions.
-4. Implement the web prototype. Test equipment later against the unequipped baseline.
+1. Resume with **training damage and Apothecary costs**. See the [December 23 findings](design-notes.md#2026-12-23--apothecary-and-population). Start training at current HP, persist damage, and skip fallen warriors until recovery. Compare armed and barehanded sessions. Keep the existing full-health simulation as a control.
+2. Integrate training, attacks and incoming defenses into a timed 90-day season with 750 starting gold. Test one gold per four missing HP and 15-minute recovery first. Compare 2 and 8 HP per gold, 30- and 60-minute intervals, and mixed healing strategies. Keep daily allowances separate from recovery.
+3. Report spending on training and PvP wounds separately, missed actions, unaffordable treatments, salary and net gold. Check warrior progression, Berserker purchase timing and rankings by investment plan before settling the tariff and reset interval.
+
+## Remaining decisions after the recovery study
+
+- Test sparse populations and active NPCs. Choose population size, targeting, attack frequency, repeat protection, rewards and ranking eligibility.
+- Set daily reset timing, salary growth, attack and training carryover, draw rewards, progression curves and equipment balance. Decide how the Apothecary handles individual and group purchases with insufficient funds.
+- Review MVP 0 scope and build the playable off-chain web prototype. Keep later studies separate from prototype requirements.
+- Revisit agent costs and delegation, tournaments and prizes, immortality and seasonal carryover after the core loop.

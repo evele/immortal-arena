@@ -5,6 +5,8 @@
   "scripts": {
     "scenarios:list": "bun run scripts/list-scenarios.ts",
     "study:first-item": "bun run scripts/study-first-item.ts",
+    "study:apothecary": "bun run scripts/study-apothecary.ts",
+    "study:army-healing": "bun run scripts/study-army-healing.ts",
     "study:gold": "bun run scripts/study-gold.ts",
     "study:equipment": "bun run scripts/study-equipment.ts",
     "study:replacement": "bun run scripts/study-replacement.ts",

@@ -1,3 +1,4 @@
+import { STARTING_GOLD } from "../src/economy.ts";
 import { getStrongestUnlockedTemplateForRace } from "../src/combat/catalog.ts";
 import type { StatLine } from "../src/combat/types.ts";
 import { recruit, train } from "./warrior-progression.ts";
@@ -25,7 +26,7 @@ if (import.meta.main) {
   for (const race of ["Human", "Elf", "Orc", "Goblin", "Dwarf"] as const) {
     if (!hammer.eligible.includes(race)) throw new Error("Hammer unavailable to " + race);
     const starter = getStrongestUnlockedTemplateForRace(race, 1);
-    for (const gold of [720, 750]) {
+    for (const gold of [720, STARTING_GOLD]) {
       const payouts = payoutsNeeded(gold, starter.cost, hammer.cost);
       for (const armed of [false, true]) {
         let xp = 0, wins = 0, levelUps = 0;

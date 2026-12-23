@@ -4,9 +4,13 @@ Discussion draft for the next season simulation. The [first season study](season
 
 ## A session
 
+Under the [wound rules](daily-loop-and-recovery.md), warriors enter training with their current HP above zero and keep their final HP, including zero.
+
+### Previous simulation control
+
 1. The lord picks one available warrior and a trainer level. Show the trainer's stats and potential rewards before spending a session.
 2. Spend one training credit on confirmation, even on a loss. PvP attacks, opponent locks and the lord's battle record remain unchanged.
-3. Resolve an automatic seeded 1v1 using V2 initiative, hit, damage and defense. The trainer is neutral so hatred never applies. For the trial use the existing duel action limit with both sides set to the lord's level. Use full HP copies. Keep both training modes open. Barehanded uses base stats and permanent allocations. Armed adds equipped bonuses after personal growth. Neither mode changes inventory. See the [opening comparison](first-item.md). The original equipment rule is unknown. Training neither heals nor wounds the owned warrior.
+3. Resolve an automatic seeded 1v1 using V2 initiative, hit, damage and defense. The trainer is neutral so hatred never applies. For the trial use the existing duel action limit with both sides set to the lord's level. Use full HP copies. Keep both training modes open. Barehanded uses base stats and permanent allocations. Armed adds equipped bonuses after personal growth. Neither mode changes inventory. See the [opening comparison](first-item.md). The original equipment rule is unknown. This control leaves the owned warrior’s HP unchanged.
 4. Award personal XP only to the selected warrior. Any gold goes to the lord. No lord XP. Record the result, multiplier and rewards in the log.
 
 ## Daily credits
@@ -63,4 +67,4 @@ The provisional training ceiling prevents a single session from granting multipl
 
 - The [newbie guide](iceman-newbie-guide.md#lord-stats) mentions training gains based on roster size at investment. Daily recalculation is a proposed change.
 - The [level 1 snapshot](examples/source-guild-snapshot.md) lists five daily sessions. A [win](examples/training-won-example.md) shows ×1, 19 XP and 4 gold. A [draw](examples/training-tie-example.md) and a [loss](examples/training-loss-example.md) show no reward values. The player recalls XP on draws.
-- Verify whether training wounds persisted and how warrior points worked.
+- Verify how warrior points worked.

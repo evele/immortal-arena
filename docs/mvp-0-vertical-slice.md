@@ -28,7 +28,7 @@ MVP 0 is a playable off-chain web prototype. Its job is to prove the core loop b
 
 - Player enters a globally unique lord name.
 - The app creates an off-chain lord record.
-- New lord starts with enough gold to buy one level 1 starter warrior from `docs/warrior-catalog.md`.
+- New lord starts with 750 gold, enough to buy one level 1 starter warrior from `docs/warrior-catalog.md`.
 - New lord has no free warrior.
 - Player buys exactly one first warrior from the market.
 - The market offers one starter class per MVP race.

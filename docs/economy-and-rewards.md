@@ -1,5 +1,7 @@
 # PvP gold and purchasing power
 
+New lords start with **750 gold** before the first warrior purchase. The [Apothecary study](apothecary.md) compares this opening with the previous 720 gold. New season simulations use 750.
+
 > Historical results with superseded progression assumptions. The current scripts use [revised point allocation](warrior-catchup.md#point-allocation). See the [updated season comparison](equipment-trade.md) for current results.
 
 The [beginner guide](beginners-guide.md#battling) explicitly describes a victory prize of half the XP earned. The original rounding and draw rule are unclear. The [training win](examples/training-won-example.md) is a separate reward and does not establish PvP payouts.

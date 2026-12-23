@@ -7,7 +7,7 @@ The MVP goal is a playable off-chain web prototype with the core BloodArena-insp
 ## Must Have
 
 - Lord identity.
-- Starting gold for each new lord.
+- 750 starting gold for each new lord.
 - Basic in-game gold.
 - Initial warrior purchase chosen by the player.
 - Basic warrior market/recruitment.

@@ -1,3 +1,4 @@
+import { STARTING_GOLD } from "../src/economy.ts";
 import { inventory, outfit, policies, veteran, type Market } from "./equipment.ts";
 import { recruit, shareVictory, train, trainedStats, type Trial } from "./warrior-progression.ts";
 import { createWarriorFromTemplate, getStrongestUnlockedTemplateForRace, getWarriorTemplateById } from "../src/combat/catalog.ts";
@@ -56,7 +57,7 @@ function createLord(id: number, start: number, seed: number, expanded: boolean, 
   const starter = getStrongestUnlockedTemplateForRace(races[race]!, 1);
   const order = plan === "balanced" && orderBatch !== undefined ? balancedOrder(id, seed, orderBatch, race) : undefined;
   return { id, start, plan, race, order, units: [recruit(starter)],
-    level: 1, xp: 0, gold: 720 - starter.cost, salary: 0, attacks: 5, training: 0, slots: 1,
+    level: 1, xp: 0, gold: STARTING_GOLD - starter.cost, salary: 0, attacks: 5, training: 0, slots: 1,
     bank: 0, points: 0, attackCredit: 0, choices: 0, spent: 0, lost: 0, wins: 0, draws: 0,
     unlock: 0, bought: 0, level30: 0, level7: 0, uphill: 0 };
 }
@@ -131,7 +132,7 @@ export function battleGold(xp: number, percent = 50) {
   return Math.floor(xp * percent / 100);
 }
 
-export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; expanded?: boolean; permute?: boolean }) {
+export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }) {
   const rng = new SeededRng(seed);
   const roster = arrivals(batch).map((day, i) => createLord(i, day, seed, gear?.expanded ?? false, gear?.permute ? batch : undefined));
   const kept: Array<ReturnType<typeof recruit> | undefined> = [];
@@ -268,6 +269,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
           invest(l, trial);
           shop(l, day);
           teams[l.id] = army(l, trial, gear?.revised);
+          if (l.level === 50 || l.level === 55) gear?.onMilestone?.(teams[l.id]!, l.gold);
         }
         if (l.unlock && !l.bought && l.gold >= berserker.cost) {
           shop(l, day);

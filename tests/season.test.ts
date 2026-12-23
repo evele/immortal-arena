@@ -50,7 +50,15 @@ test("batch combat matches the detailed V2 engine across sizes, wounds and initi
     const full = simulateBattle({ attacker, defender, seed, modelCode: model.code }, model);
     outcomes.add(full.outcome);
     const winners = ["stale"];
-    expect(simulateV2Outcome(attacker, defender, seed, winners)).toBe(full.outcome);
+    const hp = new Map([["stale", 10]]);
+    expect(simulateV2Outcome(attacker, defender, seed, winners, hp)).toBe(full.outcome);
+    const expected = new Map([...attacker.warriors, ...defender.warriors]
+      .map(w => [w.id, w.currentHp ?? w.stats.hp] as const));
+    for (const event of full.logEvents) {
+      if ("defenderHpLeft" in event) expected.set(event.defenderName, event.defenderHpLeft);
+    }
+    for (const [id, amount] of expected) if (!amount) expected.delete(id);
+    expect(hp).toEqual(expected);
     const fallen = new Set(full.logEvents.flatMap(e => e.type === "warrior_defeat" ? [e.warriorName] : []));
     const living = attacker.warriors.filter(w => w.currentHp !== 0 && !fallen.has(w.id));
     expect(winners).toEqual(full.outcome === "attacker_win" ? living.map(w => w.id) : []);

@@ -8,6 +8,10 @@ The player is represented as a lord.
 
 The lord is conceptually close to the original BloodArena guild: it is the account-level entity that owns resources, progresses over time, and manages warriors.
 
+## Optional delegation (proposal)
+
+A player could let an [agent](lord-agents.md#user-created-agents) manage some or all gameplay actions for their lord. For example, the agent could train warriors while the player handles purchases. The player could revoke access at any time and continue playing with the same lord, warriors, inventory, gold and progress. Delegation would leave ownership unchanged.
+
 ## Lord Creation
 
 Current direction:
@@ -15,7 +19,7 @@ Current direction:
 - A lord can be created automatically when the player starts; if wallet login is added, first wallet connection can trigger lord creation.
 - The lord name should be globally unique.
 - Lord name changes may be allowed, but this is undecided.
-- The lord starts with gold, not with a free warrior.
+- The lord starts with 750 gold and no free warrior.
 - The player uses starting gold to buy the first warrior.
 
 ## Lord Progression

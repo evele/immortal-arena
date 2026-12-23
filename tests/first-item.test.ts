@@ -1,3 +1,4 @@
+import { STARTING_GOLD } from "../src/economy.ts";
 import { expect, test } from "bun:test";
 import { payoutsNeeded, readHammer } from "../scripts/study-first-item.ts";
 import { recruit, train } from "../scripts/warrior-progression.ts";
@@ -14,4 +15,11 @@ test("the third salary payout fills the attack reserve and can fund a Human Hamm
   const before = {...human.stats};
   train(starter, 1, "balanced", 6001, false, hammer.bonuses);
   expect(human.stats).toEqual(before);
+});
+
+test("750 starting gold leaves a reserve after every starter purchase", () => {
+  expect(STARTING_GOLD).toBe(750);
+  const races = ["Human", "Orc", "Elf", "Dwarf", "Goblin"] as const;
+  expect(races.map(race => STARTING_GOLD - getStrongestUnlockedTemplateForRace(race, 1).cost))
+    .toEqual([30, 120, 120, 120, 90]);
 });

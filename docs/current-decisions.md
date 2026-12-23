@@ -23,7 +23,7 @@ This document records decisions made during early design discussion.
 - Lord XP is cumulative. Carry excess XP across level-ups. Both XP required per level and base victory XP increase with level. Exact values remain open.
 - The lord owns and manages warriors.
 - The lord does not start with a free warrior by default.
-- The lord starts with an initial amount of gold and buys the first warrior.
+- The lord starts with 750 gold and buys the first warrior.
 - The first warrior should be chosen by the player, not randomly generated.
 - More warrior slots can be purchased or unlocked later.
 - Confirmed lord attributes include salary, daily attacks, daily training sessions, and warrior slots.
@@ -68,6 +68,8 @@ This document records decisions made during early design discussion.
 ## Gameplay
 
 - Combat is automatic.
+- NPC lords can initiate attacks against human lords, including offline players. See the [small-population trial](daily-loop-and-recovery.md#npc-lords).
+- Explore both [game-operated NPC agents and user-created agents](lord-agents.md). Model costs will inform deployment. Neither requires a paid AI service for MVP 0.
 - Combat is asynchronous guild-vs-guild PvP.
 - There are no decisions during combat in the initial design.
 - The first UI can present combat as text/log output in classic webgame style.
@@ -90,7 +92,7 @@ This document records decisions made during early design discussion.
 - The source catalog's asymmetric class unlocks are intentional and should be preserved unless a later explicit design decision changes them.
 - Combat uses all available warriors from each side, not 1v1.
 - All living warriors in the battle actively participate; they build initiative and can act while not defeated.
-- Wounded warriors can defend.
+- Wounded warriors can attack, defend and train at current HP. Damage persists after PvP and training. At 0 HP warriors cannot participate until revived. The [automatic recovery reset](daily-loop-and-recovery.md) restores every warrior to full HP, including those at 0 HP.
 - Each combat action targets a random living enemy for the MVP.
 - Battles end on elimination or at the [action limit](combats/defeat-and-draw-hard-stop.md). V2 uses the [scaled 300-action ceiling](combats/scaled-limit.md) and preserves asymmetric unlocks. For V1, multiply the level-based duel limit by the average starting count of living warriors per side, with a minimum multiplier of one.
 

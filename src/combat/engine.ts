@@ -653,10 +653,15 @@ function computeTargetFocus(counts: Map<string, number>): number {
 // Batch V2 experiments need only the result. Skip empty ticks without consuming
 // randomness and reuse the engine's ordering, targeting and damage rules.
 const seasonModel = buildV2Model();
-export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[]): BattleOutcome {
+export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[], remainingHp?: Map<string, number>): BattleOutcome {
   if (winningAttackerIds) winningAttackerIds.length = 0;
   const rng = new SeededRng(seed);
   const alive = livingWarriors([...buildBattleSide(attacker, "attacker"), ...buildBattleSide(defender, "defender")]);
+  // Batch studies may carry wounds forward. Absent IDs are defeated or already at zero.
+  if (remainingHp) {
+    remainingHp.clear();
+    for (const w of alive) remainingHp.set(w.id, w.currentHp);
+  }
   const limit = scaledActionLimit(attacker.level ?? 1, defender.level ?? 1, alive.length);
   let attackers = alive.filter(w => w.side === "attacker").length;
   let defenders = alive.length - attackers;
@@ -684,6 +689,10 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
         const roll = rollDamage(actor, seasonModel, rng);
         const { adjustedDamage } = applyHatred(roll, actor, target, seasonModel);
         target.currentHp -= applyDefense(adjustedDamage, actor, target, seasonModel);
+        if (remainingHp) {
+          if (target.currentHp > 0) remainingHp.set(target.id, target.currentHp);
+          else remainingHp.delete(target.id);
+        }
         if (target.currentHp <= 0) {
           alive.splice(alive.indexOf(target), 1);
           if (target.side === "attacker" && --attackers === 0) return "defender_win";
