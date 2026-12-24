@@ -1,11 +1,12 @@
 import { STARTING_GOLD } from "../src/economy.ts";
 import { inventory, outfit, policies, veteran, type Market } from "./equipment.ts";
-import { recruit, shareVictory, train, trainedStats, type Trial } from "./warrior-progression.ts";
+import { recruit, shareVictory, train, trainedStats, trainingPayout, type Trial } from "./warrior-progression.ts";
 import { createWarriorFromTemplate, getStrongestUnlockedTemplateForRace, getWarriorTemplateById } from "../src/combat/catalog.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { SeededRng } from "../src/combat/random.ts";
 import type { Race, StatLine } from "../src/combat/types.ts";
 import { arrivals, threshold } from "./simulate-population.ts";
+import { Infirmary, ledger, loginTimes, sessionStart, type Recovery } from "./season-recovery.ts";
 
 // Repeating investment priorities: attack, salary, warrior slot, training.
 export const plans = {
@@ -67,7 +68,7 @@ export function multiplier(gap: number) {
   return gap < -5 ? 0.5 + (gap + 5) * 0.05 : 1 + gap * 0.1;
 }
 
-export function invest(l: Pick<Lord, "plan" | "points" | "choices" | "attacks" | "salary" | "training" | "slots" | "attackCredit"> & { order?: string | undefined }, trial?: Trial) {
+export function invest(l: Pick<Lord, "plan" | "points" | "choices" | "attacks" | "salary" | "training" | "slots" | "attackCredit"> & { order?: string | undefined; units: readonly unknown[] }, trial?: Trial) {
   const plan = trial?.skipBalancedTraining && l.plan === "balanced"
     ? plans.balanced.replaceAll("T", "S") : l.order ?? expandedPlans[l.plan]!;
   while (l.points > 0) {
@@ -84,8 +85,13 @@ export function invest(l: Pick<Lord, "plan" | "points" | "choices" | "attacks" |
     }
     if (choice === "S") l.salary++;
     if (choice === "W") l.slots++;
-    if (choice === "T") l.training++;
+    // Store extra daily sessions, not points. Only warriors already owned count.
+    if (choice === "T") l.training += l.units.length;
   }
+}
+
+export function dailyTraining(l: Pick<Lord, "training">) {
+  return 5 + l.training;
 }
 
 function buy(l: Lord, day: number, slotsFirst: boolean, keep?: ReturnType<typeof recruit>) {
@@ -118,7 +124,7 @@ function army(l: Lord, trial?: Trial, weaknesses = false) {
   const warriors = l.units.map((unit, i) => {
     const {template, sessions} = unit;
     const w = createWarriorFromTemplate(template, id + "-" + i, template.className);
-    if (trial) return { ...w, ...(weaknesses ? {matchup: unit.matchup} : {}), stats: trainedStats(unit, trial.stat, unit.equipment) };
+    if (trial) return { ...w, ...(weaknesses ? {matchup: unit.matchup} : {}), stats: trainedStats(unit, trial.stat, unit.equipment, trial.special) };
     const bonus = Math.min(25, Math.floor(sessions / 10));
     for (const key of Object.keys(w.stats) as (keyof StatLine)[]) {
       w.stats[key] = Math.round(w.stats[key] * (1 + bonus / 100));
@@ -132,7 +138,9 @@ export function battleGold(xp: number, percent = 50) {
   return Math.floor(xp * percent / 100);
 }
 
-export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }) {
+export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }, recovery?: Recovery) {
+  if (recovery && !trial) throw new Error("Timed recovery requires warrior progression");
+  if (trial?.revivalCapPercent !== undefined && !recovery) throw new Error("Revival cap requires a healing tariff");
   const rng = new SeededRng(seed);
   const roster = arrivals(batch).map((day, i) => createLord(i, day, seed, gear?.expanded ?? false, gear?.permute ? batch : undefined));
   const kept: Array<ReturnType<typeof recruit> | undefined> = [];
@@ -178,7 +186,78 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
   const economy = roster.map(() => ({ salaryGold: 0, battleGold: 0, day4: 0, day30: 0 }));
   const teams = roster.map(l => army(l, trial, gear?.revised));
   const trainingRng = new SeededRng(seed + 100000);
-  const totals = roster.map(() => ({ sessions: 0, trainingWins: 0, trainingDraws: 0, trainingXP: 0, pvpXP: 0, survivors: 0 }));
+  const totals = roster.map(() => ({ sessions: 0, trainingWins: 0, trainingDraws: 0, trainingXP: 0, pvpXP: 0, survivors: 0,
+    trainingIncome: 0, coversRevival: 0, trainingFalls: 0, revivalQuotes: 0 }));
+  const clock = new SeededRng(seed + 200000);
+  const visits = recovery?.activity?.visits;
+  const habits = visits ? roster.map(() => sessionStart(clock, recovery?.activity)) : [];
+  const gaps = new SeededRng(seed + 300000);
+  const clinic = recovery && new Infirmary(recovery);
+  const logs = roster.map(ledger);
+  const remaining = new Map<string, number>();
+  function trainDaily(l: Lord, day: number, sessions = dailyTraining(l), last = true) {
+    let missed = 0;
+    const strongest = trial?.focus ? l.units.reduce((a,b) => a.template.cost >= b.template.cost ? a : b) : undefined;
+    if (trial?.keepFrom && l.level >= trial.keepFrom) kept[l.id] ??= strongest;
+    const protectedUnit = bags && veteran(l.units, bags[l.id]!.policy);
+    const target = protectedUnit ?? kept[l.id] ?? strongest;
+    const total = totals[l.id]!;
+    for (let i = 0; i < sessions; i++) {
+      const unit = target ?? l.units[(i + day) % l.units.length]!;
+      if (!trial) { unit.sessions++; continue; }
+      const before = unit.xp;
+      const equipment = gear?.armed ? unit.equipment : undefined;
+      const battleSeed = trainingRng.nextInt(1, 0xffffffff);
+      const max = clinic ? trainedStats(unit, trial.stat, equipment, trial.special).hp : 0;
+      const hp = clinic?.prepare(unit, max, l, logs[l.id]!, "training", last);
+      if (hp === 0) {
+        if (visits && target) { missed += sessions - i; break; }
+        missed++;
+        continue;
+      }
+      const outcome = train(unit, l.level, trial.stat, battleSeed, trial.tiered, equipment,
+        hp === undefined ? undefined : { currentHp: hp, remaining }, trial.adaptiveTrainer, trial.special);
+      if (hp !== undefined) clinic!.damage(unit, hp - (remaining.get("a") ?? 0), "training");
+      const quote = clinic ? Math.ceil(max / clinic.rules.hpPerGold) : 0;
+      const reference = trial.capReferenceHpPerGold ? Math.ceil(max / trial.capReferenceHpPerGold) : quote;
+      const cap = trial.revivalCapPercent === undefined ? Infinity : reference * trial.revivalCapPercent / 100;
+      const income = trainingPayout(unit.xp - before, outcome, trial.trainingGoldPercent ?? 0, cap);
+      l.gold += income;
+      total.trainingIncome += income;
+      if (clinic) {
+        if (income >= quote) total.coversRevival++;
+        if (!remaining.has("a")) {
+          total.trainingFalls++;
+          total.revivalQuotes += quote;
+        }
+      }
+      total.sessions++;
+      total.trainingWins += Number(outcome === "attacker_win");
+      total.trainingDraws += Number(outcome === "draw");
+      total.trainingXP += unit.xp - before;
+    }
+    teams[l.id] = army(l, trial, gear?.revised);
+    return missed;
+  }
+  function living(l: Lord) {
+    return !clinic || teams[l.id]!.warriors.some((w,i) => clinic.hp(l.units[i]!, w.stats.hp) > 0);
+  }
+  function fight(l: Lord, rival: Lord, winners?: string[]) {
+    const sides = [l, rival];
+    if (clinic) for (const side of sides) {
+      teams[side.id]!.warriors.forEach((w,i) => w.currentHp = clinic.hp(side.units[i]!, w.stats.hp));
+    }
+    const result = simulateV2Outcome(teams[l.id]!, teams[rival.id]!, rng.nextInt(1, 0xffffffff), winners, clinic ? remaining : undefined);
+    if (clinic && teams[rival.id]!.warriors.some(w => w.currentHp! < w.stats.hp)) {
+      logs[l.id]!.vsWounded++;
+      if (result === "attacker_win") logs[l.id]!.wonVsWounded++;
+    }
+    if (clinic) for (const side of sides) {
+      teams[side.id]!.warriors.forEach((w,i) =>
+        clinic.damage(side.units[i]!, w.currentHp! - (remaining.get(w.id) ?? 0), "pvp"));
+    }
+    return result;
+  }
   for (let day = 1; day <= 90; day++) {
     const active = roster.filter(l => l.start <= day);
     for (const l of active) {
@@ -188,23 +267,8 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
         economy[l.id]!.salaryGold += salary;
       }
       shop(l, day);
-      const sessions = 5 + l.training * l.units.length;
-      const strongest = trial?.focus ? l.units.reduce((a,b) => a.template.cost >= b.template.cost ? a : b) : undefined;
-      if (trial?.keepFrom && l.level >= trial.keepFrom) kept[l.id] ??= strongest;
-      const protectedUnit = bags && veteran(l.units, bags[l.id]!.policy);
-      const target = protectedUnit ?? kept[l.id] ?? strongest;
-      const total = totals[l.id]!;
-      for (let i = 0; i < sessions; i++) {
-        const unit = target ?? l.units[(i + day) % l.units.length]!;
-        if (!trial) { unit.sessions++; continue; }
-        const before = unit.xp;
-        const outcome = train(unit, l.level, trial.stat, trainingRng.nextInt(1, 0xffffffff), trial.tiered, gear?.armed ? unit.equipment : undefined);
-        total.sessions++;
-        total.trainingWins += Number(outcome === "attacker_win");
-        total.trainingDraws += Number(outcome === "draw");
-        total.trainingXP += unit.xp - before;
-      }
-      teams[l.id] = army(l, trial, gear?.revised);
+      if (clinic) teams[l.id] = army(l, trial, gear?.revised);
+      else trainDaily(l, day);
       // Restore the five base attacks for each missed day, at most five extra per reset.
       const extra = catchUp && day - l.start < l.start - 1 ? 5 : 0;
       const available = l.bank + l.attacks + extra;
@@ -215,28 +279,79 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
       const j = rng.nextInt(0, i);
       [active[i], active[j]] = [active[j]!, active[i]!];
     }
-    for (const l of active) {
-      const used = new Set<number>();
-      while (l.bank > 0) {
+    // Assign times in stable ID order for paired trials, independent of previous battles.
+    const scheduled = recovery?.fixedSchedule ? [...active].sort((a,b) => a.id - b.id) : active;
+    const events = scheduled.flatMap(l => {
+      const allowance = dailyTraining(l);
+      const state = { used: new Set<number>(), pending: allowance, blocked: -1,
+        bank: l.bank, spent: l.spent, trained: totals[l.id]!.sessions, allowance };
+      // Draw both gaps even for the one-visit control to match daily jitter.
+      const starts = visits ? loginTimes(gaps, habits[l.id]!, 3).slice(0, visits)
+        : [clinic ? sessionStart(clock, recovery?.activity) : 0];
+      return starts.flatMap((start, visit) => {
+        const end = starts[visit + 1] ?? 1440;
+        const length = clinic ? Math.min(l.bank, Math.ceil((end - start) / 5)) : 1;
+        if (clinic && !visits) logs[l.id]!.afterReset += l.bank - length;
+        return Array.from({ length }, (_, i) => ({ l, state, time: start + 5 * i, first: i === 0,
+          visit, last: visit === starts.length - 1 }));
+      });
+    });
+    if (clinic) events.sort((a,b) => a.time - b.time);
+    for (const { l, state, time, first, visit, last } of events) {
+      const { used } = state;
+      if (state.blocked === visit || (!l.bank && (!first || !state.pending))) continue;
+      clinic?.advance(day * 1440 + time);
+      if (clinic && first) {
+        const log = logs[l.id]!;
+        log.logins[visit]!++;
+        if (state.pending) {
+          const missed = trainDaily(l, day, state.pending, last);
+          if (visit) log.retryTraining += state.pending - missed;
+          state.pending = missed;
+          if (last) log.missedTraining += missed;
+        }
+        if (!l.bank) continue;
+      }
+      let attempts = clinic ? 1 : l.bank;
+      while (attempts-- > 0) {
         let best = Infinity;
         const pool: Lord[] = [];
         for (const rival of active) {
           const gap = rival.level - l.level;
-          if (rival === l || gap < -10 || gap > 15 || used.has(rival.id)) continue;
+          if (rival === l || gap < -10 || gap > 15 || used.has(rival.id) || !living(rival)) continue;
           const distance = Math.abs(gap);
           if (distance < best) { best = distance; pool.length = 0; }
           if (distance === best) pool.push(rival);
         }
-        if (!pool.length) break;
+        if (!pool.length) {
+          logs[l.id]!.noTarget++;
+          if (visits) state.blocked = visit;
+          break;
+        }
+        if (clinic) {
+          for (const fallen of [true, false]) {
+            teams[l.id]!.warriors.forEach((w,i) => {
+              const unit = l.units[i]!;
+              if ((clinic.hp(unit, w.stats.hp) === 0) === fallen)
+                clinic.prepare(unit, w.stats.hp, l, logs[l.id]!, "pvp", last);
+            });
+          }
+          if (!living(l)) {
+            logs[l.id]!.dead++;
+            if (visits) state.blocked = visit;
+            break;
+          }
+        }
         const rival = pool[rng.nextInt(0, pool.length - 1)]!;
         used.add(rival.id);
         const gap = rival.level - l.level;
         if (gap > 10) l.uphill++;
         l.bank--;
         l.spent++;
+        if (visit) logs[l.id]!.retryAttacks++;
         const winners: string[] | undefined = trial ? [] : undefined;
         const team = teams[l.id]!;
-        const outcome = simulateV2Outcome(team, teams[rival.id]!, rng.nextInt(1, 0xffffffff), winners);
+        const outcome = fight(l, rival, winners);
         const versus = records[l.id]!.opponents[rival.plan]!;
         const defense = records[rival.id]!.defense;
         if (outcome === "defender_win") {
@@ -276,6 +391,15 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
           teams[l.id] = army(l, trial, gear?.revised);
         }
       }
+    }
+    if (visits) for (const { l, first, visit, state } of events) {
+      if (!first || visit) continue;
+      const attacks = l.spent - state.spent;
+      if (attacks !== state.used.size || attacks + l.bank !== state.bank || l.bank < 0 ||
+          totals[l.id]!.sessions - state.trained + state.pending !== state.allowance)
+        throw new Error(`Invalid daily actions for lord ${l.id} on day ${day}`);
+    }
+    for (const l of active) {
       if (day === 30) records[l.id]!.xp30 = l.xp;
       if (day === 60) records[l.id]!.xp60 = l.xp;
       if (day - l.start === 3) economy[l.id]!.day4 = l.gold;
@@ -285,6 +409,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     }
   }
   return roster.map(({units, ...l}) => ({ ...l, record: records[l.id]!, army: units.length, economy: economy[l.id]!,
+    ...(clinic ? { recovery: logs[l.id]! } : {}),
     equipment: bags ? { ...bags[l.id]!, copies: undefined } : undefined,
     progression: trial ? { ...totals[l.id]!, warriors: units.map(({template, level, trainingXP, pvpXP}) =>
       ({ id: template.id, level, trainingXP, pvpXP })) } : undefined }));

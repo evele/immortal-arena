@@ -2,7 +2,31 @@ import { expect, test } from "bun:test";
 import { createWarriorFromTemplate, WARRIOR_CATALOG } from "../src/combat/catalog.ts";
 import { simulateBattle, simulateV2Outcome } from "../src/combat/engine.ts";
 import { buildV2Model } from "../src/combat/models.ts";
-import { balancedOrder, balancedOrders, assignment, battleGold, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
+import { balancedOrder, balancedOrders, assignment, battleGold, dailyTraining, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
+import { recruit, trainedStats } from "../scripts/warrior-progression.ts";
+
+test("training locks in owned warriors at each investment, excluding empty slots and future recruits", () => {
+  const l = { plan: "training", units: [1], attacks: 5, salary: 0, slots: 5, points: 1, choices: 0, training: 0, attackCredit: 0 };
+  expect(dailyTraining(l)).toBe(5);
+  invest(l);
+  expect(dailyTraining(l)).toBe(6);
+  l.units.push(2, 3);
+  expect(dailyTraining(l)).toBe(6);
+  l.points++;
+  invest(l, { focus: true, stat: "balanced" });
+  expect(dailyTraining(l)).toBe(9);
+  l.units.push(4);
+  expect(dailyTraining(l)).toBe(9);
+});
+
+test("seasonal bonus applies once after gear and does not accumulate on rebuild", () => {
+  const unit = recruit(WARRIOR_CATALOG[0]!);
+  const gear = { hp: 20, damage: 1, agility: 0, defense: 0, accuracy: 0, speed: 0 };
+  const base = trainedStats(unit,"balanced",gear);
+  for (let i = 0; i < 2; i++)
+    expect(trainedStats(unit,"balanced",gear,{stat:"hp",percent:10})).toEqual({ ...base, hp: Math.round(base.hp * 1.1) });
+  expect(trainedStats(unit,"balanced",gear)).toEqual(base);
+});
 
 test("season multipliers use defender level minus attacker level", () => {
   expect([-10,-5,-2,0,2,5,10,15].map(multiplier)).toEqual([0.25,0.5,0.8,1,1.2,1.5,2,2.5]);
@@ -16,7 +40,7 @@ test("every eight lord points follow the selected priority, including after 25 a
   for (const plan of Object.keys(plans) as (keyof typeof plans)[]) {
     expect(plans[plan].length).toBe(8);
     for (const start of [5,24,25]) {
-      const lord = { plan, attacks: start, attackCredit: 0, salary: 0, slots: 1, training: 0, choices: 0, points: 0 };
+      const lord = { plan, units: [1], attacks: start, attackCredit: 0, salary: 0, slots: 1, training: 0, choices: 0, points: 0 };
       for (let cycles = 1; cycles <= 3; cycles++) {
         for (let i = 0; i < 8; i++) {
           lord.points++;
@@ -95,7 +119,7 @@ test("mixed priorities allocate 4/2/1/1 in the named order even beyond 25 attack
   for (const [plan,cycle] of Object.entries(expandedPlans)) {
     if (!plan.includes("-")) continue;
     const [main,secondary] = plan.split("-");
-    const lord = {plan, attacks:25, attackCredit:0, points:8, choices:0, salary:0, slots:1, training:0};
+    const lord = {plan, units:[1], attacks:25, attackCredit:0, points:8, choices:0, salary:0, slots:1, training:0};
     invest(lord);
     expect(cycle.length).toBe(8);
     const values = { attacks:(lord.attacks-25)*2 + lord.attackCredit, salary:lord.salary, army:lord.slots-1, training:lord.training };
@@ -107,7 +131,7 @@ test("all 24 balanced cycles spend in order and repeat after four points", () =>
   expect(new Set(balancedOrders).size).toBe(24);
   for (const order of balancedOrders) {
     expect(order.split("").sort().join("")).toBe("ASTW");
-    const lord = {plan:"balanced",order,attackCredit:0,attacks:5,slots:1,training:0,salary:0,points:0,choices:0};
+    const lord = {plan:"balanced",units:[1],order,attackCredit:0,attacks:5,slots:1,training:0,salary:0,points:0,choices:0};
     for (let i=1; i<=8; i++) {
       lord.points++;
       invest(lord);

@@ -29,7 +29,7 @@ Five daily PvP attacks are confirmed. The following are hypotheses for the first
 - Model lord XP only for the attacker on a win or draw. After spending the level 2 point on attacks or salary, compare days to level 4 and gold available for a newly unlocked warrior.
 - The [level 1 snapshot](examples/source-guild-snapshot.md) shows a salary of 50 gold, five daily training sessions, one slot and 300 XP to reach level 2. It does not establish the salary increment.
 - Test +50 daily gold for the first salary point and compare fixed increments with increments that track market prices. The original upgrade formula is unknown.
-- For later training, compare +1 session against the [Iceman guide](iceman-newbie-guide.md) rule based on owned warriors. Check whether buying slots first gives a permanent advantage. The recalled training match pits a selected warrior against a trainer of a chosen level. XP on a training draw remains unverified.
+- Use the [Iceman guide](iceman-newbie-guide.md) rule: count owned warriors when spending each training point. Check how recruiting before training affects progression. XP on a training draw remains unverified.
 - Review the [warrior progression trial](progression-study.md). Compare daily training credits, test mixed stat allocations and settle PvP draws and wound rules.
 - Preserve the [approved combat rules](stats-and-formulas.md) as the control for later equipment trials.
 
@@ -75,9 +75,11 @@ Review the [agent trial](lord-agents.md) before opening external access. Decide 
 
 ## Next Session Suggested Order
 
-1. Resume with **training damage and Apothecary costs**. See the [December 23 findings](design-notes.md#2026-12-23--apothecary-and-population). Start training at current HP, persist damage, and skip fallen warriors until recovery. Compare armed and barehanded sessions. Keep the existing full-health simulation as a control.
-2. Integrate training, attacks and incoming defenses into a timed 90-day season with 750 starting gold. Test one gold per four missing HP and 15-minute recovery first. Compare 2 and 8 HP per gold, 30- and 60-minute intervals, and mixed healing strategies. Keep daily allowances separate from recovery.
-3. Report spending on training and PvP wounds separately, missed actions, unaffordable treatments, salary and net gold. Check warrior progression, Berserker purchase timing and rankings by investment plan before settling the tariff and reset interval.
+Use the [established 17 plans](balance-plans.md) and their original population split for balance comparisons. Track XP titles separately from mean position and top-ten rates. Keep the seasonal attribute experimental.
+
+1. Resume from the [corrected 17-plan pilot](balance-plans.md). Validate 20% training gold across more seeds, arrival schedules and shopping rotations. Investigate why balanced wins titles but training + slots has a much better mean rank. Check which races and purchase policies drive the gap.
+2. Compare healing policies and prices with the same 17 plans, guide training credits, daily login habits and XP-only training rewards. Track Berserker purchases, training income versus PvP, healing bills and missed actions. Start with 2 HP/gold and free recovery every 15 minutes. Neither is final.
+3. Revisit the secret seasonal warrior attribute only after the baseline. Repeat the bonus trial with the original 17 plans before drawing conclusions. The exploratory 20-plan results and retroactive training-credit studies are historical only.
 
 ## Remaining decisions after the recovery study
 

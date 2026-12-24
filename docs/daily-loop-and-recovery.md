@@ -14,6 +14,7 @@ The [MVP 0 prototype](mvp-0-vertical-slice.md#wounds-and-recovery) uses free man
 
 The healing cost depends directly on remaining HP. The same rule applies to every warrior. The exact gold rate is unknown.
 See the [opening study](apothecary.md) for experimental prices, starting balances and reset intervals.
+The [90-day trial](season-recovery.md) combines training wounds, outgoing attacks and incoming defenses in the same economy.
 
 The player recalls daily recovery in early rounds and eventually a 15-minute interval. The [beginner guide](beginners-guide.md#reviving) describes automatic revival every 15 minutes and a separate schedule for salary, attacks and training. Choose the recovery interval independently. Each automatic recovery restores every warrior to 100% HP, including those at 0 HP.
 

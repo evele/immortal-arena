@@ -653,7 +653,9 @@ function computeTargetFocus(counts: Map<string, number>): number {
 // Batch V2 experiments need only the result. Skip empty ticks without consuming
 // randomness and reuse the engine's ordering, targeting and damage rules.
 const seasonModel = buildV2Model();
-export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[], remainingHp?: Map<string, number>): BattleOutcome {
+export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[], remainingHp?: Map<string, number>,
+  defenseRolls?: { attempts: number; misses: number }): BattleOutcome {
+  if (defenseRolls) defenseRolls.attempts = defenseRolls.misses = 0;
   if (winningAttackerIds) winningAttackerIds.length = 0;
   const rng = new SeededRng(seed);
   const alive = livingWarriors([...buildBattleSide(attacker, "attacker"), ...buildBattleSide(defender, "defender")]);
@@ -685,7 +687,12 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
       if (actor.currentHp <= 0) continue;
       const target = selectTarget(actor, alive, rng);
       actor.initiative -= INITIATIVE_THRESHOLD;
-      if (rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel)) {
+      const hit = rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel);
+      if (defenseRolls && actor.side === "defender") {
+        defenseRolls.attempts++;
+        if (!hit) defenseRolls.misses++;
+      }
+      if (hit) {
         const roll = rollDamage(actor, seasonModel, rng);
         const { adjustedDamage } = applyHatred(roll, actor, target, seasonModel);
         target.currentHp -= applyDefense(adjustedDamage, actor, target, seasonModel);

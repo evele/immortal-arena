@@ -98,3 +98,10 @@ Keep short dated entries. Label decisions, memories, source evidence and ideas s
 - **Provisional.** Test one gold per four missing HP, rounded up per warrior, with no revival surcharge and a free reset every 15 minutes. Neither the price nor the interval is approved. MVP 0 retains free manual recovery.
 - **Population.** NPCs can initiate attacks against offline players. Explore [game-operated and user-created agents](lord-agents.md). Optional delegation remains a proposal.
 - **Resume with** the [next session checklist](next-definitions.md#next-session-suggested-order). Both studies are reproducible via `bun run study:apothecary` and `bun run study:army-healing`. All 37 tests passed, including per-warrior HP checks against detailed V2 logs.
+
+## 2026-12-23 · Timed seasons and corrected training rules
+
+- **Confirmed:** 750 gold before the starter. Follow Iceman: each training point adds one daily session per warrior already owned at investment. No retroactive increases. Compare the original 17 plans only: 20 balanced, five per specialist and five per ordered dual priority. Rank individual lords by cumulative XP.
+- **Implemented in studies:** persistent wounds across training, attacks and defenses; separate treatment bills; timed free recovery; habitual logins with up to two retries sharing daily credits and rival locks; adaptive trainer selection. Training gold can depend on XP alone, independently of healing prices.
+- **Latest pilot:** `bun run study:balance --rates` runs 12 seasons (three matched seeds per rate). Balanced won 10 titles, training + attacks two, pure training zero. At 20%, balanced won 3/3 but averaged rank 44.57; training + slots averaged 9.93. [Results](balance-17-rates.json). The rate, timing, healing policy and secret bonus remain experimental.
+- **Next:** [validate the corrected baseline](next-definitions.md#next-session-suggested-order). Do not use the retired 20-plan population or earlier recalculated training allowances as the reference.

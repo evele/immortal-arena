@@ -25,6 +25,11 @@ export function allocation(level: number, plan: Allocation): StatLine {
 }
 
 export type Trial = {
+  special?: { stat: keyof StatLine; percent: number };
+  adaptiveTrainer?: boolean;
+  revivalCapPercent?: number;
+  capReferenceHpPerGold?: number;
+  trainingGoldPercent?: number;
   focus: boolean;
   stat: Allocation;
   tiered?: boolean;
@@ -53,13 +58,24 @@ export function shareVictory(survivors: Warrior[], pool: number, offset: number)
   }
 }
 
-export function trainedStats(unit: Warrior, stat: Trial["stat"], equipment?: StatLine) {
+export function trainedStats(unit: Warrior, stat: Trial["stat"], equipment?: StatLine, special?: Trial["special"]) {
   const stats = { ...unit.template.stats };
   const assigned = allocation(unit.level, stat);
   attributes.forEach(key => {
     stats[key] = stats[key] + assigned[key] * (key === "hp" ? 4 : 1) + (equipment?.[key] ?? 0);
   });
+  if (special) stats[special.stat] = Math.round(stats[special.stat] * (1 + special.percent / 100));
   return stats;
+}
+
+export function trainingPayout(xp: number, outcome: BattleOutcome, percent: number, cap = Infinity) {
+  return outcome === "attacker_win" ? Math.min(Math.round(xp * percent / 100), Math.floor(cap)) : 0;
+}
+
+export function nextTrainer(target: number, outcome: BattleOutcome, fractionLeft: number, attempts: number, misses: number) {
+  if (outcome !== "attacker_win" || fractionLeft <= 0.25) return Math.max(1, target - 1);
+  const lucky = misses >= 2 && misses * 2 > attempts;
+  return fractionLeft > 0.75 && !lucky ? target + 1 : target;
 }
 
 export function trainingReward(level: number, trainer: number, outcome: BattleOutcome, tiered = false) {
@@ -69,17 +85,25 @@ export function trainingReward(level: number, trainer: number, outcome: BattleOu
   return outcome === "attacker_win" ? win : outcome === "draw" ? Math.floor(win / 2) : 0;
 }
 
-export function train(unit: Warrior, level: number, stat: Trial["stat"], seed: number, tiered = false, equipment?: StatLine) {
+export function train(unit: Warrior, level: number, stat: Trial["stat"], seed: number, tiered = false, equipment?: StatLine,
+  health?: { currentHp: number; remaining: Map<string, number> }, adaptive = false, special?: Trial["special"]) {
+  if (health && health.currentHp <= 0) throw new Error("Fallen warriors cannot train");
   const race = unit.template.race;
   const target = Math.min(unit.trainer, 10 * unit.level);
-  const stats = trainedStats(unit, stat, equipment);
+  const stats = trainedStats(unit, stat, equipment, special);
+  const rolls = adaptive ? { attempts: 0, misses: 0 } : undefined;
+  const remaining = health?.remaining ?? (adaptive ? new Map<string, number>() : undefined);
   const outcome = simulateV2Outcome(
-    { lordId: "a", lordName: "Lord", level, warriors: [{ id: "a", name: "Trainee", race, stats }] },
+    { lordId: "a", lordName: "Lord", level, warriors: [{ id: "a", name: "Trainee", race, stats, currentHp: health?.currentHp ?? stats.hp }] },
     { lordId: "b", lordName: "Arena", level, warriors: [{ id: "b", name: "Trainer", race, stats: trainerStats(target, "linear") }] },
-    seed);
+    seed, undefined, remaining, rolls);
   grant(unit, trainingReward(unit.level, target, outcome, tiered), "trainingXP");
   unit.sessions++;
   // Simulated player policy, independent of the reward formula.
+  if (rolls && remaining) {
+    unit.trainer = nextTrainer(target, outcome, (remaining.get("a") ?? 0) / stats.hp, rolls.attempts, rolls.misses);
+    return outcome;
+  }
   unit.streak = outcome === "attacker_win" ? unit.streak + 1 : 0;
   if (unit.streak === 4) {
     unit.trainer = target + 1;

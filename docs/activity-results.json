@@ -1,0 +1,299 @@
+[
+  {
+    "seed": 1001,
+    "startingGold": 750,
+    "activity": "firstHour",
+    "champions": [
+      {
+        "id": 24,
+        "plan": "attacks",
+        "xp": 774254
+      }
+    ],
+    "all": {
+      "fights": 86645,
+      "wounded": 45683,
+      "woundedPct": 52.72,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 33531.84,
+      "pvpGold": 65329.57,
+      "net": 114155.37,
+      "deferredAtReset": 0,
+      "level": 47.97
+    },
+    "attacks": {
+      "fights": 29414,
+      "wounded": 14733,
+      "woundedPct": 50.09,
+      "rank": 12.25,
+      "top10": 10,
+      "trainingGold": 40211.8,
+      "pvpGold": 125565.7,
+      "net": 174971.7,
+      "deferredAtReset": 0,
+      "level": 65.15
+    },
+    "balanced": {
+      "fights": 18688,
+      "wounded": 10237,
+      "woundedPct": 54.78,
+      "rank": 55.95,
+      "top10": 0,
+      "trainingGold": 45310.35,
+      "pvpGold": 90460.1,
+      "net": 57820.55,
+      "deferredAtReset": 0,
+      "level": 46.85
+    }
+  },
+  {
+    "seed": 1001,
+    "startingGold": 750,
+    "activity": {
+      "peakHour": 12,
+      "sigmaHours": 4
+    },
+    "champions": [
+      {
+        "id": 24,
+        "plan": "attacks",
+        "xp": 519003
+      }
+    ],
+    "all": {
+      "fights": 84369,
+      "wounded": 7545,
+      "woundedPct": 8.94,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 21679.71,
+      "pvpGold": 36700.24,
+      "net": 90567.35,
+      "deferredAtReset": 12.47,
+      "level": 39.22
+    },
+    "attacks": {
+      "fights": 30073,
+      "wounded": 3397,
+      "woundedPct": 11.3,
+      "rank": 21.85,
+      "top10": 7,
+      "trainingGold": 18225.15,
+      "pvpGold": 73778,
+      "net": 112893.6,
+      "deferredAtReset": 60.6,
+      "level": 49.95
+    },
+    "balanced": {
+      "fights": 17471,
+      "wounded": 1579,
+      "woundedPct": 9.04,
+      "rank": 52.5,
+      "top10": 0,
+      "trainingGold": 35532.3,
+      "pvpGold": 54620,
+      "net": 58047,
+      "deferredAtReset": 0.8,
+      "level": 40.4
+    }
+  },
+  {
+    "seed": 1002,
+    "startingGold": 750,
+    "activity": "firstHour",
+    "champions": [
+      {
+        "id": 78,
+        "plan": "attacks",
+        "xp": 768081
+      }
+    ],
+    "all": {
+      "fights": 87263,
+      "wounded": 46579,
+      "woundedPct": 53.38,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 32762.9,
+      "pvpGold": 65780.37,
+      "net": 112399.39,
+      "deferredAtReset": 0,
+      "level": 47.77
+    },
+    "attacks": {
+      "fights": 29978,
+      "wounded": 15307,
+      "woundedPct": 51.06,
+      "rank": 13.6,
+      "top10": 10,
+      "trainingGold": 34722.7,
+      "pvpGold": 127290.05,
+      "net": 166326.9,
+      "deferredAtReset": 0,
+      "level": 63.8
+    },
+    "balanced": {
+      "fights": 18563,
+      "wounded": 10052,
+      "woundedPct": 54.15,
+      "rank": 56.65,
+      "top10": 0,
+      "trainingGold": 43127,
+      "pvpGold": 88522.4,
+      "net": 61167.05,
+      "deferredAtReset": 0,
+      "level": 46.65
+    }
+  },
+  {
+    "seed": 1002,
+    "startingGold": 750,
+    "activity": {
+      "peakHour": 12,
+      "sigmaHours": 4
+    },
+    "champions": [
+      {
+        "id": 33,
+        "plan": "attacks",
+        "xp": 495444
+      }
+    ],
+    "all": {
+      "fights": 84303,
+      "wounded": 7481,
+      "woundedPct": 8.87,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 21404,
+      "pvpGold": 36603.71,
+      "net": 87758.22,
+      "deferredAtReset": 10.43,
+      "level": 38.8
+    },
+    "attacks": {
+      "fights": 29944,
+      "wounded": 3249,
+      "woundedPct": 10.85,
+      "rank": 26.75,
+      "top10": 6,
+      "trainingGold": 16166.65,
+      "pvpGold": 71490,
+      "net": 102389.7,
+      "deferredAtReset": 50.85,
+      "level": 47.7
+    },
+    "balanced": {
+      "fights": 17439,
+      "wounded": 1635,
+      "woundedPct": 9.38,
+      "rank": 51.65,
+      "top10": 0,
+      "trainingGold": 33950.75,
+      "pvpGold": 54951.1,
+      "net": 60731.45,
+      "deferredAtReset": 0.55,
+      "level": 40.55
+    }
+  },
+  {
+    "seed": 1003,
+    "startingGold": 750,
+    "activity": "firstHour",
+    "champions": [
+      {
+        "id": 57,
+        "plan": "attacks",
+        "xp": 835162
+      }
+    ],
+    "all": {
+      "fights": 86717,
+      "wounded": 46196,
+      "woundedPct": 53.27,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 33580.46,
+      "pvpGold": 66499.82,
+      "net": 115860.31,
+      "deferredAtReset": 0,
+      "level": 48.36
+    },
+    "attacks": {
+      "fights": 29357,
+      "wounded": 15425,
+      "woundedPct": 52.54,
+      "rank": 11.4,
+      "top10": 10,
+      "trainingGold": 37199.15,
+      "pvpGold": 134898.75,
+      "net": 191044.55,
+      "deferredAtReset": 0,
+      "level": 67.35
+    },
+    "balanced": {
+      "fights": 18654,
+      "wounded": 9803,
+      "woundedPct": 52.55,
+      "rank": 58,
+      "top10": 0,
+      "trainingGold": 44564.15,
+      "pvpGold": 84260.05,
+      "net": 55526.05,
+      "deferredAtReset": 0,
+      "level": 45.45
+    }
+  },
+  {
+    "seed": 1003,
+    "startingGold": 750,
+    "activity": {
+      "peakHour": 12,
+      "sigmaHours": 4
+    },
+    "champions": [
+      {
+        "id": 57,
+        "plan": "attacks",
+        "xp": 505188
+      }
+    ],
+    "all": {
+      "fights": 84361,
+      "wounded": 7370,
+      "woundedPct": 8.74,
+      "rank": 50.5,
+      "top10": 10,
+      "trainingGold": 22635.01,
+      "pvpGold": 36285.21,
+      "net": 88008.07,
+      "deferredAtReset": 13.28,
+      "level": 39.03
+    },
+    "attacks": {
+      "fights": 29837,
+      "wounded": 3162,
+      "woundedPct": 10.6,
+      "rank": 28.2,
+      "top10": 7,
+      "trainingGold": 16305.6,
+      "pvpGold": 69101.95,
+      "net": 102771.05,
+      "deferredAtReset": 64,
+      "level": 47.45
+    },
+    "balanced": {
+      "fights": 17586,
+      "wounded": 1580,
+      "woundedPct": 8.98,
+      "rank": 51.05,
+      "top10": 0,
+      "trainingGold": 37335.75,
+      "pvpGold": 55636.35,
+      "net": 59181.55,
+      "deferredAtReset": 1.7,
+      "level": 41.05
+    }
+  }
+]

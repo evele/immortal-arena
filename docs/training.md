@@ -15,7 +15,9 @@ Under the [wound rules](daily-loop-and-recovery.md), warriors enter training wit
 
 ## Daily credits
 
-Test five shared sessions per reset plus one per owned warrior per point invested in training. Recalculate at reset using the roster then owned. Cap the available balance at four allowances. No changes to today's credits when buying or replacing warriors. Allow concentration on one warrior and compare against spreading sessions across the roster.
+Start with five shared sessions per reset. Each training point permanently increases the daily allowance by the number of warriors owned at investment, including wounded or fallen warriors but excluding vacant slots. Buying a warrior does not increase any previous grant. The simulator spends level-up points before shopping and applies the new allowance at the next daily reset.
+
+Example: invest with one warrior (5 → 6), recruit two more (still 6), then invest with three warriors (6 → 9). Historical studies using daily recalculation are not current balance baselines.
 
 ## Trainer strength
 
@@ -65,6 +67,55 @@ The provisional training ceiling prevents a single session from granting multipl
 
 ## Evidence and questions
 
-- The [newbie guide](iceman-newbie-guide.md#lord-stats) mentions training gains based on roster size at investment. Daily recalculation is a proposed change.
+- The [newbie guide](iceman-newbie-guide.md#lord-stats) defines the approved rule: count warriors at investment.
 - The [level 1 snapshot](examples/source-guild-snapshot.md) lists five daily sessions. A [win](examples/training-won-example.md) shows ×1, 19 XP and 4 gold. A [draw](examples/training-tie-example.md) and a [loss](examples/training-loss-example.md) show no reward values. The player recalls XP on draws.
+
+### Experimental gold from training
+
+`bun run study:activity --training-gold > docs/training-gold-results.json` compares no income with `round(0.20 × personal XP awarded)` credited immediately to the lord on wins only. This fits the single example but is not an established formula. The default stays at zero. [Six seasons](training-gold-results.json): seeds 1001–1003, 100 day-one lords, 750 gold, rotation 0, armed training, up to three visits, full care at 4 HP/gold and free recovery every 15 minutes.
+
+At 20%, a win paid 136.96 gold on average. In 98.34% of wins the payout covered a hypothetical full revival of the same warrior at pre-training max HP. Actual training defeats had an average revival quote of 20.85, not necessarily paid. Per lord over 90 days, mean training income was 272,656 versus 37,107 actually spent on training wounds including partial damage. Balanced won all three paid seasons; attack specialists won all three controls. Test lower rates before adopting one.
+
+### Adaptive trainer and revival caps
+
+`bun run study:activity --caps > docs/training-caps.json` repeats the same setup for [15 seasons](training-caps.json), using an adaptive trainer in every world. Move down one level (minimum 1) on a loss, draw or win with at most 25% max HP left. Move up one immediately on a win above 75% unless the trainer missed at least twice and more than half its attempts. Otherwise stay. This miss threshold approximates luck; it does not adjust for agility.
+
+Only wins pay `min(round(0.20 × XP), floor(cap × ceil(pre-fight max HP / 4)))`. The cap applies per victory. Net below is mean season training income minus paid treatments attributed to training wounds, excluding salary and PvP. Positive counts lord-seasons with strictly positive training net, out of 300 per setting.
+
+| Cap | Mean net | Positive | Balanced titles | Attack titles | Balanced top 10 / 30 |
+|---|---:|---:|---:|---:|---:|
+| 25% | −4,365 | 20 | 1 | 2 | 7 |
+| 50% | +12,747 | 297 | 3 | 0 | 19 |
+| 75% | +31,519 | 300 | 3 | 0 | 21 |
+| 100% | +50,573 | 300 | 3 | 0 | 21 |
+| None | +258,938 | 300 | 3 | 0 | 14 |
+
+The 50% cap keeps mean gross training rewards (33,818) below PvP income (118,391), but almost everyone profits. Test between 25% and 50% if training should break even only with careful play. No cap is approved.
+
+### Doubling the restoration price
+
+`bun run study:activity --restore > docs/restore-prices.json` runs [three matched sets of three seasons](restore-prices.json) with the adaptive trainer, 750 starting gold, full treatment, 15-minute recovery and up to three visits. The control reproduces the 50% rows above. The higher price charges `ceil(missing HP / 2)` for all wounds. The linked cap uses half the new full revival cost; the fixed cap uses half the old quote, including its original rounding. Both still pay at most 20% of XP rounded to nearest gold, on wins only.
+
+| Price per 100 HP | Max prize at 100 HP | Mean training income less training care | Mean PvP care | Mean net income | Berserker buyers / 300 | XP champions |
+|---|---:|---:|---:|---:|---:|---|
+| 25 | 12 | +12,747 | 39,084 | 115,789 | 8 | 3 balanced |
+| 50 | 25 | +21,173 | 62,823 | 94,083 | 0 | 2 balanced, 1 training |
+| 50 | 12 | −6,645 | 53,856 | 73,455 | 0 | 3 attacks |
+
+Net income includes salary and PvP and training rewards less all paid treatments, before shopping. The linked cap increased training specialists' top-ten finishes from 3 to 18 out of 30 despite higher bills. The fixed cap left only 15 of 300 entries with positive training income after care. These results cover three seeds with day-one arrivals and one shopping rotation, not a final price decision.
+
+### XP-only rewards at 2 HP per gold
+
+Design target: balanced should lead the XP standings. Track titles, top-ten representation and mean rank separately. `bun run study:activity --xp-only > docs/training-xp-only.json` pays `round(personal XP × rate)` on training wins, with no revival cap. The [18 pilot seasons](training-xp-only.json) use the same adaptive trainer, 750 gold, three visits, full treatment, 15-minute resets and seeds 1001–1003 as above.
+
+| XP rate | Balanced titles / 3 | Balanced top 10 / 30 | Balanced mean rank |
+|---|---:|---:|---:|
+| 2% | 0 | 0 | 62.8 |
+| 3% | 0 | 0 | 58.5 |
+| 4% | 0 | 0 | 58.0 |
+| 5% | 0 | 0 | 56.3 |
+| 10% | 0 | 1 | 51.6 |
+| 20% | 3 | 9 | 31.1 |
+
+At 20%, training specialists held the other 21 top-ten places and averaged rank 14.5. Across all plans 76.4% of winning sessions paid at least the same warrior's full revival quote. No Berserker purchases in any pilot. This is a diagnostic, not a selected rate.
 - Verify how warrior points worked.

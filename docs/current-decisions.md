@@ -27,6 +27,7 @@ This document records decisions made during early design discussion.
 - The first warrior should be chosen by the player, not randomly generated.
 - More warrior slots can be purchased or unlocked later.
 - Confirmed lord attributes include salary, daily attacks, daily training sessions, and warrior slots.
+- Follow the [Iceman guide](iceman-newbie-guide.md#lord-stats): each training point permanently adds one daily session per warrior owned **when the point is spent**. Empty slots do not count. Never revalue previous investments when the roster changes.
 - [Simulated lord plans](warrior-catchup.md#point-allocation) allocate eight points per cycle. Each specialist assigns five to its priority and one to each other option. Balanced assigns two to each. Above 25 attacks, bank the first of the two required attack points until the plan next assigns one.
 - Personal warrior points add 4 HP or 1 Damage, Defense, Accuracy, Agility or Speed. Equipment applies after flat gains. These increments follow player recollection pending original evidence.
 - Additional lord/account concepts such as fame, legacy, season score, or honor are desirable but not yet designed.

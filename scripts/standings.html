@@ -49,15 +49,25 @@ if(permute){
   el('group').value='order';
 }
 const expanded=data[0].rows.some(r=>r.plan.includes('-'));
+const staged=Boolean(data[0].stage);
+if(staged){
+  el('count').textContent=data.length;
+  el('mode').closest('label').insertAdjacentHTML('beforebegin',`<label>Escenario · ${data[0].startingGold} de oro inicial<select id="stage">
+    <option value="A">A · Base sin heridas</option><option value="B">B · + Reloj</option>
+    <option value="C">C · + Heridas PvP</option><option value="D">D · + Heridas de entrenamiento</option>
+    <option value="E">E · + Boticario (4 HP/oro)</option></select></label>`);
+}
 if(expanded){
   for(const plan of new Set(data[0].rows.map(r=>r.plan))){
     if(plan.includes('-'))labels[plan]=plan.split('-').map(p=>labels[p]).join(' + ');
   }
   for(const key of ['attacks','salary','army','training'])labels[key]+=' (5)';
-  el('mode').insertAdjacentHTML('beforeend','<option value="2">Ambas modalidades</option>');
-  el('mode').value='2';
   if(permute)el('mode').closest('label').insertAdjacentHTML('beforebegin','<p>Se comparan los 24 órdenes posibles del reparto equilibrado. Cada lord repite la secuencia al completar los cuatro puntos. En cada temporada hay 20 lords equilibrados y 80 con otras prioridades. El puesto siempre se calcula entre los 100.</p>');
   else el('mode').closest('label').insertAdjacentHTML('beforebegin','<p>17 estrategias · 20 lords con reparto 2/2/2/2 y 5 por cada alternativa. (5) indica 5/1/1/1. En cada pareja, la primera prioridad recibe 4 puntos y la segunda 2. Las otras dos reciben 1 cada una.</p>');
+}
+if(expanded||staged){
+  el('mode').insertAdjacentHTML('beforeend','<option value="2">Ambas modalidades</option>');
+  el('mode').value='2';
   el('batch').closest('label').insertAdjacentHTML('beforebegin','<label id="chooseMode">Entrenamiento de la temporada<select id="seasonMode"><option value="1">Con equipo</option><option value="0">A mano limpia</option></select></label>');
 }
 const name=r=>'L'+String(r.id+1).padStart(3,'0');
@@ -67,8 +77,8 @@ const total=(rows,f)=>rows.reduce((a,r)=>a+f(r),0);
 function rate(rows){return fmt(100*total(rows,r=>r.wins)/total(rows,r=>r.wins+r.draws+r.losses))+'%'}
 function render(){
  const both=val('mode')==='2';
- if(expanded)el('chooseMode').hidden=!both;
- const worlds=data.filter(w=>both||Number(w.armed)===+val('mode'));
+ if(expanded||staged)el('chooseMode').hidden=!both;
+ const worlds=data.filter(w=>(!staged||w.stage===val('stage'))&&(both||Number(w.armed)===+val('mode')));
  const groups=new Map();
  for(const r of worlds.flatMap(w=>w.rows)){
    const grouping=val('group');
