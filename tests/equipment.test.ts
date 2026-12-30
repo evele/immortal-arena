@@ -3,7 +3,14 @@ import { buildV2Model } from "../src/combat/models.ts";
 import { expect, test } from "bun:test";
 import { getWarriorTemplateById } from "../src/combat/catalog.ts";
 import { inventory, outfit, readMarket, resalePrice, veteran } from "../scripts/equipment.ts";
-import { grant, recruit, trainedStats } from "../scripts/warrior-progression.ts";
+import { grant, recruit, train, trainedStats, useTrainingEquipment } from "../scripts/warrior-progression.ts";
+
+test("training defaults to barehand and requires explicit opt-in for the equipped control", () => {
+  expect(useTrainingEquipment([])).toBe(false);
+  expect(useTrainingEquipment(["--barehand"])).toBe(false);
+  expect(useTrainingEquipment(["--armed"])).toBe(true);
+  expect(() => useTrainingEquipment(["--armed", "--barehand"])).toThrow();
+});
 
 const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
 const human = () => recruit(getWarriorTemplateById("human-wretch"));
@@ -96,4 +103,24 @@ test("detailed and batch combat use the same equipment matchup", () => {
     if (full.outcome !== simulateV2Outcome(attacker, side("b","SLASHING"), seed)) changed++;
   }
   expect(changed).toBeGreaterThan(0);
+});
+
+test("barehand training ignores gear without removing it from the warrior", () => {
+  const equipped = human(), plain = human();
+  const bag = inventory("mixed");
+  outfit(market, bag, [equipped], 10000);
+  const gear = structuredClone(equipped.equipment);
+  const matchup = structuredClone(equipped.matchup);
+  expect(bag.equipped).toBeGreaterThan(0);
+  for (let seed = 1; seed <= 12; seed++) {
+    const run = (unit: typeof plain) => {
+      const hp = { currentHp: 12, remaining: new Map<string, number>() };
+      const outcome = train(unit, 1, "balanced", seed, false, undefined, hp, true);
+      return [outcome, hp.remaining, unit.xp, unit.trainer];
+    };
+    expect(run(equipped)).toEqual(run(plain));
+  }
+  expect(equipped.equipment).toEqual(gear);
+  expect(equipped.matchup).toEqual(matchup);
+  expect(trainedStats(equipped, "balanced", equipped.equipment)).not.toEqual(trainedStats(plain, "balanced"));
 });

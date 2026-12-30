@@ -1,3 +1,4 @@
+import { useTrainingEquipment } from "./warrior-progression.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { SeededRng } from "../src/combat/random.ts";
 import { treatment } from "./study-apothecary.ts";
@@ -12,7 +13,7 @@ export async function snapshots() {
   const rows: Snapshot[] = [];
   for (let rotation = 0; rotation < 3; rotation++) {
     season(0, 1001 + rotation, 10, false, false, { focus: true, stat: "balanced" }, 50, {
-      market, armed: true, rotation, fillFirst: true, revised: true,
+      market, armed: useTrainingEquipment(process.argv), rotation, fillFirst: true, revised: true,
       onMilestone: (team, gold) => rows.push({ team: structuredClone(team), gold }),
     });
   }

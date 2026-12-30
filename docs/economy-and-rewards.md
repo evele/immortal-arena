@@ -10,7 +10,7 @@ The [beginner guide](beginners-guide.md#battling) explicitly describes a victory
 
 - Award the attacking lord 30 × lord level × difficulty XP on victory, 15 × lord level × difficulty on a draw and zero on defeat. Round XP to the nearest integer. Defense pays zero.
 - Compute gold once from that lord XP, before warrior sharing. Round down per battle. A level 1 victory against an equal lord pays 30 XP and 15 gold. A draw pays 15 XP and 7 gold.
-- Difficulty uses defender level minus attacker level. Interpolate between −10 (0.25), −5 (0.5), 0 (1), +5 (1.5), +10 (2) and +15 (2.5). At level 40 a victory against level 45 pays 1,800 XP and 900 gold regardless of survivors.
+- Difficulty uses defender level minus attacker level. Apply 10 percentage points per level with a maximum penalty of 50%. Gaps from −10 through −5 all pay half the base XP. A level 40 victory against levels 30–35 pays 600 XP and 300 gold. At level 40 a victory against level 45 pays 1,800 XP and 900 gold regardless of survivors.
 
 ## Experiment
 

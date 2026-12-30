@@ -18,17 +18,18 @@ This document records decisions made during early design discussion.
 - Lord names should be globally unique.
 - Lord name changes may be allowed, but this is undecided.
 - No maximum lord level has been set. Level 50 is a roster example and level 55 anchors the combat action budget.
-- PvP reward difficulty depends only on the difference between defender and attacker lord levels. Army size, warrior stats, equipment and training do not enter the XP or gold calculation.
+- A lord can attack each opposing lord at most once per reset, even after exhausting all eligible opponents.
+- PvP reward difficulty depends only on the difference between defender and attacker lord levels. Cap the XP penalty at 50% for opponents five or more levels below the attacker. Gold follows awarded XP. Army size, warrior stats, equipment and training do not enter the XP or gold calculation.
 - On a PvP attack victory, surviving attackers split a separate XP pool equal to the full XP earned by the lord. Fallen warriors receive no XP.
-- Lord XP is cumulative. Carry excess XP across level-ups. Both XP required per level and base victory XP increase with level. Exact values remain open.
+- Lord XP is cumulative. Carry excess XP across level-ups. Use quadratic 10–20 progression for lords. At level L, the XP needed to advance is `30 × L × round(10 + 10 × ((L − 1) / 49)²)`. The formula continues above level 50. Level 55 requires 708,300 cumulative XP. Warrior leveling is independent.
 - The lord owns and manages warriors.
 - The lord does not start with a free warrior by default.
 - The lord starts with 750 gold and buys the first warrior.
 - The first warrior should be chosen by the player, not randomly generated.
 - More warrior slots can be purchased or unlocked later.
-- Confirmed lord attributes include salary, daily attacks, daily training sessions, and warrior slots.
-- Follow the [Iceman guide](iceman-newbie-guide.md#lord-stats): each training point permanently adds one daily session per warrior owned **when the point is spent**. Empty slots do not count. Never revalue previous investments when the roster changes.
-- [Simulated lord plans](warrior-catchup.md#point-allocation) allocate eight points per cycle. Each specialist assigns five to its priority and one to each other option. Balanced assigns two to each. Above 25 attacks, bank the first of the two required attack points until the plan next assigns one.
+- Confirmed lord attributes include salary, attacks per reset, training sessions per reset, and warrior slots.
+- Follow the [Iceman guide](iceman-newbie-guide.md#lord-stats): each training point permanently adds one session per reset per warrior owned **when the point is spent**. Empty slots do not count. Never revalue previous investments when the roster changes.
+- [Simulated lord plans](warrior-catchup.md#point-allocation) allocate eight points per cycle. Each specialist assigns five to its priority and one to each other option. Balanced assigns two to each. Every lord point spent on attacks increases the allowance by one per reset, including at and above 25.
 - Personal warrior points add 4 HP or 1 Damage, Defense, Accuracy, Agility or Speed. Equipment applies after flat gains. These increments follow player recollection pending original evidence.
 - Additional lord/account concepts such as fame, legacy, season score, or honor are desirable but not yet designed.
 
@@ -63,25 +64,27 @@ This document records decisions made during early design discussion.
 - SQLite is acceptable for the first off-chain prototype.
 - Vitest is likely acceptable for tests, especially pure game logic tests.
 - ORM/query layer is undecided; do not add one by default without explaining why SQL-first is insufficient.
-- The pure engine and V2 balance pass are complete. Next define progression and the off-chain economy.
+- The pure engine and V2 balance pass are complete. The season simulator covers progression and the off-chain economy. See the [handoff](next-definitions.md#progress-and-handoff).
 - MVP 0 should use the source-derived warrior catalog scale from `docs/warrior-catalog.md` as the balance baseline, not a simplified or rescaled mock scale.
 
 ## Gameplay
 
 - Combat is automatic.
-- NPC lords can initiate attacks against human lords, including offline players. See the [small-population trial](daily-loop-and-recovery.md#npc-lords).
+- The original game had no NPC lords. Assess small human-only populations first. The [active NPC scenario](daily-loop-and-recovery.md#npc-lords) remains an option for later study.
 - Explore both [game-operated NPC agents and user-created agents](lord-agents.md). Model costs will inform deployment. Neither requires a paid AI service for MVP 0.
-- Combat is asynchronous guild-vs-guild PvP.
+- Combat is asynchronous lord-vs-lord PvP.
 - There are no decisions during combat in the initial design.
 - The first UI can present combat as text/log output in classic webgame style.
 - Warriors should not die permanently.
 - Warriors can be wounded.
 - Fatigue is not currently part of the design.
-- Daily action limits should exist.
+- Attack and training limits apply per reset.
 - A lord may initiate PvP against rivals from 10 levels below to 15 levels above, inclusive. Check the current lord levels before each attack.
-- New lords start with five PvP attacks per day. The stacking cap and reset schedule remain open.
-- Salary should exist, similar to the original.
-- Seasons are likely a good fit, but the exact reset/persistence model is undecided.
+- Seasons run for 90 days with global resets every 12 hours. Each reset pays salary, replenishes attacks and training and clears the list of opponents already attacked. The [12-hour pilot](reset-12h.md) predates the current carryover rule.
+- Base grants are five attacks and five training sessions per reset. Each balance independently caps at six current grants, including the latest grant. Only overflow expires. At base rates this allows 30 attacks and 30 sessions. Unused training survives a missed visit or a wound.
+- Salary starts at 50 gold per reset and each salary point adds 50. PvP gold is 50% of awarded lord XP. Training wins pay 20% of earned XP. Equipment resale returns 65% of purchase price.
+- Free recovery restores all HP every 15 minutes. The Apothecary charges one gold per two missing HP, rounded up per warrior.
+- Carryover between seasons remains open.
 - The MVP races are Human, Orc, Elf, Dwarf, and Goblin.
 - Undead is not planned for now.
 - The original racial hatred cycle should be preserved.
@@ -93,6 +96,7 @@ This document records decisions made during early design discussion.
 - The source catalog's asymmetric class unlocks are intentional and should be preserved unless a later explicit design decision changes them.
 - Combat uses all available warriors from each side, not 1v1.
 - All living warriors in the battle actively participate; they build initiative and can act while not defeated.
+- [Barehand training](barehand-training.md) uses current HP, base stats and permanent upgrades. Ignore weapon, armour and enchanted item bonuses automatically. Gear stays assigned and applies in PvP.
 - Wounded warriors can attack, defend and train at current HP. Damage persists after PvP and training. At 0 HP warriors cannot participate until revived. The [automatic recovery reset](daily-loop-and-recovery.md) restores every warrior to full HP, including those at 0 HP.
 - Each combat action targets a random living enemy for the MVP.
 - Battles end on elimination or at the [action limit](combats/defeat-and-draw-hard-stop.md). V2 uses the [scaled 300-action ceiling](combats/scaled-limit.md) and preserves asymmetric unlocks. For V1, multiply the level-based duel limit by the average starting count of living warriors per side, with a minimum multiplier of one.

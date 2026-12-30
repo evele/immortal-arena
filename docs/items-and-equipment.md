@@ -25,6 +25,8 @@ Agreed equipment rules for the off-chain experiment, outside MVP 0
 3. Add flat item bonuses after rounding personal stat growth. Preserve the underlying stats. Use no durability. Apply the [trial weakness rule](equipment-trade.md) to matching damage types. Defer weaknesses and resale in the [opening comparison](first-item.md).
 4. Compare keeping a veteran against replacing it at the same lord level and gold budget. Record gear that the recruit cannot yet use, PvP outcomes and survivor XP. Include the level 15 to 16 transition to separate eligibility from affordability.
 
+[Barehand training](barehand-training.md) uses current HP, base stats and permanent upgrades. Ignore weapon, armour and enchanted item bonuses automatically. Gear stays assigned and applies in PvP.
+
 See the [equipment study](equipment-study.md) for the paired replacement duels, purchase policies and both training modes.
 
 ## Later balance check
@@ -33,7 +35,6 @@ Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First 
 
 ## Open Equipment Questions
 
-- Should training include equipment bonuses or remain barehanded?
 - Are items ever NFTs, or always off-chain equipment?
 - How much of the armour bonus should a matching weapon bypass? The current trial uses 25%.
 

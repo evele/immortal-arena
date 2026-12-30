@@ -1,3 +1,4 @@
+import { useTrainingEquipment } from "./warrior-progression.ts";
 import { run, type World } from "./study-recovery-stages.ts";
 import { readMarket } from "./equipment.ts";
 import { plans } from "./simulate-season.ts";
@@ -60,7 +61,7 @@ if (process.argv[2] === "--worker") {
   const care = logins ? profiles[Number(process.argv[3])]!.care : undefined;
   const reference = "reference" in setting ? setting.reference : rate ?? 4;
   const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
-  const { rows, startingGold } = run({ stage: rate ? "E" : "D", armed: true, batch: 0, rotation: 0, seed }, market, activity, rate ?? 4, care, percent, adaptive, cap, reference);
+  const { rows, startingGold } = run({ stage: rate ? "E" : "D", armed: useTrainingEquipment(process.argv), batch: 0, rotation: 0, seed }, market, activity, rate ?? 4, care, percent, adaptive, cap, reference);
   console.log(JSON.stringify({ seed, startingGold, activity: activity ?? "firstHour", hpPerGold: rate, care, trainingGoldPercent: percent,
     adaptiveTrainer: adaptive, revivalCapPercent: cap ?? null, capReferenceHpPerGold: cap === undefined ? null : reference,
     champions: rows.filter(r => r.rank === 1).map(({id,plan,xp}) => ({id,plan,xp})),

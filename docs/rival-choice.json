@@ -1,0 +1,252 @@
+{
+  "seasons": 30,
+  "summary": [
+    {
+      "profile": "neutral",
+      "entries": 2400,
+      "attacks": 4283948,
+      "winPct": 43.36,
+      "xpPerAttack": 468.51,
+      "lowerPct": 10.17,
+      "higherPct": 15.33,
+      "repeatPct": 85.61,
+      "level": 55.17,
+      "rank": 221.74,
+      "top10": 17,
+      "titles": 0,
+      "seasonsAheadOfNeutral": 0
+    },
+    {
+      "profile": "lower",
+      "entries": 2400,
+      "attacks": 4382840,
+      "winPct": 49.26,
+      "xpPerAttack": 484.62,
+      "lowerPct": 82.46,
+      "higherPct": 6,
+      "repeatPct": 85.97,
+      "level": 55.94,
+      "rank": 203.19,
+      "top10": 64,
+      "titles": 7,
+      "seasonsAheadOfNeutral": 27
+    },
+    {
+      "profile": "higher",
+      "entries": 2400,
+      "attacks": 4107675,
+      "winPct": 39.73,
+      "xpPerAttack": 463.42,
+      "lowerPct": 2.39,
+      "higherPct": 91.15,
+      "repeatPct": 85.12,
+      "level": 53.99,
+      "rank": 239.78,
+      "top10": 13,
+      "titles": 0,
+      "seasonsAheadOfNeutral": 5
+    },
+    {
+      "profile": "repeat",
+      "entries": 2400,
+      "attacks": 4437736,
+      "winPct": 47.81,
+      "xpPerAttack": 521.95,
+      "lowerPct": 28.56,
+      "higherPct": 14.47,
+      "repeatPct": 87.88,
+      "level": 57.99,
+      "rank": 176.96,
+      "top10": 91,
+      "titles": 13,
+      "seasonsAheadOfNeutral": 30
+    },
+    {
+      "profile": "strategic",
+      "entries": 2400,
+      "attacks": 4483435,
+      "winPct": 53.32,
+      "xpPerAttack": 551.96,
+      "lowerPct": 43.55,
+      "higherPct": 19.94,
+      "repeatPct": 87.69,
+      "level": 59.84,
+      "rank": 160.81,
+      "top10": 115,
+      "titles": 10,
+      "seasonsAheadOfNeutral": 30
+    }
+  ],
+  "byPlan": [
+    {
+      "plan": "army",
+      "meanRank": [
+        294.04,
+        288.33,
+        302.51,
+        237.03,
+        252.74
+      ]
+    },
+    {
+      "plan": "army-attacks",
+      "meanRank": [
+        303.63,
+        304.99,
+        305.26,
+        283.79,
+        267.01
+      ]
+    },
+    {
+      "plan": "army-salary",
+      "meanRank": [
+        255.23,
+        259.21,
+        271.36,
+        220.84,
+        191.59
+      ]
+    },
+    {
+      "plan": "army-training",
+      "meanRank": [
+        260.93,
+        252.62,
+        255.18,
+        204.94,
+        192.13
+      ]
+    },
+    {
+      "plan": "attacks",
+      "meanRank": [
+        277.98,
+        242.79,
+        296.82,
+        223.21,
+        220.99
+      ]
+    },
+    {
+      "plan": "attacks-army",
+      "meanRank": [
+        306.12,
+        298.6,
+        316.8,
+        285.75,
+        262.91
+      ]
+    },
+    {
+      "plan": "attacks-salary",
+      "meanRank": [
+        253.43,
+        235.05,
+        287.38,
+        248.99,
+        186.82
+      ]
+    },
+    {
+      "plan": "attacks-training",
+      "meanRank": [
+        265.93,
+        238.02,
+        256.71,
+        233.28,
+        210.15
+      ]
+    },
+    {
+      "plan": "balanced",
+      "meanRank": [
+        227.11,
+        203.85,
+        248.1,
+        175.3,
+        153.91
+      ]
+    },
+    {
+      "plan": "salary",
+      "meanRank": [
+        125.42,
+        121.23,
+        160.05,
+        81.17,
+        84.01
+      ]
+    },
+    {
+      "plan": "salary-army",
+      "meanRank": [
+        162.65,
+        136.57,
+        180.01,
+        119.63,
+        116.56
+      ]
+    },
+    {
+      "plan": "salary-attacks",
+      "meanRank": [
+        169.75,
+        155.17,
+        203.42,
+        153,
+        114.27
+      ]
+    },
+    {
+      "plan": "salary-training",
+      "meanRank": [
+        143.22,
+        113.23,
+        162.65,
+        87.77,
+        77.72
+      ]
+    },
+    {
+      "plan": "training",
+      "meanRank": [
+        176.92,
+        151.2,
+        210.53,
+        106.34,
+        102.44
+      ]
+    },
+    {
+      "plan": "training-army",
+      "meanRank": [
+        175.32,
+        151.41,
+        186.92,
+        101.83,
+        92.33
+      ]
+    },
+    {
+      "plan": "training-attacks",
+      "meanRank": [
+        188.8,
+        157.81,
+        209.46,
+        152.88,
+        138.57
+      ]
+    },
+    {
+      "plan": "training-salary",
+      "meanRank": [
+        166.93,
+        142.15,
+        198.22,
+        97.56,
+        90.38
+      ]
+    }
+  ]
+}

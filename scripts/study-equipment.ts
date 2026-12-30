@@ -1,3 +1,4 @@
+import { useTrainingEquipment } from "./warrior-progression.ts";
 import { readMarket } from "./equipment.ts";
 import { season } from "./simulate-season.ts";
 
@@ -12,7 +13,7 @@ const revised = !process.argv.includes("--legacy");
 const permute = process.argv.includes("--permutations");
 if (permute && (seed < 1001 || seed > 1006)) throw new Error("Permutation seeds range from 1001 to 1006");
 const expanded = permute || process.argv.includes("--expanded");
-const armed = process.argv.includes("--armed");
+const armed = useTrainingEquipment(process.argv);
 for (let rotation = 0; rotation < 3; rotation++) {
   const results = season(batch, seed, 10, false, false, { focus: true, stat: "balanced" }, 50, { market, armed, rotation, fillFirst, revised, expanded, permute });
   const rows = results.map(l => {

@@ -4,6 +4,12 @@ import { trainerStats } from "./analyze-training.ts";
 import { threshold } from "./simulate-population.ts";
 
 const attributes: (keyof StatLine)[] = ["hp", "damage", "defense", "accuracy", "agility", "speed"];
+// Equipped training is available only as a historical simulation control.
+export function useTrainingEquipment(args: readonly string[]) {
+  if (args.includes("--armed") && args.includes("--barehand")) throw new Error("Conflicting training modes");
+  return args.includes("--armed");
+}
+
 export const rotations = {
   balanced: attributes,
   damageSpeed: ["damage", "speed"],

@@ -1,12 +1,13 @@
-import { STARTING_GOLD } from "../src/economy.ts";
+import { cost, observe, type targeting } from "./rival-choice.ts";
+import { STARTING_GOLD, SEASON_DAYS, RESET_HOURS, replenish } from "../src/economy.ts";
 import { inventory, outfit, policies, veteran, type Market } from "./equipment.ts";
 import { recruit, shareVictory, train, trainedStats, trainingPayout, type Trial } from "./warrior-progression.ts";
-import { createWarriorFromTemplate, getStrongestUnlockedTemplateForRace, getWarriorTemplateById } from "../src/combat/catalog.ts";
+import { createWarriorFromTemplate, getWarriorTemplatesForRace, getStrongestUnlockedTemplateForRace, getWarriorTemplateById } from "../src/combat/catalog.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { SeededRng } from "../src/combat/random.ts";
-import type { Race, StatLine } from "../src/combat/types.ts";
-import { arrivals, threshold } from "./simulate-population.ts";
-import { Infirmary, ledger, loginTimes, sessionStart, type Recovery } from "./season-recovery.ts";
+import type { Race, StatLine, WarriorTemplate } from "../src/combat/types.ts";
+import { arrivals, threshold, curveThreshold, DEFAULT_LORD_CURVE, type WinCurve, type Population } from "./simulate-population.ts";
+import { Infirmary, ledger, loginTimes, resetVisits, sessionStart, type Recovery } from "./season-recovery.ts";
 
 // Repeating investment priorities: attack, salary, warrior slot, training.
 export const plans = {
@@ -26,7 +27,7 @@ for (const [main, cycle] of Object.entries(plans)) {
     if (secondary !== main) expandedPlans[main + "-" + secondary] = cycle[0] + code + cycle.slice(2);
   }
 }
-const races: Race[] = ["Human", "Orc", "Elf", "Dwarf", "Goblin"];
+export const races: Race[] = ["Human", "Orc", "Elf", "Dwarf", "Goblin"];
 const berserker = getWarriorTemplateById("dwarf-berserker");
 
 export function assignment(id: number, seed: number, expanded = false) {
@@ -59,33 +60,26 @@ function createLord(id: number, start: number, seed: number, expanded: boolean, 
   const order = plan === "balanced" && orderBatch !== undefined ? balancedOrder(id, seed, orderBatch, race) : undefined;
   return { id, start, plan, race, order, units: [recruit(starter)],
     level: 1, xp: 0, gold: STARTING_GOLD - starter.cost, salary: 0, attacks: 5, training: 0, slots: 1,
-    bank: 0, points: 0, attackCredit: 0, choices: 0, spent: 0, lost: 0, wins: 0, draws: 0,
+    bank: 0, points: 0, choices: 0, spent: 0, lost: 0, wins: 0, draws: 0,
     unlock: 0, bought: 0, level30: 0, level7: 0, uphill: 0 };
 }
 type Lord = ReturnType<typeof createLord>;
 
 export function multiplier(gap: number) {
-  return gap < -5 ? 0.5 + (gap + 5) * 0.05 : 1 + gap * 0.1;
+  return Math.max(0.5, 1 + gap * 0.1);
 }
 
-export function invest(l: Pick<Lord, "plan" | "points" | "choices" | "attacks" | "salary" | "training" | "slots" | "attackCredit"> & { order?: string | undefined; units: readonly unknown[] }, trial?: Trial) {
+export function invest(l: Pick<Lord, "plan" | "points" | "choices" | "attacks" | "salary" | "training" | "slots"> & { order?: string | undefined; units: readonly unknown[] }, trial?: Trial) {
   const plan = trial?.skipBalancedTraining && l.plan === "balanced"
     ? plans.balanced.replaceAll("T", "S") : l.order ?? expandedPlans[l.plan]!;
   while (l.points > 0) {
     const choice = plan[l.choices % plan.length];
     l.choices++;
     l.points--;
-    // Rotate by points allocated. Only attack points can fund the second half of a costly attack.
-    if (choice === "A") {
-      const cost = l.attacks >= 25 ? 2 : 1;
-      if (++l.attackCredit === cost) {
-        l.attacks++;
-        l.attackCredit = 0;
-      }
-    }
+    if (choice === "A") l.attacks++;
     if (choice === "S") l.salary++;
     if (choice === "W") l.slots++;
-    // Store extra daily sessions, not points. Only warriors already owned count.
+    // Store extra sessions per reset, not points. Only warriors already owned count.
     if (choice === "T") l.training += l.units.length;
   }
 }
@@ -94,7 +88,19 @@ export function dailyTraining(l: Pick<Lord, "training">) {
   return 5 + l.training;
 }
 
-function buy(l: Lord, day: number, slotsFirst: boolean, keep?: ReturnType<typeof recruit>) {
+// Compare class positions within each race because unlock levels differ.
+const tiers = new Map(races.flatMap(race =>
+  getWarriorTemplatesForRace(race).map((t, i) => [t.id, i] as const)));
+const offers = new Map<number, WarriorTemplate[]>();
+
+export function randomRecruit(rng: SeededRng, level: number, gold: number, previousId?: string) {
+  if (!offers.has(level)) offers.set(level, races.map(r => getStrongestUnlockedTemplateForRace(r, level)));
+  const previous = previousId === undefined ? -1 : tiers.get(previousId)!;
+  const choices = offers.get(level)!.filter(t => t.cost <= gold && tiers.get(t.id)! > previous);
+  return choices.length ? choices[rng.nextInt(0, choices.length - 1)] : undefined;
+}
+
+function buy(l: Lord, day: number, slotsFirst: boolean, keep?: ReturnType<typeof recruit>, shopping?: SeededRng) {
   if (l.unlock && !l.bought) {
     if (l.gold < berserker.cost) return;
     l.gold -= berserker.cost;
@@ -106,12 +112,21 @@ function buy(l: Lord, day: number, slotsFirst: boolean, keep?: ReturnType<typeof
     l.units.push(recruit(berserker));
   }
   const initialCount = l.units.length;
-  for (let offset = 0; offset < l.slots; offset++) {
-    const i = slotsFirst ? (initialCount + offset) % l.slots : offset;
+  const order = Array.from({ length: l.slots }, (_, i) => slotsFirst ? (initialCount + i) % l.slots : i);
+  if (shopping) {
+    // Leave vacant slots in insertion order, including when they come first.
+    const start = slotsFirst ? l.slots - initialCount : 0;
+    for (let i = start + initialCount - 1; i > start; i--) {
+      const j = shopping.nextInt(start, i);
+      [order[i], order[j]] = [order[j]!, order[i]!];
+    }
+  }
+  for (const i of order) {
     const old = l.units[i];
     if ((keep && old === keep) || old?.template.id === berserker.id) continue;
-    const race = old?.template.race ?? races[(l.race + i) % 5]!;
-    const next = getStrongestUnlockedTemplateForRace(race, l.level);
+    const next = shopping ? randomRecruit(shopping, l.level, l.gold, old?.template.id)
+      : getStrongestUnlockedTemplateForRace(old?.template.race ?? races[(l.race + i) % 5]!, l.level);
+    if (!next) continue;
     if (!old && i > l.units.length) continue;
     if (next.cost > l.gold || old?.template.id === next.id) continue;
     l.gold -= next.cost;
@@ -138,23 +153,30 @@ export function battleGold(xp: number, percent = 50) {
   return Math.floor(xp * percent / 100);
 }
 
-export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }, recovery?: Recovery) {
+export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | WinCurve = DEFAULT_LORD_CURVE, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; randomShopping?: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }, recovery?: Recovery, population: Population = 100, choices?: ReturnType<typeof targeting>[]) {
   if (recovery && !trial) throw new Error("Timed recovery requires warrior progression");
   if (trial?.revivalCapPercent !== undefined && !recovery) throw new Error("Revival cap requires a healing tariff");
   const rng = new SeededRng(seed);
-  const roster = arrivals(batch).map((day, i) => createLord(i, day, seed, gear?.expanded ?? false, gear?.permute ? batch : undefined));
+  const levelCost = typeof winsRequired === "string" ? curveThreshold(winsRequired)
+    : (level: number) => 300 + (threshold(level) - 300) * winsRequired / 10;
+  const roster = arrivals(batch, population).map((day, i) => createLord(i, day, seed, gear?.expanded ?? false, gear?.permute ? batch : undefined));
   const kept: Array<ReturnType<typeof recruit> | undefined> = [];
   const bags = gear && roster.map(l => inventory(policies[(l.id + gear.rotation) % policies.length]!));
+  // Simulation only. Purchases never draw from combat or other lords' streams.
+  // Preserve the original streams and keep the extra cohort clear of adjacent study seeds.
+  const shopping = gear?.randomShopping ? roster.map(l =>
+    new SeededRng(400000 + 100 * seed + l.id + Math.floor(l.id / 100) * 1000000)) : undefined;
   function shop(l: Lord, day: number) {
     const bag = bags?.[l.id];
     if (!gear || !bag) return buy(l, day, slotsFirst, kept[l.id]);
     const before = [...l.units];
+    const draw = shopping?.[l.id];
     // In the matched comparison fund vacant slots before allocating upgrade budgets.
     if (gear.fillFirst && !(l.unlock && !l.bought)) {
       while (l.units.length < l.slots) {
-        const race = races[(l.race + l.units.length) % races.length]!;
-        const next = getStrongestUnlockedTemplateForRace(race, l.level);
-        if (l.gold < next.cost) {
+        const next = draw ? randomRecruit(draw, l.level, l.gold)
+          : getStrongestUnlockedTemplateForRace(races[(l.race + l.units.length) % races.length]!, l.level);
+        if (!next || l.gold < next.cost) {
           l.gold -= outfit(gear.market, bag, l.units, 0, gear.revised);
           return;
         }
@@ -165,7 +187,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     const reserve = l.unlock && !l.bought ? 0 : Math.floor(l.gold *
       (bag.policy === "recruits" ? 0 : bag.policy === "mixed" ? 0.4 : 0.75));
     l.gold -= reserve;
-    buy(l, day, slotsFirst, veteran(l.units, bag.policy));
+    buy(l, day, slotsFirst, veteran(l.units, bag.policy), draw);
     l.gold += reserve;
     for (const unit of before) {
       if (!l.units.includes(unit)) {
@@ -258,10 +280,11 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     }
     return result;
   }
-  for (let day = 1; day <= 90; day++) {
-    const active = roster.filter(l => l.start <= day);
+  const period = (recovery?.resetHours ?? RESET_HOURS) * 60;
+  function runWindow(day: number, active: Lord[], from: number, dailyVisits?: Map<number, number[]>) {
+    const until = from + period;
     for (const l of active) {
-      if (day > l.start) {
+      if (day > l.start || from > 0) {
         const salary = 50 + l.salary * 50;
         l.gold += salary;
         economy[l.id]!.salaryGold += salary;
@@ -270,10 +293,19 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
       if (clinic) teams[l.id] = army(l, trial, gear?.revised);
       else trainDaily(l, day);
       // Restore the five base attacks for each missed day, at most five extra per reset.
-      const extra = catchUp && day - l.start < l.start - 1 ? 5 : 0;
-      const available = l.bank + l.attacks + extra;
-      l.lost += Math.max(0, available - 4 * l.attacks);
-      l.bank = Math.min(4 * l.attacks, available);
+      const extra = catchUp && from === 0 && day - l.start < l.start - 1 ? 5 : 0;
+      const log = logs[l.id]!;
+      log.issued += l.attacks + extra;
+      const attacks = replenish(l.bank, l.attacks, extra);
+      l.lost += attacks.expired;
+      l.bank = attacks.bank;
+      if (clinic) {
+        const allowance = dailyTraining(l);
+        const training = replenish(log.trainingBank, allowance);
+        log.trainingIssued += allowance;
+        log.trainingBank = training.bank;
+        log.missedTraining += training.expired;
+      }
     }
     for (let i = active.length - 1; i > 0; i--) {
       const j = rng.nextInt(0, i);
@@ -282,14 +314,16 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     // Assign times in stable ID order for paired trials, independent of previous battles.
     const scheduled = recovery?.fixedSchedule ? [...active].sort((a,b) => a.id - b.id) : active;
     const events = scheduled.flatMap(l => {
-      const allowance = dailyTraining(l);
-      const state = { used: new Set<number>(), pending: allowance, blocked: -1,
+      const allowance = logs[l.id]!.trainingBank;
+      const state = { used: new Set<number>(), blocked: -1,
         bank: l.bank, spent: l.spent, trained: totals[l.id]!.sessions, allowance };
       // Draw both gaps even for the one-visit control to match daily jitter.
-      const starts = visits ? loginTimes(gaps, habits[l.id]!, 3).slice(0, visits)
-        : [clinic ? sessionStart(clock, recovery?.activity) : 0];
+      const starts = dailyVisits ? resetVisits(dailyVisits.get(l.id)!, from, until)
+        : visits ? loginTimes(gaps, habits[l.id]!, 3).slice(0, visits)
+        : [from + (clinic ? sessionStart(clock, recovery?.activity) % period : 0)];
+      if (!starts.length) logs[l.id]!.emptyWindows++;
       return starts.flatMap((start, visit) => {
-        const end = starts[visit + 1] ?? 1440;
+        const end = starts[visit + 1] ?? until;
         const length = clinic ? Math.min(l.bank, Math.ceil((end - start) / 5)) : 1;
         if (clinic && !visits) logs[l.id]!.afterReset += l.bank - length;
         return Array.from({ length }, (_, i) => ({ l, state, time: start + 5 * i, first: i === 0,
@@ -299,32 +333,38 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     if (clinic) events.sort((a,b) => a.time - b.time);
     for (const { l, state, time, first, visit, last } of events) {
       const { used } = state;
-      if (state.blocked === visit || (!l.bank && (!first || !state.pending))) continue;
+      const log = logs[l.id]!;
+      if (state.blocked === visit || (!l.bank && (!first || !log.trainingBank))) continue;
       clinic?.advance(day * 1440 + time);
       if (clinic && first) {
-        const log = logs[l.id]!;
         log.logins[visit]!++;
-        if (state.pending) {
-          const missed = trainDaily(l, day, state.pending, last);
-          if (visit) log.retryTraining += state.pending - missed;
-          state.pending = missed;
-          if (last) log.missedTraining += missed;
+        if (log.trainingBank) {
+          const missed = trainDaily(l, day, log.trainingBank, last);
+          if (visit) log.retryTraining += log.trainingBank - missed;
+          log.trainingBank = missed;
         }
         if (!l.bank) continue;
       }
       let attempts = clinic ? 1 : l.bank;
       while (attempts-- > 0) {
         let best = Infinity;
+        const choice = choices?.[l.id];
         const pool: Lord[] = [];
         for (const rival of active) {
           const gap = rival.level - l.level;
-          if (rival === l || gap < -10 || gap > 15 || used.has(rival.id) || !living(rival)) continue;
-          const distance = Math.abs(gap);
+          if (rival === l || gap < -10 || gap > 15 || used.has(rival.id)) continue;
+          const distance = choice ? cost(choice.profile, gap, choice.notes[rival.id], teams[l.id]!.warriors, best) : Math.abs(gap);
+          // More distant candidates cannot replace the current pool.
+          if (distance > best || !living(rival)) continue;
           if (distance < best) { best = distance; pool.length = 0; }
           if (distance === best) pool.push(rival);
         }
         if (!pool.length) {
-          logs[l.id]!.noTarget++;
+          log.noTarget++;
+          const inRange = active.filter(r => r !== l && r.level - l.level >= -10 && r.level - l.level <= 15);
+          if (!inRange.length) log.outOfRange++;
+          else if (inRange.every(r => used.has(r.id))) log.repeatsOnly++;
+          else log.fallenTargets++;
           if (visits) state.blocked = visit;
           break;
         }
@@ -352,6 +392,12 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
         const winners: string[] | undefined = trial ? [] : undefined;
         const team = teams[l.id]!;
         const outcome = fight(l, rival, winners);
+        if (choice) {
+          if (gap > 0) choice.higher++;
+          if (gap < 0) choice.lower++;
+          if (choice.notes[rival.id]) choice.known++;
+          choice.notes[rival.id] = observe(outcome, teams[rival.id]!.warriors);
+        }
         const versus = records[l.id]!.opponents[rival.plan]!;
         const defense = records[rival.id]!.defense;
         if (outcome === "defender_win") {
@@ -372,12 +418,16 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
           total.pvpXP += reward;
           teams[l.id] = army(l, trial, gear?.revised);
         }
+        const neutral = (outcome === "draw" ? 15 : 30) * l.level;
+        log.penalty += Math.max(0, neutral - reward);
+        log.bonus += Math.max(0, reward - neutral);
+        if (gap < 0) log.lowerRewards++;
         l.xp += reward;
         const gold = battleGold(reward, goldPercent);
         l.gold += gold;
         economy[l.id]!.battleGold += gold;
         // Keep the first 300 XP fixed in every curve.
-        if (l.xp >= 300 + (threshold(l.level) - 300) * winsRequired / 10) {
+        if (l.xp >= levelCost(l.level)) {
           l.level++;
           if (l.level === berserker.unlockLordLevel) l.unlock = day;
           l.points++;
@@ -394,12 +444,27 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
     }
     if (visits) for (const { l, first, visit, state } of events) {
       if (!first || visit) continue;
+      const log = logs[l.id]!;
       const attacks = l.spent - state.spent;
       if (attacks !== state.used.size || attacks + l.bank !== state.bank || l.bank < 0 ||
-          totals[l.id]!.sessions - state.trained + state.pending !== state.allowance)
-        throw new Error(`Invalid daily actions for lord ${l.id} on day ${day}`);
+          totals[l.id]!.sessions - state.trained + log.trainingBank !== state.allowance)
+        throw new Error(`Invalid reset actions for lord ${l.id} on day ${day}`);
+    }
+  }
+  for (let day = 1; day <= SEASON_DAYS; day++) {
+    const active = roster.filter(l => l.start <= day);
+    if (period === 720 && visits) {
+      // Draw once per day in stable ID order, then split the same visits across resets.
+      const times = new Map(active.map(l => [l.id, loginTimes(gaps, habits[l.id]!, 3).slice(0, visits)]));
+      runWindow(day, [...active], 0, times);
+      runWindow(day, [...active], 720, times);
+    } else {
+      for (let from = 0; from < 1440; from += period) runWindow(day, [...active], from);
     }
     for (const l of active) {
+      const log = logs[l.id]!;
+      if (clinic && log.trainingIssued !== totals[l.id]!.sessions + log.trainingBank + log.missedTraining)
+        throw new Error("Inconsistent training balance");
       if (day === 30) records[l.id]!.xp30 = l.xp;
       if (day === 60) records[l.id]!.xp60 = l.xp;
       if (day - l.start === 3) economy[l.id]!.day4 = l.gold;
@@ -418,11 +483,11 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired = 10, slots
 if (import.meta.main) {
   const args = process.argv.slice(2).filter(a => !a.startsWith("--"));
   const runs = Number(args[0] ?? 1);
-  const wins = Number(args[1] ?? 10);
+  const wins = args[1] === undefined ? DEFAULT_LORD_CURVE : Number(args[1]);
   const start = Number(args[2] ?? 1001);
   const catchUp = process.argv.includes("--catch-up");
   const slotsFirst = process.argv.includes("--slots-first");
-  if (![runs, wins, start].every(n => Number.isSafeInteger(n) && n > 0)) {
+  if (![runs, start, ...(typeof wins === "number" ? [wins] : [])].every(n => Number.isSafeInteger(n) && n > 0)) {
     throw new Error("Expected positive integers: runs, wins per level, starting seed");
   }
   for (const batch of [0, 10, 5] as const) {

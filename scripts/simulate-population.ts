@@ -1,3 +1,4 @@
+import { replenish, RESET_HOURS } from "../src/economy.ts";
 import { createWarriorFromTemplate, getStrongestUnlockedTemplateForRace } from "../src/combat/catalog.ts";
 import { simulateBattle } from "../src/combat/engine.ts";
 import { buildV2Model } from "../src/combat/models.ts";
@@ -7,18 +8,56 @@ import type { Race } from "../src/combat/types.ts";
 const races: Race[] = ["Human", "Orc", "Elf", "Dwarf", "Goblin"];
 const model = buildV2Model();
 const days = 30;
-const daily = 5;
+const perReset = 5;
 type Policy = "random" | "nearest" | "fallback";
 type Lord = { id: number; race: Race; start: number; level: number; xp: number; bank: number; spent: number; level2: number; uphill?: number; substitutes?: number };
 
-export function arrivals(batch: 0 | 5 | 10) {
-  return Array.from({ length: 100 }, (_, i) => batch && i >= 50 ? 2 + Math.floor((i - 50) / batch) : 1);
+export type Population = 100 | 200 | 400;
+
+export function arrivals(batch: 0 | 5 | 10, population: Population = 100) {
+  // Replicate the original schedule in blocks so existing IDs keep their start day.
+  return Array.from({ length: population }, (_, id) => {
+    const i = id % 100;
+    return batch && i >= 50 ? 2 + Math.floor((i - 50) / batch) : 1;
+  });
 }
 
 // Experimental progression only. Thresholds and rewards both grow with lord level.
 export function threshold(level: number) {
   return 300 * level * (level + 1) / 2;
 }
+
+function quadraticWins(at50: number) {
+  return (level: number) => Math.round(10 + (at50 - 10) * ((level - 1) / 49) ** 2);
+}
+
+// Anchor the experimental curves at levels 1 and 50. Round wins before summing XP.
+export const winCurves = {
+  logarithmic: (level: number) => Math.round(10 + 10 * Math.log(level) / Math.log(50)),
+  log15: (level: number) => Math.round(10 + 5 * Math.log(level) / Math.log(50)),
+  linear: (level: number) => Math.round(10 + 10 * (level - 1) / 49),
+  quadratic: quadraticWins(20),
+  quadratic12: quadraticWins(12),
+  quadratic14: quadraticWins(14),
+  quadratic16: quadraticWins(16),
+  quadratic18: quadraticWins(18),
+};
+export type WinCurve = keyof typeof winCurves;
+export const DEFAULT_LORD_CURVE = "quadratic" satisfies WinCurve;
+
+export function curveThreshold(curve: WinCurve) {
+  if (!Object.hasOwn(winCurves, curve)) throw new Error("Unknown win curve");
+  const costs = [0];
+  return (level: number) => {
+    for (let n = costs.length; n <= level; n++)
+      costs.push(costs[n - 1]! + 30 * n * winCurves[curve](n));
+    return costs[level]!;
+  };
+}
+
+export const lordThreshold = curveThreshold(DEFAULT_LORD_CURVE);
+export const logarithmicWins = winCurves.logarithmic;
+export const logarithmicThreshold = curveThreshold("logarithmic");
 
 function side(lord: Lord) {
   const id = String(lord.id);
@@ -34,9 +73,9 @@ export function targetPool(attacker: Lord, active: Lord[], used: Set<number>, po
 }
 
 // Experimental PvP substitute, separate from warrior training. Replaces at most one
-// paid attack per day until level 4 when only higher-level rivals remain.
-export function needsSubstitute(level: number, pool: Lord[], usedToday: boolean) {
-  return !usedToday && level < 4 && pool.every(l => l.level > level);
+// paid attack per reset until level 4 when only higher-level rivals remain.
+export function needsSubstitute(level: number, pool: Lord[], usedThisReset: boolean) {
+  return !usedThisReset && level < 4 && pool.every(l => l.level > level);
 }
 
 export function simulate(starts: number[], policy: Policy, seed: number, maxAbove = 15) {
@@ -45,7 +84,10 @@ export function simulate(starts: number[], policy: Policy, seed: number, maxAbov
     id, start, race: races[id % races.length]!, level: 1, xp: 0, bank: 0, spent: 0, level2: 0,
   }));
   const snapshots: Lord[] = [];
-  for (let day = 1; day < Math.max(...starts) + days; day++) {
+  const resetsPerDay = 24 / RESET_HOURS;
+  const cycles = (Math.max(...starts) + days - 1) * resetsPerDay;
+  for (let cycle = 1; cycle <= cycles; cycle++) {
+    const day = Math.ceil(cycle / resetsPerDay);
     const active = roster.filter(l => l.start <= day);
     for (let i = active.length - 1; i > 0; i--) {
       const j = rng.nextInt(0, i);
@@ -53,7 +95,7 @@ export function simulate(starts: number[], policy: Policy, seed: number, maxAbov
     }
     for (const lord of active) {
       const age = day - lord.start + 1;
-      lord.bank = Math.min(4 * daily, lord.bank + daily);
+      lord.bank = replenish(lord.bank, perReset).bank;
       const used = new Set<number>();
       let usedSubstitute = false;
       while (lord.bank > 0) {
@@ -75,13 +117,13 @@ export function simulate(starts: number[], policy: Policy, seed: number, maxAbov
           attacker: side(lord), defender: side(target), modelCode: model.code, seed: rng.nextInt(1, 0xffffffff),
         }, model);
         lord.xp += lord.level * (outcome === "attacker_win" ? 30 : outcome === "draw" ? 15 : 0);
-        if (lord.xp >= threshold(lord.level)) {
+        if (lord.xp >= lordThreshold(lord.level)) {
           lord.level++;
           if (lord.level === 2) lord.level2 = age;
         }
       }
       // Older lords continue playing while later cohorts finish their own 30 days.
-      if (age === days) snapshots.push({ ...lord });
+      if (age === days && cycle % resetsPerDay === 0) snapshots.push({ ...lord });
     }
   }
   return snapshots;

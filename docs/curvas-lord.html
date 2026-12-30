@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immortal Arena · Progresión del lord</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#12191c;color:#f5f1e7;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:clamp(14px,4vw,42px)}
+header{color:#dfbd83;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h1{font:normal clamp(30px,5vw,46px)/1.2 Georgia,serif;margin:10px 0}
+p,th{color:#bcc9c8}p{margin:10px 0 24px}
+nav,label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{color:inherit;background:#253236;border:1px solid #425054;border-radius:6px;font:inherit;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#f0ce94;color:#12191c;border-color:#f0ce94}
+svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+label{gap:16px}input{flex:1;min-width:80px;accent-color:#e3bd7d}
+output{min-width:80px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid #344145}
+th{font-size:13px;font-weight:500}th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td.selected{background:#233135}
+small{display:block;color:#abbdbc}
+@media(max-width:600px){th,td{font-size:12px;padding:9px 3px}button{font-size:13px;padding:7px}p{font-size:14px}}
+</style>
+<main>
+<header>Immortal Arena · Balance</header>
+<h1>Progresión del lord</h1>
+<p>Compará las victorias contra rivales de tu nivel. Elegí un nivel en el gráfico o mové el control para ver las cinco curvas.</p>
+<nav aria-label="Medida del gráfico">
+<button aria-pressed="true">Victorias por nivel</button>
+<button aria-pressed="false">Victorias acumuladas</button>
+</nav>
+<svg role="img" aria-label="Victorias contra pares según el nivel del lord"></svg>
+<label><output id="readout" for="level"></output><input id="level" type="range" min="1" max="55" value="10" aria-label="Nivel del lord"></label>
+<table>
+<thead><tr><th>Curva</th><th id="step"></th><th id="total"></th><th id="xp"></th></tr></thead>
+<tbody></tbody>
+</table>
+<small>Las victorias acumuladas y la XP acumulada corresponden al inicio del nivel elegido. Cada victoria otorga 30 × nivel actual. El costo se redondea a victorias enteras antes de sumar la XP. Las curvas se calibran en los niveles 1 y 50 y siguen creciendo después.</small>
+</main>
+<script>
+const series = [
+  ['Logarítmica 10–15','#60ddc4',l=>10+5*Math.log(l)/Math.log(50)],
+  ['Lineal 10–20','#9ebeff',l=>10+10*(l-1)/49],
+  ['Cuadrática 10–20','#ffb75b',l=>10+10*((l-1)/49)**2],
+  ['Logarítmica 10–20','#e99bc7',l=>10+10*Math.log(l)/Math.log(50)],
+  ['Constante 10','#b4bfc1',()=>10]
+].map(([name,color,fn])=>{
+  let sum=0,xp=0
+  const data=Array.from({length:55},(_,i)=>{
+    const wins=Math.round(fn(i+1)), row=[wins,sum,xp]
+    sum+=wins
+    xp+=wins*30*(i+1)
+    return row
+  })
+  return {name,color,data}
+})
+const svg=document.querySelector('svg'), range=document.querySelector('input'), tabs=[...document.querySelectorAll('button')]
+let metric=0
+const x=l=>48+850*(l-1)/54
+function render(){
+  const level=Number(range.value), min=metric?0:8, max=metric?1000:24
+  const y=v=>322-(v-min)*292/(max-min)
+  const font=svg.clientWidth<600?23:15
+  svg.setAttribute('viewBox','0 0 930 372')
+  let plot=''
+  for(let v=min;v<=max;v+=metric?250:4){
+    plot+='<path d="M48 '+y(v)+'H898" stroke="#364549"/><text text-anchor="end" x="43" y="'+(y(v)+5)+'">'+v+'</text>'
+  }
+  for(const l of [1,10,20,30,40,50,55])plot+='<text x="'+x(l)+'" y="355" text-anchor="middle">'+l+'</text>'
+  plot+='<path d="M'+x(level)+' 22V322" stroke="#fff" stroke-opacity=".65" stroke-dasharray="3 5"/>'
+  let table=''
+  series.forEach(({name,color,data},i)=>{
+    const path=data.map((d,j)=>(j===0?'M':metric?'L':'H')+x(j+1)+(j===0||metric?' ':'V')+y(d[metric])).join('')
+    plot+='<path d="'+path+'" stroke="'+color+'" stroke-width="3" fill="none" '+(i>2?'stroke-dasharray="7 6"':'')+'/>'
+    const row=data[level-1]
+    plot+='<circle cx="'+x(level)+'" cy="'+y(row[metric])+'" r="5" fill="'+color+'"/>'
+    table+='<tr><td style="color:'+color+'">'+name+'</td>'+row.map((v,k)=>'<td class="'+(k===metric?'selected':'')+'">'+v.toLocaleString('es-AR')+'</td>').join('')+'</tr>'
+  })
+  svg.innerHTML='<g fill="#bfcdcd" font-size="'+font+'">'+plot+'</g>'
+  document.querySelector('tbody').innerHTML=table
+  document.querySelector('output').value='Nivel '+level
+  document.querySelector('#step').textContent='Victorias '+level+' → '+(level+1)
+  document.querySelector('#total').textContent='Victorias hasta '+level
+  document.querySelector('#xp').textContent='XP hasta '+level
+}
+tabs.forEach((button,i)=>button.onclick=()=>{
+  metric=i
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+  render()
+})
+function select(e){
+  const rect=svg.getBoundingClientRect()
+  range.value=String(Math.round(1+54*((e.clientX-rect.left)*930/rect.width-48)/850))
+  render()
+}
+svg.onpointerdown=select
+svg.onpointermove=e=>{if(e.buttons===1) select(e)}
+range.oninput=render
+window.onresize=render
+render()
+</script>
+</html>

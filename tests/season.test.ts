@@ -2,7 +2,8 @@ import { expect, test } from "bun:test";
 import { createWarriorFromTemplate, WARRIOR_CATALOG } from "../src/combat/catalog.ts";
 import { simulateBattle, simulateV2Outcome } from "../src/combat/engine.ts";
 import { buildV2Model } from "../src/combat/models.ts";
-import { balancedOrder, balancedOrders, assignment, battleGold, dailyTraining, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
+import { SeededRng } from "../src/combat/random.ts";
+import { randomRecruit, balancedOrder, balancedOrders, assignment, battleGold, dailyTraining, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
 import { recruit, trainedStats } from "../scripts/warrior-progression.ts";
 
 test("training locks in owned warriors at each investment, excluding empty slots and future recruits", () => {
@@ -29,7 +30,11 @@ test("seasonal bonus applies once after gear and does not accumulate on rebuild"
 });
 
 test("season multipliers use defender level minus attacker level", () => {
-  expect([-10,-5,-2,0,2,5,10,15].map(multiplier)).toEqual([0.25,0.5,0.8,1,1.2,1.5,2,2.5]);
+  for (let gap = -10; gap <= -5; gap++) expect(multiplier(gap)).toBe(0.5);
+  expect([-4,-2,0,2,5,10,15].map(multiplier)).toEqual([0.6,0.8,1,1.2,1.5,2,2.5]);
+  const xp = Math.round(30 * 40 * multiplier(-10));
+  expect(xp).toBe(600);
+  expect(battleGold(xp)).toBe(300);
 });
 
 test("every eight lord points follow the selected priority, including after 25 attacks", () => {
@@ -40,15 +45,14 @@ test("every eight lord points follow the selected priority, including after 25 a
   for (const plan of Object.keys(plans) as (keyof typeof plans)[]) {
     expect(plans[plan].length).toBe(8);
     for (const start of [5,24,25]) {
-      const lord = { plan, units: [1], attacks: start, attackCredit: 0, salary: 0, slots: 1, training: 0, choices: 0, points: 0 };
+      const lord = { plan, units: [1], attacks: start, salary: 0, slots: 1, training: 0, choices: 0, points: 0 };
       for (let cycles = 1; cycles <= 3; cycles++) {
         for (let i = 0; i < 8; i++) {
           lord.points++;
           invest(lord);
         }
-        const attackPoints = lord.attacks - start + Math.max(0, lord.attacks - 25) + lord.attackCredit;
+        const attackPoints = lord.attacks - start;
         expect([attackPoints,lord.salary,lord.slots-1,lord.training]).toEqual(expected[plan].map(n => n*cycles));
-        expect(lord.attackCredit).toBeLessThan(2);
         expect(lord.points).toBe(0);
       }
     }
@@ -119,10 +123,10 @@ test("mixed priorities allocate 4/2/1/1 in the named order even beyond 25 attack
   for (const [plan,cycle] of Object.entries(expandedPlans)) {
     if (!plan.includes("-")) continue;
     const [main,secondary] = plan.split("-");
-    const lord = {plan, units:[1], attacks:25, attackCredit:0, points:8, choices:0, salary:0, slots:1, training:0};
+    const lord = {plan, units:[1], attacks:25, points:8, choices:0, salary:0, slots:1, training:0};
     invest(lord);
     expect(cycle.length).toBe(8);
-    const values = { attacks:(lord.attacks-25)*2 + lord.attackCredit, salary:lord.salary, army:lord.slots-1, training:lord.training };
+    const values = { attacks:lord.attacks-25, salary:lord.salary, army:lord.slots-1, training:lord.training };
     for (const [name,points] of Object.entries(values)) expect(points).toBe(name === main ? 4 : name === secondary ? 2 : 1);
   }
 });
@@ -131,7 +135,7 @@ test("all 24 balanced cycles spend in order and repeat after four points", () =>
   expect(new Set(balancedOrders).size).toBe(24);
   for (const order of balancedOrders) {
     expect(order.split("").sort().join("")).toBe("ASTW");
-    const lord = {plan:"balanced",units:[1],order,attackCredit:0,attacks:5,slots:1,training:0,salary:0,points:0,choices:0};
+    const lord = {plan:"balanced",units:[1],order,attacks:5,slots:1,training:0,salary:0,points:0,choices:0};
     for (let i=1; i<=8; i++) {
       lord.points++;
       invest(lord);
@@ -160,5 +164,31 @@ test("each balanced order sees every race and arrival schedule with equal founde
   for (const order of balancedOrders) {
     expect(appearances.get(order)!.size).toBe(15);
     expect(founders.get(order)).toBe(10);
+  }
+});
+
+test("random shopping draws affordable race offers and only upgrades to a higher class", () => {
+  const starter = WARRIOR_CATALOG.find(t => t.race === "Goblin" && t.unlockLordLevel === 1)!;
+  const draw = (seed: number) => {
+    const rng = new SeededRng(seed);
+    return Array.from({ length: 50 }, () => randomRecruit(rng, 2, 930, starter.id)!.race);
+  };
+  expect(draw(17)).toEqual(draw(17));
+  expect(draw(17)).not.toEqual(draw(18));
+  expect(new Set(draw(17)).size).toBe(5);
+  const rng = new SeededRng(17);
+  expect(randomRecruit(rng, 1, 750, starter.id)).toBeUndefined();
+  expect(randomRecruit(rng, 2, 899)).toBeUndefined();
+  expect(randomRecruit(rng, 2, 900)!.cost).toBe(900);
+  const scout = WARRIOR_CATALOG.find(t => t.race === "Elf" && t.unlockLordLevel === 7)!;
+  expect(randomRecruit(rng, 8, 5000, scout.id)).toBeUndefined();
+});
+
+test("an attack point immediately raises the allowance by one at any tier", () => {
+  for (const attacks of [24, 25, 26, 50, 100]) {
+    const lord = { plan: "attacks", units: [1], attacks, salary: 0, slots: 1, training: 0, choices: 0, points: 1 };
+    invest(lord);
+    expect(lord.attacks).toBe(attacks + 1);
+    expect(lord.points).toBe(0);
   }
 });

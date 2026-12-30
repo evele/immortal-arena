@@ -2,7 +2,7 @@
 import type { season } from "./simulate-season.ts";
 
 type Result = ReturnType<typeof season>[number];
-type World = {batch: number; seed: number; wins: number; slotsFirst: boolean; catchUp: boolean; results: Result[]};
+type World = {batch: number; seed: number; wins: Parameters<typeof season>[2]; slotsFirst: boolean; catchUp: boolean; results: Result[]};
 const input = await Bun.stdin.text();
 const worlds: World[] = input.trim().split("\n").map(line => JSON.parse(line));
 

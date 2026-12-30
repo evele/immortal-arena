@@ -39,7 +39,8 @@ MVP 0 is a playable off-chain web prototype. Its job is to prove the core loop b
 - Lord profile: name, level, XP, gold, attacks remaining, warrior slots, battle record.
 - Market: starter warriors by race, cost, and visible stats.
 - Warriors: owned warriors, current HP, level, XP, wounds, stats.
-- Arena: list of attackable lords and their visible roster summary.
+- Arena: list attackable lords by name and lord level. Keep enemy lineups and warrior stats out of the arena response.
+- Combat reveals the warriors encountered through the battle log. Keep internal combatant snapshots private. Past encounters may be outdated.
 - Battle result: outcome, rewards, HP changes, and full text log.
 
 ## Minimal Data Model

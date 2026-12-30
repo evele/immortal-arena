@@ -2,7 +2,7 @@
 
 [Interactive standings](standings-orders.html) · [Results by training mode and combined](standings-orders.json) · [Previous 17-plan study](standings-expanded.md)
 
-Every season keeps 100 lords. The same 80 specialists and mixed plans compete against 20 balanced lords. Each balanced lord repeats a permutation of attacks, salary, training and warrior slots. The fourth point completes the first cycle. The eighth completes the 2/2/2/2 allocation. The previous balanced sequence was attacks → salary → slots → training. Attack costs still double beyond 25 daily attacks.
+Every season keeps 100 lords. The same 80 specialists and mixed plans compete against 20 balanced lords. Each balanced lord repeats a permutation of attacks, salary, training and warrior slots. The fourth point completes the first cycle. The eighth completes the 2/2/2/2 allocation. The previous balanced sequence was attacks → salary → slots → training. This historical study doubled the point cost beyond 25 attacks.
 
 Each season includes 20 distinct permutations. Six seeds (1001–1006) allow every order to face each combination of five starting races, three arrival schedules, three purchasing policies and two training modes exactly once. That makes 90 entries per order, 60 starting on day one and 30 joining later. The schedules, policies and seeds are shared across runs. These are descriptive results, with some variation in the exact day of late entry. The three original seeds are included.
 

@@ -2,7 +2,7 @@
 
 ## Point allocation
 
-Lord points change daily resources and roster size. The [season simulator](../scripts/simulate-season.ts) repeats the following eight point assignments in a fixed order per plan. Each additional daily attack after 25 costs two attack points. The first stays reserved until the next attack allocation. These investment plans are separate from both shopping priorities and personal stat allocation.
+Lord points change daily resources and roster size. The [season simulator](../scripts/simulate-season.ts) repeats the following eight point assignments in a fixed order per plan. Each point invested in attacks adds one attack per reset at every level. Earlier studies charged two points after 25. These investment plans are separate from both shopping priorities and personal stat allocation.
 
 | Plan | Attack points | Salary points | Slot points | Training points |
 |---|---:|---:|---:|---:|

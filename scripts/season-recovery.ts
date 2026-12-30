@@ -23,17 +23,24 @@ export function loginTimes(clock: SeededRng, habit: number, visits: 1 | 3) {
   return times;
 }
 
+export function resetVisits(times: number[], start: number, end: number) {
+  return times.filter(t => t >= start && t < end);
+}
+
 export type Recovery = {
+  resetHours?: 12 | 24;
+  byLord?: readonly Exclude<Recovery["policy"], "control">[] | undefined;
   activity?: Activity;
   fixedSchedule?: boolean;
   trainingDamage?: boolean;
   interval: 15 | 30 | 60;
-  hpPerGold: 2 | 4 | 8 | 16;
+  hpPerGold: 2 | 3 | 4 | 8 | 16;
   policy: "control" | "wait" | "revive" | "full" | "mixed" | "saver";
 };
 
 export function ledger() {
-  return { trainingGold: 0, pvpGold: 0, short: 0, missedTraining: 0, dead: 0, noTarget: 0,
+  return { emptyWindows: 0, trainingBank: 0, trainingIssued: 0, issued: 0, penalty: 0, bonus: 0, lowerRewards: 0, outOfRange: 0, repeatsOnly: 0, fallenTargets: 0,
+    trainingGold: 0, pvpGold: 0, short: 0, missedTraining: 0, dead: 0, noTarget: 0,
     vsWounded: 0, wonVsWounded: 0, afterReset: 0, logins: [0,0,0],
     retryAttacks: 0, retryTraining: 0 };
 }
@@ -64,12 +71,13 @@ export class Infirmary {
     this.wounds.set(unit, wound);
   }
 
-  prepare(unit: Warrior, max: number, lord: { gold: number }, log: ReturnType<typeof ledger>, action: "training" | "pvp", lastVisit = true) {
+  prepare(unit: Warrior, max: number, lord: { gold: number; id?: number }, log: ReturnType<typeof ledger>, action: "training" | "pvp", lastVisit = true) {
     const wound = this.wounds.get(unit);
     if (!wound) return max;
     const hp = this.hp(unit, max);
-    const policy = this.rules.policy === "saver" ? (lastVisit ? "full" : "wait")
-      : this.rules.policy === "mixed" ? (action === "training" ? "revive" : "full") : this.rules.policy;
+    const care = lord.id === undefined ? this.rules.policy : this.rules.byLord?.[lord.id] ?? this.rules.policy;
+    const policy = care === "saver" ? (lastVisit ? "full" : "wait")
+      : care === "mixed" ? (action === "training" ? "revive" : "full") : care;
     if (policy === "control" || policy === "wait" || (policy === "revive" && hp > 0)) return hp;
     const { cost } = treatment(hp, max, lord.gold, policy, this.rules.hpPerGold);
     if (!cost) {
