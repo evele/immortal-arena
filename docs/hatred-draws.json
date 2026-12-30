@@ -1,0 +1,172 @@
+{
+  "all": {
+    "control": {
+      "fights": 4960251,
+      "draws": 147604,
+      "pct": 2.976
+    },
+    "paired": {
+      "fights": 4960251,
+      "draws": 85330,
+      "pct": 1.72
+    },
+    "newSeason": {
+      "fights": 4943442,
+      "draws": 83646,
+      "pct": 1.692
+    }
+  },
+  "all/same": {
+    "control": {
+      "fights": 1578506,
+      "draws": 34617,
+      "pct": 2.193
+    },
+    "paired": {
+      "fights": 1578506,
+      "draws": 19760,
+      "pct": 1.252
+    },
+    "newSeason": {
+      "fights": 1535044,
+      "draws": 20736,
+      "pct": 1.351
+    }
+  },
+  "all/different": {
+    "control": {
+      "fights": 3381745,
+      "draws": 112987,
+      "pct": 3.341
+    },
+    "paired": {
+      "fights": 3381745,
+      "draws": 65570,
+      "pct": 1.939
+    },
+    "newSeason": {
+      "fights": 3408398,
+      "draws": 62910,
+      "pct": 1.846
+    }
+  },
+  "all/bothMixed": {
+    "control": {
+      "fights": 4453334,
+      "draws": 147076,
+      "pct": 3.303
+    },
+    "paired": {
+      "fights": 4453334,
+      "draws": 84810,
+      "pct": 1.904
+    },
+    "newSeason": {
+      "fights": 4442754,
+      "draws": 83107,
+      "pct": 1.871
+    }
+  },
+  "01-10": {
+    "control": {
+      "fights": 680388,
+      "draws": 534,
+      "pct": 0.078
+    },
+    "paired": {
+      "fights": 680388,
+      "draws": 523,
+      "pct": 0.077
+    },
+    "newSeason": {
+      "fights": 680258,
+      "draws": 530,
+      "pct": 0.078
+    }
+  },
+  "11-20": {
+    "control": {
+      "fights": 737004,
+      "draws": 615,
+      "pct": 0.083
+    },
+    "paired": {
+      "fights": 737004,
+      "draws": 574,
+      "pct": 0.078
+    },
+    "newSeason": {
+      "fights": 737597,
+      "draws": 681,
+      "pct": 0.092
+    }
+  },
+  "21-30": {
+    "control": {
+      "fights": 862373,
+      "draws": 1453,
+      "pct": 0.168
+    },
+    "paired": {
+      "fights": 862373,
+      "draws": 1242,
+      "pct": 0.144
+    },
+    "newSeason": {
+      "fights": 851554,
+      "draws": 1234,
+      "pct": 0.145
+    }
+  },
+  "31-40": {
+    "control": {
+      "fights": 1000063,
+      "draws": 3245,
+      "pct": 0.324
+    },
+    "paired": {
+      "fights": 1000063,
+      "draws": 1860,
+      "pct": 0.186
+    },
+    "newSeason": {
+      "fights": 995676,
+      "draws": 1416,
+      "pct": 0.142
+    }
+  },
+  "41-50": {
+    "control": {
+      "fights": 1021916,
+      "draws": 22359,
+      "pct": 2.188
+    },
+    "paired": {
+      "fights": 1021916,
+      "draws": 10040,
+      "pct": 0.982
+    },
+    "newSeason": {
+      "fights": 1021471,
+      "draws": 11057,
+      "pct": 1.082
+    }
+  },
+  "51+": {
+    "control": {
+      "fights": 658507,
+      "draws": 119398,
+      "pct": 18.132
+    },
+    "paired": {
+      "fights": 658507,
+      "draws": 71091,
+      "pct": 10.796
+    },
+    "newSeason": {
+      "fights": 656886,
+      "draws": 68728,
+      "pct": 10.463
+    }
+  }
+}

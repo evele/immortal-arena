@@ -1,5 +1,7 @@
 # Apothecary costs at lord levels 50 and 55
 
+These results and methods predate the [current healing rule](daily-loop-and-recovery.md). The simulator now rejects the entire group order if the lord cannot afford it.
+
 **Candidate for further testing:** charge one gold per four missing HP, rounded up per warrior, with free recovery every 15 minutes. At two HP per gold, a typical full army revival costs more than a same-level win at both milestones. The four-HP rate leaves room for other purchases while healing still absorbs about half of PvP income in the full treatment trial.
 
 ## Cost of reviving an entire army

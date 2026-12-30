@@ -176,6 +176,7 @@ export interface BattleStateWarrior {
   maxHp: number;
   stats: StatLine;
   initiative: number;
+  lastFailedTargetId: string | null;
 }
 
 export interface CombatModel {
@@ -183,7 +184,7 @@ export interface CombatModel {
   turnFrequency: TurnFrequencyCode;
   targeting: TargetingCode;
   hitResolution: HitResolutionCode;
-  actionLimitPolicy?: "scaled300";
+  actionLimitPolicy?: "scaled350";
   agilityEvasionRate?: number;
   speedEvasionRate?: number;
   linearHitStep?: number;

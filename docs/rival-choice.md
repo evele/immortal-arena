@@ -1,5 +1,7 @@
 # Choosing opponents
 
+This historical trial used uniform targeting within battles. See the [hatred priority comparison](hatred-priority.md) for the updated results.
+
 This trial measures the effect of player behaviour under the [barehand rules](barehand-training.md). The targeting weights belong to the simulator only.
 
 Each season mixes 80 players of each profile. They follow the same attack limits and pick uniformly among tied candidates. With gap equal to opponent level minus attacker level, the lowest score wins.
@@ -25,5 +27,5 @@ Two seeds × three arrival schedules × five rotations give 30 mixed seasons of 
 ## Reproduction
 
 ```sh
-bun run study:balance --competing --population=400 --pilot --targeting | bun scripts/report-targeting.ts > docs/rival-choice.json
+bun run study:balance --competing --population=400 --pilot --targeting | bun scripts/report-targeting.ts > /tmp/rival-choice.json
 ```

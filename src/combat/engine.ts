@@ -45,22 +45,23 @@ function buildBattleSide(side: BattleSide, sideId: SideId): BattleStateWarrior[]
     maxHp: warrior.stats.hp,
     stats: { ...warrior.stats },
     initiative: 0,
+    lastFailedTargetId: null,
   }));
 }
 
-// V2 interpolates between the level 1 and level 55 budgets. Seven per side
-// is a calibration point, not a roster restriction.
+const MAX_V2_ACTIONS = 350;
+// Keep the original slope (double the base at level 55) through level 70.
 export function scaledActionLimit(attackerLevel: number, defenderLevel: number, startingFighters: number): number {
-  const level = clamp((attackerLevel + defenderLevel) / 2, 1, 55);
+  const level = clamp((attackerLevel + defenderLevel) / 2, 1, 70);
   const armySize = Math.max(1, startingFighters / 2);
   const starterBudget = 30 + 20 * (armySize - 1);
-  return Math.min(300, Math.round(starterBudget * (1 + (level - 1) / 54)));
+  return Math.min(MAX_V2_ACTIONS, Math.round(starterBudget * (1 + (level - 1) / 54)));
 }
 
 function buildActionLimit(input: BattleInput, startingFighters: number, model: CombatModel): number {
   const attackerLevel = input.attacker.level ?? 1;
   const defenderLevel = input.defender.level ?? 1;
-  if (model.actionLimitPolicy === "scaled300") {
+  if (model.actionLimitPolicy === "scaled350") {
     return scaledActionLimit(attackerLevel, defenderLevel, startingFighters);
   }
   const duelLimit = 100 + Math.max(0, (attackerLevel + defenderLevel - 2) * 2);
@@ -125,12 +126,27 @@ function orderEligibleWarriors(eligible: BattleStateWarrior[], rng: SeededRng): 
 }
 
 function selectTarget(attacker: BattleStateWarrior, warriors: BattleStateWarrior[], rng: SeededRng): BattleStateWarrior {
-  const candidates = warriors.filter((warrior) => warrior.side !== attacker.side && warrior.currentHp > 0);
+  const candidates: BattleStateWarrior[] = [];
+  let prioritizing = false;
+  for (const warrior of warriors) {
+    if (warrior.side === attacker.side || warrior.currentHp <= 0) continue;
+    const preferred = hatesRace(attacker.race, warrior.race);
+    if (preferred && !prioritizing) {
+      candidates.length = 0;
+      prioritizing = true;
+    }
+    if (preferred || !prioritizing) candidates.push(warrior);
+  }
 
   if (candidates.length === 0) {
     throw new Error(`No living targets available for ${attacker.name}`);
   }
 
+  // A failed attack never overrides racial priority or removes the only option.
+  if (candidates.length > 1 && attacker.lastFailedTargetId !== null) {
+    const previous = candidates.findIndex(w => w.id === attacker.lastFailedTargetId);
+    if (previous >= 0) candidates.splice(previous, 1);
+  }
   return candidates[rng.nextInt(0, candidates.length - 1)]!;
 }
 
@@ -329,6 +345,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
       actionCount += 1;
 
       const target = selectTarget(actor, warriors, rng);
+      const hpBefore = target.currentHp;
       if (actor.side === "attacker") {
         incrementSelectionCount(attackerTargetSelections, target.id);
       } else {
@@ -414,6 +431,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
         }
       }
 
+      actor.lastFailedTargetId = target.currentHp === hpBefore ? target.id : null;
       if (model.turnFrequency === "A") {
         actor.initiative -= INITIATIVE_THRESHOLD;
       } else {
@@ -462,7 +480,7 @@ export function simulateBattle(input: BattleInput, model: CombatModel): BattleRe
       }
 
       if (actionCount >= actionLimit) {
-        if (model.defeatDraw === "K" || (model.actionLimitPolicy === "scaled300" && actionCount >= 300)) {
+        if (model.defeatDraw === "K" || (model.actionLimitPolicy === "scaled350" && actionCount >= MAX_V2_ACTIONS)) {
           const metrics = buildMetrics(
             warriors,
             actionCount,
@@ -653,10 +671,10 @@ function computeTargetFocus(counts: Map<string, number>): number {
 // Batch V2 experiments need only the result. Skip empty ticks without consuming
 // randomness and reuse the engine's ordering, targeting and damage rules.
 const seasonModel = buildV2Model();
-export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, winningAttackerIds?: string[], remainingHp?: Map<string, number>,
+export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, survivingAttackerIds?: string[], remainingHp?: Map<string, number>,
   defenseRolls?: { attempts: number; misses: number }): BattleOutcome {
   if (defenseRolls) defenseRolls.attempts = defenseRolls.misses = 0;
-  if (winningAttackerIds) winningAttackerIds.length = 0;
+  if (survivingAttackerIds) survivingAttackerIds.length = 0;
   const rng = new SeededRng(seed);
   const alive = livingWarriors([...buildBattleSide(attacker, "attacker"), ...buildBattleSide(defender, "defender")]);
   // Batch studies may carry wounds forward. Absent IDs are defeated or already at zero.
@@ -668,11 +686,13 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
   let attackers = alive.filter(w => w.side === "attacker").length;
   let defenders = alive.length - attackers;
   if (!attackers) return "defender_win";
-  function victory(): BattleOutcome {
-    if (winningAttackerIds) for (const w of alive) winningAttackerIds.push(w.id);
-    return "attacker_win";
+  function finish(outcome: "attacker_win" | "draw"): BattleOutcome {
+    if (survivingAttackerIds) {
+      for (const w of alive) if (w.side === "attacker") survivingAttackerIds.push(w.id);
+    }
+    return outcome;
   }
-  if (!defenders) return victory();
+  if (!defenders) return finish("attacker_win");
   let actions = 0;
   while (actions < limit) {
     let ticks = Infinity;
@@ -686,6 +706,7 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
     for (const actor of ready.length === 1 ? ready : orderEligibleWarriors(ready, rng)) {
       if (actor.currentHp <= 0) continue;
       const target = selectTarget(actor, alive, rng);
+      const hpBefore = target.currentHp;
       actor.initiative -= INITIATIVE_THRESHOLD;
       const hit = rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel);
       if (defenseRolls && actor.side === "defender") {
@@ -703,11 +724,12 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
         if (target.currentHp <= 0) {
           alive.splice(alive.indexOf(target), 1);
           if (target.side === "attacker" && --attackers === 0) return "defender_win";
-          if (target.side === "defender" && --defenders === 0) return victory();
+          if (target.side === "defender" && --defenders === 0) return finish("attacker_win");
         }
       }
-      if (++actions === limit) return "draw";
+      actor.lastFailedTargetId = target.currentHp === hpBefore ? target.id : null;
+      if (++actions === limit) return finish("draw");
     }
   }
-  return "draw";
+  return finish("draw");
 }

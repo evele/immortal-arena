@@ -1,7 +1,7 @@
 import { readMarket } from "./equipment.ts";
 import { plans, season } from "./simulate-season.ts";
 import type { Recovery } from "./season-recovery.ts";
-import { ranks } from "./report-standings.ts";
+import { championshipRanks, pvpRecord } from "../src/standings.ts";
 
 const baseline: Recovery = { interval: 15, hpPerGold: 4, policy: "full" };
 const settings: Recovery[] = [
@@ -39,7 +39,7 @@ async function run(index: number) {
   const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
   const rows = season(0, 1001, 10, false, false, { focus: true, stat: "balanced" }, 50,
     { market, armed, rotation: 0, fillFirst: true, revised: true }, rules);
-  const places = ranks(rows.map(l => l.xp));
+  const places = championshipRanks(rows.map(l => ({ xp: l.xp, battles: pvpRecord(l, l.record.defense) })));
   const standings = rows.map((l,i) => ({
     rank: places[i]!, id: l.id, plan: l.plan, policy: l.equipment!.policy,
     xp: l.xp, level: l.level, attacks: l.spent, wins: l.wins, draws: l.draws,

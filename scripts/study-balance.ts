@@ -1,3 +1,4 @@
+import { healthyReplay } from "./healthy-replay.ts";
 import { profiles, targeting } from "./rival-choice.ts";
 import { useTrainingEquipment } from "./warrior-progression.ts";
 import { DEFAULT_LORD_CURVE, winCurves, type WinCurve } from "./simulate-population.ts";
@@ -5,7 +6,7 @@ import { assignCare, carePolicies } from "./care-assignment.ts";
 import { treatments, healingRotation } from "./report-healing.ts";
 import { readMarket } from "./equipment.ts";
 import { expandedPlans, season } from "./simulate-season.ts";
-import { ranks } from "./report-standings.ts";
+import { championshipRanks, pvpRecord } from "../src/standings.ts";
 import { rotations, type Trial } from "./warrior-progression.ts";
 
 const comparison = Object.entries(expandedPlans).map(([plan, order]) => ({ plan, order }));
@@ -38,9 +39,10 @@ if (requestedCurve !== "fixed" && !Object.hasOwn(winCurves, requestedCurve))
 const curve = requestedCurve === "fixed" ? undefined : requestedCurve as WinCurve;
 const size = process.argv.find(arg => arg.startsWith("--population="))?.split("=")[1] ?? "100";
 const population = Number(size);
-if (population !== 100 && population !== 200 && population !== 400)
-  throw new Error("Expected a population of 100, 200 or 400");
-if (population !== 100 && !competing) throw new Error("Use larger populations with --competing");
+if (population !== 10 && population !== 20 && population !== 30 && population !== 50 &&
+    population !== 100 && population !== 200 && population !== 400)
+  throw new Error("Expected 10, 20, 30, 50, 100, 200 or 400 lords");
+if (population !== 100 && !competing) throw new Error("Use custom populations with --competing");
 const healing = competing || process.argv.includes("--healing");
 const randomShopping = healing || process.argv.includes("--random-shopping");
 const validate = healing || process.argv.includes("--validate");
@@ -65,27 +67,29 @@ async function run(index: number) {
   const { variant, seed, special, batch, rotation, care, shift } = cases[index]!;
   const byLord = shift === undefined ? undefined : assignCare(seed, batch, shift, population);
   const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
-  // Each block has all five care policies per investment plan. Rotate twice
+  // Full blocks have all five care policies per investment plan. Rotate twice
   // as fast as care so every lord tries each targeting profile once.
   const choices = process.argv.includes("--targeting") && byLord && shift !== undefined
     ? byLord.map((care, id) => targeting(profiles[(carePolicies.indexOf(care) + shift + Math.floor(id / 100)) % 5]!))
     : undefined;
+  const replay = process.argv.includes("--healthy-replay") ? healthyReplay() : undefined;
   const rows = season(batch, seed, curve ?? 10, false, false, {
     focus: true, stat: "balanced", adaptiveTrainer: true, trainingGoldPercent: 20,
     ...variants[variant], ...(special ? { special } : {}),
   }, 50, { market, armed, expanded: true, randomShopping, rotation, fillFirst: true, revised: true },
-  { resetHours: halfDay ? 12 : 24, fixedSchedule: true, activity: { peakHour: 12, sigmaHours: 4, visits: 3 },
+  { ...(replay ? { replay: replay.record } : {}), resetHours: halfDay ? 12 : 24, fixedSchedule: true, activity: { peakHour: 12, sigmaHours: 4, visits: 3 },
     interval: 15, policy: "full", hpPerGold: 2, ...care, byLord }, population, choices);
-  const places = ranks(rows.map(l => l.xp));
-  for (const { plan } of comparison) {
+  const places = championshipRanks(rows.map(l => ({ xp: l.xp, battles: pvpRecord(l, l.record.defense) })));
+  if (population >= 100) for (const { plan } of comparison) {
     const group = rows.filter(r => r.plan === plan);
     const perRace = (plan === "balanced" ? 4 : 1) * population / 100;
     for (let race = 0; race < 5; race++)
       if (group.filter(l => l.race === race).length !== perRace) throw new Error("Unequal starts");
   }
-  return { variant, seed, batch, rotation, shift, curve, armed, ...(halfDay ? { resetHours: 12 } : {}), care: competing ? undefined : care, special: special ?? null, rows: rows.map(l => ({
+  return { ...(replay ? { healthy: replay.counts } : {}), variant, seed, batch, rotation, shift, curve, armed, ...(halfDay ? { resetHours: 12 } : {}), care: competing ? undefined : care, special: special ?? null, rows: rows.map(l => ({
     ...(choices ? { profile: choices[l.id]!.profile, higher: choices[l.id]!.higher,
       lower: choices[l.id]!.lower, known: choices[l.id]!.known } : {}),
+    ...(process.argv.includes("--availability") ? { availability: l.availability } : {}),
     ...(validate ? { race: l.race, policy: l.equipment!.policy, start: l.start, wins: l.wins,
       attacks: l.spent, army: l.army, xp30: l.record.xp30, xp60: l.record.xp60 } : {}),
     ...(halfDay ? { salary: l.economy.salaryGold, emptyWindows: l.recovery!.emptyWindows } : {}),

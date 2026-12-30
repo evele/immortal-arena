@@ -1,8 +1,8 @@
-type RecordLine = { wins: number; draws: number; losses: number };
+import { championshipRanks, pvpRecord, type BattleRecord as RecordLine } from "../src/standings.ts";
 type Entry = {
   id: number; race?: number; order?: string; plan: string; policy: string; start: number; xp: number; level: number; army: number;
   best: number; attacks: number; wins: number; draws: number;
-  record: { xp30: number; xp60: number; defense: RecordLine; opponents: Record<string, RecordLine> };
+  record: { xp30: number; xp60: number; battles30?: RecordLine | undefined; battles60?: RecordLine | undefined; defense: RecordLine; opponents: Record<string, RecordLine> };
 };
 type World = { permute?: boolean; expanded?: boolean; seed: number; batch: number; rotation: number; armed: boolean; fillFirst: boolean; revised: boolean; rows: Entry[] };
 
@@ -14,9 +14,11 @@ export function ranks(scores: number[]) {
 }
 
 export function standings(rows: Entry[]) {
-  const rank = ranks(rows.map(r => r.xp));
-  const day30 = ranks(rows.map(r => r.record.xp30));
-  const day60 = ranks(rows.map(r => r.record.xp60));
+  const rank = championshipRanks(rows.map(r => ({
+    xp: r.xp, battles: pvpRecord({ ...r, spent: r.attacks }, r.record.defense),
+  })));
+  const day30 = championshipRanks(rows.map(r => ({ xp: r.record.xp30, battles: r.record.battles30 })));
+  const day60 = championshipRanks(rows.map(r => ({ xp: r.record.xp60, battles: r.record.battles60 })));
   const byWins = ranks(rows.map(r => r.wins));
   const combined = ranks(rows.map(r => r.wins + r.record.defense.wins));
   const result = rows.map((r,i) => {

@@ -2,24 +2,35 @@
 
 This file tracks what must be defined next before or during early implementation. Keep it focused on decisions that unblock building the game.
 
-## Progress and handoff
+## Handoff · 2026-12-30
+
+- [Combat](combats/targeting-random-uniform.md) prioritizes the hated race. After a miss or zero damage, skip the last target for one action if the priority pool contains another enemy. Initiative stays at 300. The action ceiling is 350 at mean lord level 70.
+- [Recovery](daily-loop-and-recovery.md) charges the whole army order only when affordable. Individual care remains available. A training draw pays half personal XP rounded down and no gold.
+- [Arena](mvp-0-vertical-slice.md) keeps inactive rivals available. Defenders see only aggregate attacks received, wins, draws and losses. The attacker can read the combat log.
+- [Championship](current-decisions.md) uses cumulative lord XP and breaks ties by PvP KDA, counting attacks and defenses. The four historical viewers now show sortable KDA alongside the original standings. New runs use the tiebreaker. Other rankings are informational.
+- Keep one extra warrior slot per point. Players decide how many slots to buy and fill. Keep the current warrior catalog, [armour trial](armour-weakness-study.md) and [enchanted item prices](enchanted-items-study.md).
+
+## Next work
+
+1. Build the [playable off-chain prototype](mvp-0-vertical-slice.md). Start with creating a lord, buying a starter with the initial 750 gold and persisting both. Then connect the arena, battle log, anonymous defense summary, rewards and recovery.
+2. Before competitive seasons, decide what carries over between seasons. The simulator currently treats undefeated participants as tied above finite KDA at equal XP, gives idle lords zero KDA and shares places on a double tie.
+3. Implement [private rival notes](#planned-feature-private-notes-on-rival-lords) when adding the arena tools.
+4. Defer NPC activation until launch conditions are clearer. The [human-only pilot](small-populations.md) found no eligible rival with attacks remaining in 71%, 12% and 4% of visited resets for 10, 50 and 100 lords respectively. NPC participation and rewards remain open.
+
+## Simulation references
 
 - The combat engine and season simulator run in Bun. The [playable off-chain prototype](mvp-0-vertical-slice.md) remains pending. The studies below can proceed independently of prototype development.
 - [Current rules](current-decisions.md) use the quadratic 10–20 lord curve, a 50% maximum PvP XP penalty and [one point per additional attack](attack-upgrades.md). Seasons last 90 days. Every 12 hours, salary is paid, rival locks clear and both attack and training balances replenish up to [six grants each](six-reset-comparison.md).
 - [Barehand training](barehand-training.md) is the default. Equipment stays assigned for PvP. The 30-season, 400-lord baseline averaged level 54.22. Training and PvP generated 170,566 and 405,719 gold per lord respectively.
 - [Opponent selection](rival-choice.md) tested five profiles across 17 investment plans in 30 mixed seasons of 400 lords. Both memory profiles beat neutral on mean rank in every season. Strategic players earned 552 XP per attack versus 469 for neutral players. This is a player behaviour experiment with two seeds. Reward rules stayed unchanged.
+- [Warrior targeting](hatred-priority.md) now prioritizes living enemies of the hated race. Full-health replays of the same encounters reduced draws from 2.98% to 1.72%. Fresh seasons produced 1.69%.
+- [PvP draws](economy-and-rewards.md#working-rule) grant half the victory rate to the lord and a matching XP pool shared among surviving attackers. The [V2 action budget](combats/scaled-limit.md) now scales through level 70 and caps at 350.
+- [Group healing](daily-loop-and-recovery.md) requires enough gold for the full order.
+- On a training draw, the warrior earns half the XP of a win, rounded down. The lord receives no gold or XP.
 
 ### Planned feature: private notes on rival lords
 
 Let each player write, read, edit and delete one private note per rival lord directly from the arena. Keep notes across resets. Only the author can see them. Players enter their own observations manually. Notes never reveal or refresh hidden enemy information.
-
-## Five topics deferred for later review
-
-1. **Small populations and NPCs.** The original game had no NPC lords, according to the player. First compare 10, 20, 30, 50 and 100 human players under current rules against the 400-player baseline. Measure unused attacks, scarce opponents at high levels and progression. Use the findings to decide whether to explore NPCs, their behaviour and ranking eligibility.
-2. **Equipment.** Review prices, restrictions and the usefulness of weapons and armour throughout a season.
-3. **Warrior market.** Check purchase rates by class relative to unlocks and affordability. Identify classes players routinely skip and why.
-4. **Healing.** Define how the Apothecary handles insufficient gold for individual and group treatments.
-5. **Draws.** Settle XP and gold payouts for PvP and training draws separately.
 
 ## Technical Direction To Confirm
 
@@ -30,49 +41,12 @@ Let each player write, read, edit and delete one private note per rival lord dir
 - ORM/query layer is undecided; SQL-first is acceptable unless migrations/types become painful enough to justify Drizzle, Kysely, or another lightweight layer.
 - The pure combat engine runs in Bun with tests under `tests/`.
 
-## Design Definitions Needed Next
+## Rules to use during implementation
 
-### 1. Warriors And Market
-
-[Catalog V2](combats/catalog-balance-v2.md) and the [scaled action limit](combats/scaled-limit.md) are approved. Keep all current prices and unlocks. Seven warriors around level 50 is a reference for progression design. The actual slot curve remains open.
-
-### 2. Progression
-
-Use 90 days with a reset every 12 hours. Compare the time to unlock and buy Dwarf Berserker for committed players with the progress of late arrivals. Keep seasonal carryover and financial mechanics outside the simulation.
-
-The approved PvP range is −10 to +15 lord levels. The [initial population experiment](population-study.md) used ±10. Each lord may attack a given rival once per reset. Test XP and gold multipliers based solely on the difference in lord levels. No maximum lord level has been set.
-
-Five base PvP attacks per reset are confirmed. The following are hypotheses for the first progression comparison.
-
-- Model one lord point per level. Let players spend it on salary, an extra attack per reset, an extra warrior slot or extra training per reset. Slot growth would depend on point allocation.
-- Model lord XP only for the attacker on a win or draw. After spending the level 2 point on attacks or salary, compare days to level 4 and gold available for a newly unlocked warrior.
-- The [level 1 snapshot](examples/source-guild-snapshot.md) shows a salary of 50 gold, five daily training sessions, one slot and 300 XP to reach level 2. It does not establish the salary increment.
-- Salary increases by 50 gold per point per reset.
-- Use the [Iceman guide](iceman-newbie-guide.md) rule: count owned warriors when spending each training point. Check how recruiting before training affects progression. XP on a training draw remains unverified.
-- Review the [warrior progression trial](progression-study.md). Compare daily training credits, test mixed stat allocations and settle PvP draws and wound rules.
-- Preserve the [approved combat rules](stats-and-formulas.md) as the control for later equipment trials.
-
-### 3. Items And Equipment
-
-- Whether equipment enters MVP 1 or later.
-- Use the [agreed equipment rules](items-and-equipment.md#first-equipment-trial). Compare opening affordability before tuning stats.
-- Extend the [first item study](first-item.md) to include PvP gold and the choice between saving attacks and spending them.
-- Review the [equipment study](equipment-study.md). Test moving training from the protected veteran to a new recruit. Review the [65% resale and armour trial](equipment-trade.md) before fixing the weakness percentage.
-
-### 4. Economy And Rewards
-
-Starting gold is set at 750 per lord.
-
-- PvP pays 50% of awarded XP in gold and training wins pay 20%. Keep quadratic 10–20 lord progression and 65% equipment resale.
-- Market price curve.
-- Anti-farming constraints for attacking weak/demo/inactive lords.
-
-Target doc: `docs/economy-and-rewards.md`.
-
-### 5. Wounds, Recovery, And Daily Loop
-
-- Use [persistent HP and warrior availability](daily-loop-and-recovery.md), free recovery every 15 minutes and 2 HP per gold for paid recovery.
-- Attacks and training both carry over up to six resets. Retest activity with these balances.
+- [Catalog V2](combats/catalog-balance-v2.md) keeps the existing costs and unlocks. Each lord starts with one slot and gains one point per level. A point adds one slot, one attack, 50 salary gold or one training session per warrior owned when spent.
+- [PvP](current-decisions.md) allows one attack per rival per reset within −10 to +15 lord levels. Inactivity does not remove a lord. A PvP win or draw pays 50% of awarded lord XP in gold. Training wins pay 20% of personal XP in gold.
+- [Recovery](daily-loop-and-recovery.md) uses persistent HP, free recovery every 15 minutes and 2 HP per gold rounded up per warrior. MVP 0 uses manual recovery.
+- [Equipment](items-and-equipment.md) stays outside MVP 0. Keep 65% resale and the provisional 25% armour weakness for simulations. Decide when to introduce equipment after the first playable loop.
 
 ## Lord agents
 
@@ -91,7 +65,7 @@ Review the [agent trial](lord-agents.md) before opening external access. Decide 
 
 Use the [established 17 plans](balance-plans.md) and their original population split for balance comparisons. Track XP titles separately from mean position and top-ten rates. Keep the seasonal attribute experimental.
 
-Use [random warrior purchases](balance-plans.md#random-warrior-purchases) with `--random-shopping` for the next comparison. Keep the [fixed 20% validation](balance-plans.md#validation-at-20-training-gold) as a historical control. Random purchases changed balanced titles from 49 to 23 out of 54. Training + attacks led titles per entry and training + slots led mean rank. Training gold is confirmed at 20%.
+The [random warrior purchase trial](balance-plans.md#random-warrior-purchases) used `--random-shopping`. Keep the [fixed 20% validation](balance-plans.md#validation-at-20-training-gold) as a historical control. Random purchases changed balanced titles from 49 to 23 out of 54. Training + attacks led titles per entry and training + slots led mean rank. Training gold is confirmed at 20%.
 
 The [healing comparison](healing-balance.md) tested 11 settings across 198 seasons. The 2 HP/gold price and 15-minute recovery are confirmed. With full care only 2 of 1,800 lords unlocked the Berserker. At 4 HP/gold, 70 unlocked it and 64 bought it, while balanced took 17 of 18 titles.
 

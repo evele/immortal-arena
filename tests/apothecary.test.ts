@@ -106,3 +106,19 @@ test("opening sessions account for all five opportunities and gold", () => {
   }
   expect(players[0]!.gold).toBe(players[0]!.earned - players[0]!.spent);
 });
+
+test("heal all charges nothing when short and rounds each warrior separately", () => {
+  const clinic = new Infirmary({ interval: 15, hpPerGold: 2, policy: "full" });
+  const units = [recruit(getWarriorTemplateById("human-wretch")), recruit(getWarriorTemplateById("human-wretch"))];
+  const warriors = units.map(() => ({stats:{hp: 17}}));
+  clinic.damage(units[0]!, 17, "pvp");
+  clinic.damage(units[1]!, 3, "training");
+  const lord = { gold: 10 }, log = ledger();
+  clinic.prepareArmy(units, warriors, lord, log);
+  expect(units.map(u => clinic.hp(u,17))).toEqual([0,14]);
+  expect([lord.gold,log.short,log.pvpGold,log.trainingGold]).toEqual([10,1,0,0]);
+  lord.gold = 11;
+  clinic.prepareArmy(units, warriors, lord, log);
+  expect(units.map(u => clinic.hp(u,17))).toEqual([17,17]);
+  expect([lord.gold,log.short,log.pvpGold,log.trainingGold]).toEqual([0,1,9,2]);
+});

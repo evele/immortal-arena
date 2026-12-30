@@ -40,8 +40,9 @@ MVP 0 is a playable off-chain web prototype. Its job is to prove the core loop b
 - Market: starter warriors by race, cost, and visible stats.
 - Warriors: owned warriors, current HP, level, XP, wounds, stats.
 - Arena: list attackable lords by name and lord level. Keep enemy lineups and warrior stats out of the arena response.
-- Combat reveals the warriors encountered through the battle log. Keep internal combatant snapshots private. Past encounters may be outdated.
-- Battle result: outcome, rewards, HP changes, and full text log.
+- For now, defenders see only the total number of incoming attacks and counts of defensive wins, losses and draws. Do not expose attacker identities or individual battle reports.
+- For the attacker, combat reveals the warriors encountered through the battle log. Keep internal combatant snapshots private. Past encounters may be outdated.
+- Attacker’s battle result: outcome, rewards, HP changes, and full text log.
 
 ## Minimal Data Model
 
@@ -70,7 +71,7 @@ MVP 0 uses the approved [V2 starter stats](combats/catalog-balance-v2.md). Earli
 - A warrior is available if current HP is above `0`.
 - Wounded warriors with current HP above `0` can attack and defend.
 - Combat uses tick-based initiative from `docs/combat-and-progression.md` and `combats/turn-frequency-overflow.md`.
-- Each action targets a random living enemy, as defined in `combats/targeting-random-uniform.md`.
+- Prioritize living enemies of the hated race, falling back to all living enemies. After a miss or zero damage, skip that warrior’s previous target for one action if another candidate exists in this pool. Choose uniformly among the remaining candidates. See [targeting](combats/targeting-random-uniform.md).
 - Battle ends when one side has no living warriors or at the [action limit based on lord levels and starting army sizes](combats/scaled-limit.md).
 - Same-tick action order: highest current initiative, then highest Speed, then seeded random.
 - Race hatred cycle: Orc -> Human -> Goblin -> Elf -> Dwarf -> Orc.
@@ -96,7 +97,7 @@ Each battle should log text events for:
 ## Rewards And Progression
 
 - Winner receives lord XP and gold according to the MVP economy rules.
-- On a PvP attack victory, surviving attackers split a separate XP pool equal to the full XP earned by the lord. Fallen warriors receive no XP.
+- On a PvP win or draw, surviving attackers split a separate pool equal to the XP awarded to the attacking lord. A draw uses half the victory rate before rounding. Fallen warriors and defenders receive no XP.
 - Draw rewards are defined by the MVP economy rules.
 - Defeat gives no MVP 0 reward.
 - Lord and warrior level curves are defined by the MVP progression rules.
@@ -114,6 +115,7 @@ Each battle should log text events for:
 
 - New lords start with `5` available attacks and an initial daily allowance of `5`.
 - A lord may initiate PvP against rivals from 10 levels below to 15 levels above, inclusive. Check the current lord levels before each attack.
+- Inactive lords remain in the arena indefinitely. The usual PvP eligibility rules still apply.
 - Each attack consumes `1` daily attack.
 - MVP 0 can include a manual demo reset that restores daily attacks to max.
 - Real scheduled resets, attack stacking, salary payout, and training session resets are later design work.

@@ -1,0 +1,350 @@
+{
+  "control": {
+    "overall": {
+      "entries": 12000,
+      "titles": 30,
+      "top10": 300,
+      "rank": 200.5,
+      "level": 56.58
+    },
+    "champions": {
+      "entries": 30,
+      "titles": 30,
+      "top10": 30,
+      "rank": 1.0,
+      "level": 79.5
+    },
+    "plan": {
+      "army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 274.93,
+        "level": 49.25
+      },
+      "army-attacks": {
+        "entries": 600,
+        "titles": 2,
+        "top10": 24,
+        "rank": 292.94,
+        "level": 43.14
+      },
+      "army-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 239.65,
+        "level": 54.36
+      },
+      "army-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 233.16,
+        "level": 53.41
+      },
+      "attacks": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 1,
+        "rank": 252.36,
+        "level": 53.63
+      },
+      "attacks-army": {
+        "entries": 600,
+        "titles": 1,
+        "top10": 6,
+        "rank": 294.04,
+        "level": 47.14
+      },
+      "attacks-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 3,
+        "rank": 242.34,
+        "level": 55.12
+      },
+      "attacks-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 3,
+        "rank": 240.82,
+        "level": 54.7
+      },
+      "balanced": {
+        "entries": 2400,
+        "titles": 21,
+        "top10": 139,
+        "rank": 201.66,
+        "level": 58.55
+      },
+      "salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 1,
+        "rank": 114.38,
+        "level": 62.17
+      },
+      "salary-army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 5,
+        "rank": 143.09,
+        "level": 61.65
+      },
+      "salary-attacks": {
+        "entries": 600,
+        "titles": 1,
+        "top10": 4,
+        "rank": 159.12,
+        "level": 60.73
+      },
+      "salary-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 16,
+        "rank": 116.92,
+        "level": 61.91
+      },
+      "training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 15,
+        "rank": 149.49,
+        "level": 59.49
+      },
+      "training-army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 30,
+        "rank": 141.56,
+        "level": 61.26
+      },
+      "training-attacks": {
+        "entries": 600,
+        "titles": 5,
+        "top10": 28,
+        "rank": 169.5,
+        "level": 59.38
+      },
+      "training-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 25,
+        "rank": 139.05,
+        "level": 60.16
+      }
+    },
+    "profile": {
+      "higher": {
+        "entries": 2400,
+        "titles": 0,
+        "top10": 13,
+        "rank": 239.78,
+        "level": 53.99
+      },
+      "lower": {
+        "entries": 2400,
+        "titles": 7,
+        "top10": 64,
+        "rank": 203.19,
+        "level": 55.94
+      },
+      "neutral": {
+        "entries": 2400,
+        "titles": 0,
+        "top10": 17,
+        "rank": 221.74,
+        "level": 55.17
+      },
+      "repeat": {
+        "entries": 2400,
+        "titles": 13,
+        "top10": 91,
+        "rank": 176.96,
+        "level": 57.99
+      },
+      "strategic": {
+        "entries": 2400,
+        "titles": 10,
+        "top10": 115,
+        "rank": 160.81,
+        "level": 59.84
+      }
+    }
+  },
+  "priority": {
+    "overall": {
+      "entries": 12000,
+      "titles": 30,
+      "top10": 300,
+      "rank": 200.5,
+      "level": 56.71
+    },
+    "champions": {
+      "entries": 30,
+      "titles": 30,
+      "top10": 30,
+      "rank": 1.0,
+      "level": 80.53
+    },
+    "plan": {
+      "army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 282.21,
+        "level": 47.79
+      },
+      "army-attacks": {
+        "entries": 600,
+        "titles": 2,
+        "top10": 16,
+        "rank": 300.06,
+        "level": 42.48
+      },
+      "army-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 242.05,
+        "level": 54.01
+      },
+      "army-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 0,
+        "rank": 242.8,
+        "level": 52.34
+      },
+      "attacks": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 1,
+        "rank": 251.57,
+        "level": 53.58
+      },
+      "attacks-army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 6,
+        "rank": 299.83,
+        "level": 46.75
+      },
+      "attacks-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 3,
+        "rank": 231.3,
+        "level": 56.28
+      },
+      "attacks-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 3,
+        "rank": 230.93,
+        "level": 55.41
+      },
+      "balanced": {
+        "entries": 2400,
+        "titles": 20,
+        "top10": 110,
+        "rank": 203.5,
+        "level": 58.54
+      },
+      "salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 6,
+        "rank": 112.77,
+        "level": 62.95
+      },
+      "salary-army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 5,
+        "rank": 146.94,
+        "level": 61.76
+      },
+      "salary-attacks": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 3,
+        "rank": 150.06,
+        "level": 61.47
+      },
+      "salary-training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 27,
+        "rank": 113.99,
+        "level": 62.79
+      },
+      "training": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 21,
+        "rank": 144.6,
+        "level": 60.15
+      },
+      "training-army": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 43,
+        "rank": 144.49,
+        "level": 61.71
+      },
+      "training-attacks": {
+        "entries": 600,
+        "titles": 8,
+        "top10": 30,
+        "rank": 163.79,
+        "level": 59.82
+      },
+      "training-salary": {
+        "entries": 600,
+        "titles": 0,
+        "top10": 26,
+        "rank": 138.56,
+        "level": 60.69
+      }
+    },
+    "profile": {
+      "higher": {
+        "entries": 2400,
+        "titles": 0,
+        "top10": 8,
+        "rank": 244.68,
+        "level": 53.42
+      },
+      "lower": {
+        "entries": 2400,
+        "titles": 8,
+        "top10": 64,
+        "rank": 202.94,
+        "level": 56.09
+      },
+      "neutral": {
+        "entries": 2400,
+        "titles": 1,
+        "top10": 14,
+        "rank": 223.83,
+        "level": 55.03
+      },
+      "repeat": {
+        "entries": 2400,
+        "titles": 11,
+        "top10": 86,
+        "rank": 176.5,
+        "level": 58.16
+      },
+      "strategic": {
+        "entries": 2400,
+        "titles": 10,
+        "top10": 128,
+        "rank": 154.54,
+        "level": 60.84
+      }
+    }
+  }
+}

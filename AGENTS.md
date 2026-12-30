@@ -24,9 +24,10 @@
 - Combat is automatic asynchronous lord-vs-lord PvP using all available warriors, not 1v1 and not player-controlled during battle.
 - Initiative is tick-based. In Combat Model 1, each active warrior adds Speed each tick, acts at 300 initiative, subtracts 300 after acting, keeps overflow, and can attack at most once per tick.
 - Same-tick action order is highest current initiative, then highest Speed, then random.
-- MVP target selection is random among living enemies; wounded warriors can defend; warriors do not die permanently; fatigue is not currently a mechanic.
+- Prioritize living enemies of the hated race, falling back to all living enemies. After a miss or zero damage, skip that warrior’s previous target for one action if another candidate exists in this pool. Choose uniformly among the remaining candidates. Wounded warriors can defend. Warriors do not die permanently. Fatigue is not currently a mechanic.
 - V2 uses proportional hit chance and Defense (K = 45), no damage floor and no armor chip. See `docs/stats-and-formulas.md` and `buildV2Model()`.
-- V2 ends on elimination or at the scaled action limit, capped at 300. See `docs/combats/scaled-limit.md`.
+- V2 ends on elimination or at the scaled action limit, capped at 350 actions with mean lord level capped at 70 for this calculation. See `docs/combats/scaled-limit.md`.
+- On a PvP win or draw, surviving attackers split a separate pool equal to the XP awarded to the attacking lord. A draw uses half the victory rate before rounding. Fallen warriors and defenders receive no XP.
 - Battle logs should be text-first and support misses, zero-damage hits, full armor absorption, remaining HP, wins, losses, and ties.
 
 ## Blockchain And Randomness

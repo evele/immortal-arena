@@ -1,16 +1,20 @@
 # V2 action limits
 
-The calibration point is level 55 with seven living warriors per side, the last unlock and a sample late army size. Neither value restricts progression. Calculate once before combat. Wounded warriors count if HP is positive. A kill on the last allowed action takes priority over a draw.
+The action budget doubles at mean lord level 55 and continues at the same slope through 70. The level cap applies only to this calculation. Both sides share the 350-action ceiling. Calculate once before combat. Wounded warriors count if HP is positive. A kill on the last allowed action takes priority over a draw.
 
 ```text
-level = clamp((attackerLevel + defenderLevel) / 2, 1, 55)
+level = clamp((attackerLevel + defenderLevel) / 2, 1, 70)
 size = max(1, startingLivingWarriorsAcrossBothSides / 2)
-limit = min(300, round((30 + 20 * (size - 1)) * (1 + (level - 1) / 54)))
+limit = min(350, round((30 + 20 * (size - 1)) * (1 + (level - 1) / 54)))
 ```
+
+At mean level 70, 7v7 allows 342 actions and 8v8 allows 350. Initiative still requires 300 points per action.
+
+## Historical calibration under the previous 55/300 rule
 
 At level 1, 7v7 budgets of 120, 150 and 180 produced 48.4%, 5.3% and 0.3% draws respectively. The middle budget gives room for growth. The cap applies to actions, so defeat and outcome messages can add lines.
 
-## Mixed armies
+### Mixed armies
 
 Each cell gives the limit and observed draw rate. The [V2 setup](catalog-balance-v2.md) uses the same seeds, unlocks, and 5% price tolerance as earlier runs. For 5v5 the shared four are the three other races plus one repeated race, rotating the duplicate. As in 7v7 use 50 seeds per direction. Early large armies are stress tests.
 
@@ -35,7 +39,7 @@ Draw rates vary by unlock. At level 50 the 7v7 mean is 242 actions. At level 55 
 
 The 160,000 cross-race group duels scored Dwarf 55.0%, Human 50.6%, Elf 49.5%, Goblin 48.1%, Orc 46.8% (rounded, half a point per draw). Across 20,000 mirror duels, 2,261 ended in a draw. Slow mirrors can draw much more frequently, including 196 of 500 Elf Lord duels.
 
-## Reproduction
+### Analysis commands for the current rules
 
 ```sh
 bun run analyze:mixed -- --balance-v2

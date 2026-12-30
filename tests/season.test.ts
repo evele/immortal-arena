@@ -3,7 +3,7 @@ import { createWarriorFromTemplate, WARRIOR_CATALOG } from "../src/combat/catalo
 import { simulateBattle, simulateV2Outcome } from "../src/combat/engine.ts";
 import { buildV2Model } from "../src/combat/models.ts";
 import { SeededRng } from "../src/combat/random.ts";
-import { randomRecruit, balancedOrder, balancedOrders, assignment, battleGold, dailyTraining, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
+import { season, randomRecruit, balancedOrder, balancedOrders, assignment, battleGold, dailyTraining, expandedPlans, invest, multiplier, plans } from "../scripts/simulate-season.ts";
 import { recruit, trainedStats } from "../scripts/warrior-progression.ts";
 
 test("training locks in owned warriors at each investment, excluding empty slots and future recruits", () => {
@@ -77,9 +77,9 @@ test("batch combat matches the detailed V2 engine across sizes, wounds and initi
     const defender = team("b", seed % 2 ? seed % 11 + 1 : seed % 7 + 1, seed % 2 ? 0 : 3);
     const full = simulateBattle({ attacker, defender, seed, modelCode: model.code }, model);
     outcomes.add(full.outcome);
-    const winners = ["stale"];
+    const survivorIds = ["stale"];
     const hp = new Map([["stale", 10]]);
-    expect(simulateV2Outcome(attacker, defender, seed, winners, hp)).toBe(full.outcome);
+    expect(simulateV2Outcome(attacker, defender, seed, survivorIds, hp)).toBe(full.outcome);
     const expected = new Map([...attacker.warriors, ...defender.warriors]
       .map(w => [w.id, w.currentHp ?? w.stats.hp] as const));
     for (const event of full.logEvents) {
@@ -89,9 +89,16 @@ test("batch combat matches the detailed V2 engine across sizes, wounds and initi
     expect(hp).toEqual(expected);
     const fallen = new Set(full.logEvents.flatMap(e => e.type === "warrior_defeat" ? [e.warriorName] : []));
     const living = attacker.warriors.filter(w => w.currentHp !== 0 && !fallen.has(w.id));
-    expect(winners).toEqual(full.outcome === "attacker_win" ? living.map(w => w.id) : []);
+    expect(survivorIds).toEqual(full.outcome !== "defender_win" ? living.map(w => w.id) : []);
   }
   expect(outcomes.size).toBe(3);
+});
+
+test("draws and victories share the entire awarded XP pool once among surviving attackers", () => {
+  const rows = season(0, 1001, "quadratic", false, false, { focus: true, stat: "balanced" },
+    50, undefined, undefined, 10);
+  expect(rows.some(r => r.draws > 0)).toBe(true);
+  for (const row of rows) expect(row.progression!.pvpXP).toBe(row.xp);
 });
 
 test("PvP gold uses the awarded lord XP before survivor sharing, rounded down per battle", () => {

@@ -51,6 +51,8 @@ Use twenty equal-level training victories per personal level as the pacing refer
 
 ## Reward trial
 
+On a training draw, the warrior earns half the XP of a win, rounded down. The lord receives no gold or XP.
+
 Target 20 equal-level training wins per personal level. Both sources feed the same personal XP total. The following numbers are a proposal to reuse the lord thresholds and test shared PvP rewards. L is personal warrior level and T is trainer level.
 
 ```text
@@ -61,11 +63,11 @@ trainingDrawXP = floor(trainingWinXP / 2)
 trainingLossXP = 0
 ```
 
-On an attacking victory, the lord keeps the full XP award. A separate warrior pool equal to that award is divided equally among surviving attackers. Fallen warriors receive zero. At matching lord, opponent, warrior and trainer levels the pool is 30 × L, twice the training award. With N survivors each gets 30 × L / N, so a full personal level takes about 10 × N comparable wins if N stays constant. Training gives no lord XP.
+On a PvP win or draw, surviving attackers split a separate pool equal to the XP awarded to the attacking lord. A draw uses half the victory rate before rounding. Fallen warriors and defenders receive no XP. At equal lord levels the pool is 30 × L for a victory and 15 × L for a draw. With N survivors each gets 30 × L / N, so a full personal level takes about 10 × N comparable wins if N stays constant. Training gives no lord XP.
 
 An equal-level win by a level 50 lord grants the lord 1,500 XP. Three survivors earn 500 XP each. A fresh recruit starting at zero would reach level 2 with 200 of 600 XP toward level 3. As the sole survivor the recruit would earn 1,500 XP and reach level 3 with 600 of 900 toward level 4, assuming uncapped PvP gains.
 
-The provisional training ceiling prevents a single session from granting multiple levels. PvP catch-up limits, indivisible XP remainders and survivor rewards on draws remain open. The [season trial](progression-study.md) tracks personal XP separately from the original control.
+The provisional training ceiling prevents a single session from granting multiple levels. Rotate indivisible XP remainders among survivors using cumulative warrior PvP awards. The [season trial](progression-study.md) tracks personal XP separately from the original control.
 
 ## Evidence and questions
 

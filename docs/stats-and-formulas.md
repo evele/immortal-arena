@@ -5,11 +5,11 @@ V2 is the baseline for the first playable off-chain slice. Use [WARRIOR_CATALOG]
 ## Resolution order
 
 1. Every living warrior adds Speed to initiative per tick. At 300, act at most once per tick and subtract 300. Resolve ties by descending initiative, then Speed, then a seeded random tie break.
-2. Select a random living enemy. The hatred cycle is Orc → Human → Goblin → Elf → Dwarf → Orc.
+2. Prioritize living enemies of the hated race, falling back to all living enemies. After a miss or zero damage, skip that warrior’s previous target for one action if another candidate exists in this pool. Choose uniformly among the remaining candidates. The hatred cycle is Orc → Human → Goblin → Elf → Dwarf → Orc.
 3. Evasion equals 1.2 × Agility + 0.12 × Speed. Hit chance in percent equals 100 × Accuracy / (Accuracy + evasion), with a fallback of 50 when both are zero. Add 25 percentage points against the hated race, then clamp to 10–90%.
 4. On a hit, roll an integer from max(1, floor(0.8 × Damage)) to max(lower bound, ceil(1.2 × Damage)), inclusive. Against the hated race multiply by 1.25 and round up.
 5. Apply floor(adjusted damage × 45 / (Defense + 45)). Zero damage is possible. Armor chip is disabled. Warriors at zero HP leave combat without permanent death.
-6. Elimination takes priority over a draw. Count actions including misses and zero-damage hits. The [scaled limit](combats/scaled-limit.md) uses initial living counts, including wounded warriors. It never exceeds 300 actions.
+6. Elimination takes priority over a draw. Count actions including misses and zero-damage hits. The [scaled limit](combats/scaled-limit.md) uses initial living counts, including wounded warriors. It scales through mean lord level 70 and never exceeds 350 actions.
 
 Seeded randomness is for off-chain MVP replay. Verification remains open for any later on-chain effects.
 

@@ -44,7 +44,7 @@ This avoids relying on unspecified sort behavior and keeps tie resolution replay
 
 When an acting warrior must pick a target:
 
-1. Build the list of living enemy warriors.
+1. Build the list of living enemies of the hated race. If empty, use all living enemies. Apply the [one-action exclusion](targeting-random-uniform.md) before drawing.
 2. Consume one RNG value.
 3. Map that value to a uniform integer index in the enemy list.
 4. Select the enemy at that index.

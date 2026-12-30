@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { createWarriorFromTemplate, getStarterTemplate } from "../src/combat/catalog.ts";
-import { simulateBattle } from "../src/combat/engine.ts";
+import { scaledActionLimit, simulateBattle } from "../src/combat/engine.ts";
 import { buildCombatModel, buildV2Model } from "../src/combat/models.ts";
 
 function army(id: string, count: number, level: number) {
@@ -41,11 +41,11 @@ test("a stalemate ends exactly at the new hard stop", () => {
   expect(result.actionCount).toBe(300);
 });
 
-test("V2 scales from level 1 to the 7v7 ceiling, including uneven armies", () => {
+test("V2 keeps its slope through level 70 and caps both sides at 350 total actions", () => {
   const model = buildV2Model();
   for (const [level, count, expected] of [
     [1, 1, 30], [1, 7, 150], [50, 3, 134], [50, 5, 210], [50, 7, 286],
-    [55, 7, 300], [90, 9, 300],
+    [55, 7, 300], [60, 7, 314], [70, 7, 342], [90, 7, 342], [70, 8, 350], [90, 9, 350],
   ] as const) {
     const attacker = army("a", count, level);
     const defender = army("b", count, level);
@@ -63,4 +63,10 @@ test("V2 scales from level 1 to the 7v7 ceiling, including uneven armies", () =>
     const result = simulateBattle({ attacker, defender, seed: 1, modelCode: model.code }, model);
     expect(result.actionLimit).toBe(90);
   }
+});
+
+test("V2 caps the mean level after averaging both lords", () => {
+  expect(scaledActionLimit(50, 90, 14)).toBe(342);
+  expect(scaledActionLimit(70, 70, 14)).toBe(342);
+  expect(scaledActionLimit(70, 70, 15)).toBe(350);
 });

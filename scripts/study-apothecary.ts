@@ -12,8 +12,12 @@ type World = "humans" | "passive" | "active";
 type Policy = "wait" | "revive" | "full";
 type Trial = { world: World; interval: 15 | 30 | 60; start: number; policy: Policy; hpPerGold: number };
 
+export function healingCost(missingHp: number, hpPerGold: number) {
+  return Math.ceil(missingHp / hpPerGold);
+}
+
 export function treatment(hp: number, max: number, gold: number, policy: Policy, hpPerGold: number) {
-  const cost = Math.ceil((max - hp) / hpPerGold);
+  const cost = healingCost(max - hp, hpPerGold);
   if (policy === "wait" || (policy === "revive" && hp > 0) || cost > gold) return { hp, cost: 0 };
   return { hp: max, cost };
 }

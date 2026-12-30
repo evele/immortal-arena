@@ -1,4 +1,5 @@
-import { treatment } from "./study-apothecary.ts";
+import type { BattleSide } from "../src/combat/types.ts";
+import { healingCost, treatment } from "./study-apothecary.ts";
 import type { Warrior } from "./warrior-progression.ts";
 import type { SeededRng } from "../src/combat/random.ts";
 
@@ -28,6 +29,7 @@ export function resetVisits(times: number[], start: number, end: number) {
 }
 
 export type Recovery = {
+  replay?: (attacker: BattleSide, defender: BattleSide, seed: number) => void;
   resetHours?: 12 | 24;
   byLord?: readonly Exclude<Recovery["policy"], "control">[] | undefined;
   activity?: Activity;
@@ -71,13 +73,36 @@ export class Infirmary {
     this.wounds.set(unit, wound);
   }
 
+  private policy(id: number | undefined, action: "training" | "pvp", lastVisit: boolean) {
+    const care = id === undefined ? this.rules.policy : this.rules.byLord?.[id] ?? this.rules.policy;
+    return care === "saver" ? (lastVisit ? "full" : "wait")
+      : care === "mixed" ? (action === "training" ? "revive" : "full") : care;
+  }
+
+  prepareArmy(units: readonly Warrior[], warriors: readonly { stats: { hp: number } }[],
+              lord: { gold: number; id?: number }, log: ReturnType<typeof ledger>, lastVisit = true) {
+    const policy = this.policy(lord.id, "pvp", lastVisit);
+    if (policy === "wait" || policy === "control") return;
+    if (policy === "full") {
+      // Check the entire order before spending gold or clearing any wounds.
+      const bill = units.reduce((sum, unit) => {
+        const wound = this.wounds.get(unit);
+        return sum + (wound ? healingCost(wound.training + wound.pvp, this.rules.hpPerGold) : 0);
+      }, 0);
+      if (bill > lord.gold) {
+        log.short++;
+        return;
+      }
+    }
+    // Revive-only policies request individual treatments for fallen warriors.
+    units.forEach((unit, i) => this.prepare(unit, warriors[i]!.stats.hp, lord, log, "pvp", lastVisit));
+  }
+
   prepare(unit: Warrior, max: number, lord: { gold: number; id?: number }, log: ReturnType<typeof ledger>, action: "training" | "pvp", lastVisit = true) {
     const wound = this.wounds.get(unit);
     if (!wound) return max;
     const hp = this.hp(unit, max);
-    const care = lord.id === undefined ? this.rules.policy : this.rules.byLord?.[lord.id] ?? this.rules.policy;
-    const policy = care === "saver" ? (lastVisit ? "full" : "wait")
-      : care === "mixed" ? (action === "training" ? "revive" : "full") : care;
+    const policy = this.policy(lord.id, action, lastVisit);
     if (policy === "control" || policy === "wait" || (policy === "revive" && hp > 0)) return hp;
     const { cost } = treatment(hp, max, lord.gold, policy, this.rules.hpPerGold);
     if (!cost) {

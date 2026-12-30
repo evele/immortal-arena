@@ -29,6 +29,8 @@ Agreed equipment rules for the off-chain experiment, outside MVP 0
 
 See the [equipment study](equipment-study.md) for the paired replacement duels, purchase policies and both training modes.
 
+See the [enchanted item study](enchanted-items-study.md) for purchase timing, combat benefits and alternative spending.
+
 ## Later balance check
 
 Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First compare eligible warriors with and without weapons at the same warrior level. Then compare mixed armies at a shared total gold budget including gear. Track whether weapon bonuses change racial advantages, especially for fast attackers. Keep the unequipped V2 results separate.
@@ -36,7 +38,7 @@ Use [V2](combats/catalog-balance-v2.md) without equipment as the control. First 
 ## Open Equipment Questions
 
 - Are items ever NFTs, or always off-chain equipment?
-- How much of the armour bonus should a matching weapon bypass? The current trial uses 25%.
+- How much of the armour bonus should a matching weapon bypass? The [armour weakness study](armour-weakness-study.md) compares the current 25% with four alternatives.
 
 ## Equipment Rules
 

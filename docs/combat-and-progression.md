@@ -36,7 +36,7 @@ Ticks are internal math only. Combat events and battle log entries are produced 
 
 All living warriors in the battle actively participate. They build initiative and can act while they are not defeated.
 
-For the MVP, each combat action targets a random living enemy from the opposing side. The first targeting option is documented in `combats/targeting-random-uniform.md`.
+Rebuild the [target pool](combats/targeting-random-uniform.md) at every action. Prioritize living enemies of the hated race, falling back to all living enemies. After a miss or zero damage, skip that warrior’s previous target for one action if another candidate exists in this pool. Choose uniformly among the remaining candidates.
 
 V2 applies racial hatred to hit chance and damage.
 

@@ -1,40 +1,30 @@
-# Combat Targeting: Random Uniform
+# Combat targeting by racial hatred
 
-## Status
+Model C applies to both sides. Each warrior picks a target when its action resolves. This choice is separate from the lord’s choice of opponent before battle.
 
-Base targeting option for the current combat model set.
+1. Consider opposing warriors with HP above zero, including wounded warriors.
+2. If any belong to the race the actor hates, keep only those enemies. The cycle is Orc → Human → Goblin → Elf → Dwarf → Orc.
+3. Otherwise keep every living enemy.
+4. If the actor’s previous attack missed or dealt zero final damage and there is another candidate in this pool, remove the previous target for this action.
+5. Draw one uniform index from the eligible pool using one seeded RNG value, even for a single candidate. Then resolve the usual hit and damage rules.
 
-## Decisions
+Rebuild the pool for every action. Each warrior remembers only its own last failed target within this battle. Another failure replaces the remembered target. Positive damage clears it. Other warriors’ actions do not affect this memory. A defeat immediately removes the target, including for later actions in the same tick. Multiple warriors may choose the same living enemy. Combat ends on elimination.
 
-1. Target is selected when the action resolves.
-2. The target pool includes all living enemies.
-3. Selection is random uniform.
-4. Natural focus is allowed.
-5. There is no formation system for now.
-6. Players have zero targeting control during combat.
-7. Retargeting is not needed.
+For example, a Dwarf facing two Orcs and an Elf has a 50% chance of targeting each Orc. After missing Orc A or dealing zero damage to it, the Dwarf must attack Orc B next if both are alive. If only Orc A and the Elf remain, the Dwarf must attack Orc A again. The Elf becomes eligible once both Orcs fall.
 
-## Rules
+The [initial hatred priority study](../hatred-priority.md) predates the one-action exclusion. Seeded randomness remains off-chain for the MVP.
 
-1. When a warrior's action resolves, build a target pool from opposing warriors with current HP above `0`.
-2. Select exactly one target from that pool using seeded randomness.
-3. Every living enemy in the pool has equal selection weight.
-4. Defeated warriors with current HP `0` cannot be selected.
-5. Wounded warriors with current HP above `0` remain selectable.
-6. Multiple attackers can select the same target naturally through random selection.
-7. If the opposing side has no living targets, the battle ends before target selection.
+## Check against priority alone
 
-## Notes For Later Alternatives
+Replayed the [mixed-class 3 vs 3 scenarios](../hatred-priority.md#controlled-3-vs-3) at full HP with 50,000 matched seeds per level (5, 15, 30, 50). Count each streak once when the same warrior's third consecutive attack on the same target causes no HP loss for the third time. Classify alternatives at the third attack after applying hatred priority.
 
-- Racial hatred could later affect target weighting, making warriors more likely to attack hated races.
-- Counterattack mechanics could later affect target selection or create reactive targeting.
-- Formation or front-line rules could later restrict the target pool, but they are not part of the current base option.
+| Metric | Priority alone | With one-action exclusion |
+|---|---:|---:|
+| Streaks with another eligible target | 98,620 | 0 |
+| Streaks with only one eligible target | 170,452 | 171,260 |
+| Draws out of 200,000 | 2,925 | 2,882 |
+| Share of attempts targeting Elves | 20.16% | 20.10% |
+| Share targeting Humans | 24.27% | 24.31% |
+| Share targeting Goblins | 14.44% | 14.40% |
 
-## Open Test Cases
-
-- Single living enemy: the only living enemy is always selected.
-- Multiple living enemies: each living enemy has equal selection weight.
-- Defeated enemy: a warrior at `0` HP is never selected.
-- Wounded enemy: a warrior above `0` HP remains selectable.
-- Same-tick defeat: target pool reflects deaths from earlier actions in the same tick.
-- Natural focus: multiple attackers can hit the same target in the same tick.
+The same battle may include several streaks. These shares measure targeting frequency across all attempts in the sample. Season rankings and other army sizes were outside this check.

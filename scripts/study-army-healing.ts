@@ -1,7 +1,7 @@
 import { useTrainingEquipment } from "./warrior-progression.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { SeededRng } from "../src/combat/random.ts";
-import { treatment } from "./study-apothecary.ts";
+import { healingCost, treatment } from "./study-apothecary.ts";
 import { readMarket } from "./equipment.ts";
 import { battleGold, season } from "./simulate-season.ts";
 import type { BattleSide } from "../src/combat/types.ts";
@@ -45,13 +45,14 @@ function session(rows: Snapshot[], seed: number, interval: number, policy: Polic
     const pool = lords.filter(l => l !== lord && l.team.warriors.some(w => w.currentHp > 0));
     if (!pool.length) { lord.noTarget++; continue; }
     const target = pool[Math.floor(choice * pool.length)]!;
-    // Revive before topping up survivors. Skip unaffordable treatments in roster order.
-    let short = false;
-    for (const fallen of [true, false]) {
+    const bill = policy === "full"
+      ? lord.team.warriors.reduce((sum,w) => sum + healingCost(w.stats.hp - w.currentHp, rate), 0)
+      : 0;
+    let short = bill > lord.gold;
+    if (!short) {
       for (const w of lord.team.warriors) {
-        if ((w.currentHp === 0) !== fallen || w.currentHp === w.stats.hp) continue;
         const heal = treatment(w.currentHp, w.stats.hp, lord.gold, policy, rate);
-        if (!heal.cost && (policy === "full" || (fallen && policy === "revive"))) short = true;
+        if (!heal.cost && policy === "revive" && w.currentHp === 0) short = true;
         lord.spent += heal.cost;
         lord.gold -= heal.cost;
         w.currentHp = heal.hp;

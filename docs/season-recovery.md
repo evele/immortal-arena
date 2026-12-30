@@ -1,5 +1,7 @@
 # Apothecary across a 90-day season
 
+These results and methods predate the [current healing rule](daily-loop-and-recovery.md). The simulator now rejects the entire group order if the lord cannot afford it.
+
 Run `bun run study:recovery > docs/recovery-results.json` from the repo root. The [results](recovery-results.json) include individual `top10` standings by cumulative lord XP and separate `byPlan` averages. Display names use ID + 1.
 
 ## Who finished first?

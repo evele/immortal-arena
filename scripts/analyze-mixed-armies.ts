@@ -103,7 +103,7 @@ if (useV2) console.log("Catalog V2");
 if (scaled || showHitStats) {
   const models = compareHits ? hitModels : { intermediate: defaultModel };
   for (const [name, model] of Object.entries(models)) {
-    console.log(name, scaled ? "scaled300" : "legacy");
+    console.log(name, scaled ? "scaled350" : "legacy");
     const selected = scaled ? withV2Limit(model) : model;
     console.table((scaled ? levels : [45, 50, 55]).map((level) => analyze(level, selected)));
   }

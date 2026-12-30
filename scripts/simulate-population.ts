@@ -12,12 +12,12 @@ const perReset = 5;
 type Policy = "random" | "nearest" | "fallback";
 type Lord = { id: number; race: Race; start: number; level: number; xp: number; bank: number; spent: number; level2: number; uphill?: number; substitutes?: number };
 
-export type Population = 100 | 200 | 400;
+export type Population = 10 | 20 | 30 | 50 | 100 | 200 | 400;
 
 export function arrivals(batch: 0 | 5 | 10, population: Population = 100) {
   // Replicate the original schedule in blocks so existing IDs keep their start day.
   return Array.from({ length: population }, (_, id) => {
-    const i = id % 100;
+    const i = population < 100 ? (id + 0.5) * 100 / population : id % 100;
     return batch && i >= 50 ? 2 + Math.floor((i - 50) / batch) : 1;
   });
 }

@@ -27,11 +27,11 @@ tr:last-child td{border:0}tr:hover{background:#26363d}td:first-child,th:first-ch
 <label>Ingreso de lords<select id="batch"><option value="0">100 el primer día</option><option value="10">50 iniciales y 10 por día</option><option value="5">50 iniciales y 5 por día</option></select></label>
 <label>Semilla<select id="seed"><option>1001</option><option>1002</option><option>1003</option></select></label>
 <label>Rotación de compra<select id="rot"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
-<label>Ordenar por<select id="sort"><option value="rank">XP del lord</option><option value="byWins">Victorias en ataque</option><option value="combined">Victorias en ataque y defensa</option></select></label>
+<label>Ordenar por<select id="sort"><option value="rank">XP del lord</option><option value="kda">KDA</option><option value="byWins">Victorias en ataque</option><option value="combined">Victorias en ataque y defensa</option></select></label>
 </div>
 <p id="leaders"></p>
-<p>Los puestos de los días 30, 60 y 90 siempre corresponden a la XP. Los registros de combate se leen en orden de <strong>victorias / empates / derrotas</strong>.</p>
-<div class="box tall"><table id="rank"><thead><tr><th>Lord</th><th>Inversión</th><th>Compra</th><th>Ingreso</th><th>Día 30</th><th>Día 60</th><th>Día 90</th><th>Nivel</th><th>XP</th><th>Ataque</th><th>Defensa</th><th>Mejor guerrero</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p>Los puestos de los días 30, 60 y 90 siempre corresponden a la XP. Los registros de combate se leen en orden de <strong>victorias / empates / derrotas</strong>. El KDA suma victorias y empates de ataque y defensa y divide el total por las derrotas.</p>
+<div class="box tall"><table id="rank"><thead><tr><th>Lord</th><th>Inversión</th><th>Compra</th><th>Ingreso</th><th>Día 30</th><th>Día 60</th><th>Día 90</th><th>Nivel</th><th>XP</th><th>KDA</th><th>Ataque</th><th>Defensa</th><th>Mejor guerrero</th></tr></thead><tbody id="detail"></tbody></table></div>
 <p><small>Cada rotación cambia la prioridad de compra que recibe cada lord. Los identificadores se reutilizan entre temporadas. Las posiciones iguales comparten puesto. La XP del lord solo se obtiene al atacar.</small></p>
 </main>
 <script>
@@ -72,6 +72,12 @@ if(expanded||staged){
 }
 const name=r=>'L'+String(r.id+1).padStart(3,'0');
 const fmt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1});
+function kda(r){
+ const d=r.defense, successes=r.wins+r.draws+d.wins+d.draws;
+ return successes ? successes/(r.losses+d.losses) : 0;
+}
+const ratioFormat=new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const showKda=r=>Number.isFinite(kda(r))?ratioFormat.format(kda(r)):'Invicto';
 const record=r=>[r.wins,r.draws,r.losses].join(' / ');
 const total=(rows,f)=>rows.reduce((a,r)=>a+f(r),0);
 function rate(rows){return fmt(100*total(rows,r=>r.wins)/total(rows,r=>r.wins+r.draws+r.losses))+'%'}
@@ -96,7 +102,7 @@ function render(){
  const w=worlds.find(w=>(!both||Number(w.armed)===+val('seasonMode'))&&w.seed===+val('seed')&&w.batch===+val('batch')&&w.rotation===+val('rot'));
  const first=key=>w.rows.filter(r=>r[key]===1).map(r=>name(r)+' ('+strategy(r)+')').join(', ');
  el('leaders').textContent='Primer puesto por XP · '+first('rank')+'   /   Más victorias en ataque · '+first('byWins');
- el('detail').innerHTML=[...w.rows].sort((a,b)=>a[val('sort')]-b[val('sort')]).map(r=>'<tr>'+[name(r),strategy(r),labels[r.policy],r.start,r.day30,r.day60,'<strong>'+r.rank+'</strong>',r.level,fmt(r.xp),record(r),record(r.defense),r.best].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ el('detail').innerHTML=[...w.rows].sort((a,b)=>val('sort')==='kda'?(kda(b)-kda(a)||a.rank-b.rank):a[val('sort')]-b[val('sort')]).map(r=>'<tr>'+[name(r),strategy(r),labels[r.policy],r.start,r.day30,r.day60,'<strong>'+r.rank+'</strong>',r.level,fmt(r.xp),showKda(r),record(r),record(r.defense),r.best].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
  el('detail').closest('.box').scrollTop=0;
 }
 document.querySelectorAll('select').forEach(s=>s.onchange=render);

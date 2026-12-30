@@ -1,6 +1,6 @@
 # Season standings and PvP records
 
-Open [the interactive standings](standings.html) for all 100 positions in each of 54 seasons. The [summary data](standings.json) also includes head-to-head results by investment plan, arrival cohort and shopping policy. The report uses cumulative lord XP as a provisional ranking. The [design](current-decisions.md) has no final seasonal scoring rule. Defense earns no XP. Rankings by wins in attack or by total wins are alternative views only. Ties share a place and skip the next place.
+Open [the interactive standings](standings.html) for all 100 positions in each of 54 seasons. The [summary data](standings.json) also includes head-to-head results by investment plan, arrival cohort and shopping policy. This historical report predates the [KDA tiebreaker](current-decisions.md) and uses cumulative lord XP alone. Defense earns no XP. Rankings by wins in attack or by total wins are alternative views only. Ties share a place and skip the next place.
 
 The run repeats the [equipment and trading experiment](equipment-trade.md). Every previously measured field matched the earlier 5,400 records. New counters capture defenses and opponents, plus XP on calendar days 30 and 60. Every PvP fight appears once as an attack and once as a defense. Count only attacks for the 4,436,625 unique matches.
 

@@ -8,7 +8,7 @@ Active in the V1 balance simulations (K).
 
 ## Action Limit
 
-V2 uses the [scaled limit with a 300-action ceiling](scaled-limit.md). The following formula applies to V1 and legacy runs.
+V2 uses the [scaled limit with a 350-action ceiling](scaled-limit.md). The following formula applies to V1 and legacy runs.
 
 ```text
 duelLimit = 100 + max(0, (attackerLordLevel + defenderLordLevel - 2) * 2)

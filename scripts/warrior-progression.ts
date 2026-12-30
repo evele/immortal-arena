@@ -55,8 +55,8 @@ export function grant(unit: Warrior, amount: number, source: "trainingXP" | "pvp
   while (unit.xp >= threshold(unit.level)) unit.level++;
 }
 
-export function shareVictory(survivors: Warrior[], pool: number, offset: number) {
-  if (!survivors.length) throw new Error("Victory requires survivors");
+export function sharePvpXP(survivors: Warrior[], pool: number, offset: number) {
+  if (!survivors.length) throw new Error("PvP XP requires surviving attackers");
   const count = survivors.length;
   const base = Math.floor(pool / count);
   for (let i = 0; i < count; i++) {

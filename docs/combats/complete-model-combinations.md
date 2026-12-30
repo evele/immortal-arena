@@ -86,7 +86,7 @@ Example:
 means:
 
 - `A`: Turn Frequency With Overflow
-- `C`: Random Uniform Targeting
+- `C`: Hated Race Priority with Uniform Selection
 - `D`: Linear Hit Resolution
 - `F`: Symmetric-Band Damage Roll
 - `H`: Flat Defense

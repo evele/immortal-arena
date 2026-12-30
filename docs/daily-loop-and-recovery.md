@@ -16,7 +16,8 @@ Training starts at current HP and all damage persists, regardless of the result.
 
 The [MVP 0 prototype](mvp-0-vertical-slice.md#wounds-and-recovery) uses free manual recovery. For the economy study, model the choice between paying the Apothecary to restore full HP now and waiting for automatic recovery.
 
-The healing cost depends directly on remaining HP. The same rule applies to every warrior. The confirmed rate is 2 HP per gold, rounded up per warrior.
+The healing cost depends directly on remaining HP. The same rule applies to every warrior. The confirmed rate is 2 HP per gold, rounded up per warrior. If the lord cannot afford the entire “Heal all” order, no warrior recovers HP and no gold is spent. The lord can still pay for individual treatments in full.
+
 See the [opening study](apothecary.md) for experimental prices, starting balances and reset intervals.
 The [90-day trial](season-recovery.md) combines training wounds, outgoing attacks and incoming defenses in the same economy. The [17-plan comparison](healing-balance.md) tests treatment prices and payment strategies with random recruitment and up to three daily visits.
 

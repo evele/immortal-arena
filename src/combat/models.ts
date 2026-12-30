@@ -46,6 +46,6 @@ export function buildV2Model() {
     ...buildCombatModel("ACEFPIKMN"),
     agilityEvasionRate: 1.2,
     speedEvasionRate: 0.12,
-    actionLimitPolicy: "scaled300" as const,
+    actionLimitPolicy: "scaled350" as const,
   };
 }

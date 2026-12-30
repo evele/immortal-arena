@@ -444,7 +444,7 @@ const summaries = modelCodes.map((modelCode) => {
   return left.dominanceSpread - right.dominanceSpread;
 });
 
-console.log(`Race all-vs-all analysis (catalog=${catalog}, limit=${scaled ? "scaled300" : "legacy"})`);
+console.log(`Race all-vs-all analysis (catalog=${catalog}, limit=${scaled ? "scaled350" : "legacy"})`);
 console.log(`${bucketLabel}s=${buckets.map((bucket) => (typeof bucket === "number" ? bucket : bucket.id)).join(", ")} seeds=${seedCount} start=${seedStart}`);
 if (defenseScale !== undefined) {
   console.log(`diminishingDefenseScale=${defenseScale}`);
@@ -466,7 +466,7 @@ if (write) {
     statScaleRules.length === 0
       ? ""
       : `-stat-scale-${statScaleRules.map((rule) => `${rule.race}-l${rule.minimumUnlockLevel}-${rule.stat}-${rule.scale}`.replaceAll(".", "_")).join("-")}`;
-  const baseName = `race-matchups-${mode}${args.original ? "" : "-" + catalog}${scaled ? "-scaled300" : ""}-${modelFilter ?? "all-models"}-${defenseScale === undefined ? "default-scale" : `K${defenseScale}`}${statScaleLabel}-hit-base-${LINEAR_HIT_BASE}-hit-step-${effectiveHitStep ?? "mixed"}-damage-roll-${damageRollLabel}-agility-evasion-${agilityEvasionLabel}-speed-evasion-${speedEvasionLabel}-${seedCount}seeds`;
+  const baseName = `race-matchups-${mode}${args.original ? "" : "-" + catalog}${scaled ? "-scaled350" : ""}-${modelFilter ?? "all-models"}-${defenseScale === undefined ? "default-scale" : `K${defenseScale}`}${statScaleLabel}-hit-base-${LINEAR_HIT_BASE}-hit-step-${effectiveHitStep ?? "mixed"}-damage-roll-${damageRollLabel}-agility-evasion-${agilityEvasionLabel}-speed-evasion-${speedEvasionLabel}-${seedCount}seeds`;
   await writeFile(
     `simulation-results/${baseName}.json`,
     JSON.stringify(
@@ -476,7 +476,7 @@ if (write) {
         seedCount,
         seedStart,
         catalog,
-        actionLimitPolicy: scaled ? "scaled300" : "legacy",
+        actionLimitPolicy: scaled ? "scaled350" : "legacy",
         defenseScale: effectiveDefenseScale,
         linearHitBase: LINEAR_HIT_BASE,
         linearHitStep: effectiveHitStep,
