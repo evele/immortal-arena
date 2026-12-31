@@ -87,8 +87,17 @@ Keep short dated entries. Label decisions, memories, source evidence and ideas s
 ## Tournaments (deferred)
 
 - **Original format.** The player recalls a weekly event where lords registered their warriors for a free-for-all until one warrior remained standing. Later editions grouped entrants into tiers by lord level. The [beginner guide](beginners-guide.md#the-tournament) says the gold entry fee increased with lord level.
-- **Prizes.** The player recalls gold prizes and an occasional [special item](items-and-equipment.md#special-non-market-item-source) for winning. The fee schedule, gold payouts, tier boundaries and item frequency for Immortal Arena remain open.
-- **Training question.** With free transfers, a lord could equip the same prize on each eligible warrior just before training. One rare weapon could then accelerate progression across the roster. When designing tournaments, consider ignoring special item bonuses during training, even if ordinary gear is allowed. This is a proposal only. Keep both ordinary training modes open.
+- **Original prizes.** The player recalls gold and occasionally a randomly selected [extraordinary item](items-and-equipment.md#special-non-market-item-source). At most one item was awarded per tournament, and the same item never appeared twice in a season. Whether items persisted between seasons is unknown.
+
+### 2026-12-31 · Tournament rules and proposed trials
+
+- Registration enters the lord's entire roster. Each warrior fights individually from full HP, including previously wounded warriors. Preserve racial hatred and normal equipment. Tournament HP and wounds never carry back. No XP. [Training](barehand-training.md) is already barehand.
+- Charge one entry fee per lord. Rank **warriors**, not lords, in reverse elimination order. Distribute 80% of fees using an [MTT ladder](tournaments.md); a lord collects all their warriors' prizes. Test scaling the fee by roster size only if larger armies show an advantage.
+- Extraordinary items cannot be sold for in-game gold. For a tournament prize trial, draw randomly without replacement across the season, at most one item per tournament. Decide whether brackets share that limit. The drop rate is open. Also consider a separate, much harder acquisition route instead of tournament drops.
+- Defer cross-season persistence and possible NFT transfers between accounts. Seasonal non-repetition concerns awards, not ownership limits.
+- Compare same-owner targeting from the start against excluding allies until only one lord remains. In the latter variant, filter by ownership before racial priority, then let the remaining warriors fight to a single survivor.
+- Compare open entry with the recalled lord-level brackets (1–25, 26–50, above 50). Compare weekly and fortnightly schedules later. The original equipment rules are uncertain. Start trials without extraordinary items; their eligibility in later tournaments remains open.
+- First replay identical rosters and seeds across targeting variants. Track each investment plan's share of wins versus entrants (both lords and warriors), attacks received per warrior, race distribution and unresolved fights. Then test brackets, recording how many distinct lords enter each. For repeat-win advantage, replay the same prize holder with ordinary gear versus the extraordinary replacement.
 
 ## 2026-12-23 · Apothecary and population
 

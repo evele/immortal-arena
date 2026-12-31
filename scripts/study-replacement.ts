@@ -1,7 +1,7 @@
 import { getStrongestUnlockedTemplateForRace } from "../src/combat/catalog.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { inventory, outfit, readMarket } from "./equipment.ts";
-import { grant, recruit, trainedStats } from "./warrior-progression.ts";
+import { grant, personalThreshold, recruit, trainedStats } from "./warrior-progression.ts";
 
 const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
 const rows = [];
@@ -14,7 +14,7 @@ for (const race of ["Human","Orc","Elf","Goblin","Dwarf"] as const) {
     for (const personal of [15,16]) {
       function side(keep: boolean) {
         const unit = recruit(keep ? previous : next);
-        if (keep) grant(unit, 150 * personal * (personal - 1), "trainingXP");
+        if (keep) grant(unit, personalThreshold(personal - 1), "trainingXP");
         const bag = inventory("mixed");
         const id = unit.template.id;
         const budget = keep ? cash : Math.max(0, cash - next.cost);

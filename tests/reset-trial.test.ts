@@ -41,3 +41,25 @@ test("six grants include the current reset and only the excess expires", () => {
   expect(replenish(balance, 7)).toEqual({bank: 37, expired: 0});
   expect(replenish(41, 7)).toEqual({bank: 42, expired: 6});
 });
+
+test("the optional daily training limit spans both resets, leaving excess in the bank", () => {
+  const starters = new Set<{ sessions: number }>();
+  const daily: number[][] = [];
+  const rows = season(0, 1001, 100000, false, false,
+    { focus: true, stat: "balanced", dailyTrainingLimit: 7 }, 50, undefined,
+    { resetHours: 12, interval: 15, policy: "control", hpPerGold: 2 }, 10, undefined, {
+      days: [1, 2],
+      observeShop(day, lord) {
+        if (day === 1 && lord.level === 1) starters.add(lord.units[0]!);
+      },
+      capture() { daily.push(Array.from(starters, w => w.sessions)); },
+    });
+  expect(daily[0]).toEqual(Array(10).fill(7));
+  // Replacements can occur after day one. Only continuing starters use another seven.
+  expect(daily[1]).toContain(14);
+  expect(daily[1]!.every(n => n >= 7 && n <= 14)).toBe(true);
+  for (const r of rows) {
+    const log = r.recovery!;
+    expect(log.trainingBank + log.missedTraining + r.progression!.sessions).toBe(log.trainingIssued);
+  }
+});

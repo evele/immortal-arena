@@ -2,11 +2,11 @@ import { pvpRecord, type BattleRecord } from "../src/standings.ts";
 import { cost, observe, type targeting } from "./rival-choice.ts";
 import { STARTING_GOLD, SEASON_DAYS, RESET_HOURS, replenish } from "../src/economy.ts";
 import { inventory, outfit, policies, veteran, type Market } from "./equipment.ts";
-import { recruit, sharePvpXP, train, trainedStats, trainingPayout, type Trial } from "./warrior-progression.ts";
+import { chooseTrainee, recruit, sharePvpXP, train, trainedStats, trainingPayout, type Trial } from "./warrior-progression.ts";
 import { createWarriorFromTemplate, getWarriorTemplatesForRace, getStrongestUnlockedTemplateForRace, getWarriorTemplateById } from "../src/combat/catalog.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import { SeededRng } from "../src/combat/random.ts";
-import type { Race, StatLine, WarriorTemplate } from "../src/combat/types.ts";
+import type { BattleSide, Race, StatLine, WarriorTemplate } from "../src/combat/types.ts";
 import { arrivals, threshold, curveThreshold, DEFAULT_LORD_CURVE, type WinCurve, type Population } from "./simulate-population.ts";
 import { Infirmary, ledger, loginTimes, resetVisits, sessionStart, type Recovery } from "./season-recovery.ts";
 
@@ -135,12 +135,15 @@ function buy(l: Lord, day: number, slotsFirst: boolean, keep?: ReturnType<typeof
   }
 }
 
-function army(l: Lord, trial?: Trial, weaknesses = false) {
+function army(l: Lord, trial?: Trial, weaknesses = false, barehand = false) {
   const id = String(l.id);
   const warriors = l.units.map((unit, i) => {
     const {template, sessions} = unit;
     const w = createWarriorFromTemplate(template, id + "-" + i, template.className);
-    if (trial) return { ...w, ...(weaknesses ? {matchup: unit.matchup} : {}), stats: trainedStats(unit, trial.stat, unit.equipment, trial.special) };
+    if (trial) return {
+      ...w, ...(weaknesses && !barehand ? { matchup: unit.matchup } : {}),
+      stats: trainedStats(unit, trial.stat, barehand ? undefined : unit.equipment, trial.special),
+    };
     const bonus = Math.min(25, Math.floor(sessions / 10));
     for (const key of Object.keys(w.stats) as (keyof StatLine)[]) {
       w.stats[key] = Math.round(w.stats[key] * (1 + bonus / 100));
@@ -154,7 +157,22 @@ export function battleGold(xp: number, percent = 50) {
   return Math.floor(xp * percent / 100);
 }
 
-export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | WinCurve = DEFAULT_LORD_CURVE, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; randomShopping?: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }, recovery?: Recovery, population: Population = 100, choices?: ReturnType<typeof targeting>[]) {
+export type TournamentEntry = BattleSide & { plan: string; level: number };
+type Snapshot = {
+  days: number[]; barehand?: boolean;
+  capture: (day: number, entries: TournamentEntry[]) => void;
+  observeShop?: (day: number, lord: Readonly<Lord>) => void;
+  trace?: {
+    lordId: number;
+    investment: (day: number, from: number, lord: Readonly<Lord>) => void;
+    reset: (day: number, from: number, lord: Readonly<Lord>, totals: {
+      issued: number; used: number; bank: number; expired: number; salary: number; pvp: number;
+      training: number; healing: number; equipment: number; resale: number;
+    }) => void;
+  };
+};
+
+export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | WinCurve = DEFAULT_LORD_CURVE, slotsFirst = false, catchUp = false, trial?: Trial, goldPercent = 50, gear?: { market: Market; armed: boolean; rotation: number; fillFirst: boolean; revised: boolean; randomShopping?: boolean; expanded?: boolean; permute?: boolean; onMilestone?: (team: ReturnType<typeof army>, gold: number) => void }, recovery?: Recovery, population: Population = 100, choices?: ReturnType<typeof targeting>[], snapshot?: Snapshot) {
   if (recovery && !trial) throw new Error("Timed recovery requires warrior progression");
   if (trial?.revivalCapPercent !== undefined && !recovery) throw new Error("Revival cap requires a healing tariff");
   const rng = new SeededRng(seed);
@@ -175,6 +193,10 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
   const shopping = gear?.randomShopping ? roster.map(l =>
     new SeededRng(400000 + 100 * seed + l.id + Math.floor(l.id / 100) * 1000000)) : undefined;
   function shop(l: Lord, day: number) {
+    purchase(l, day);
+    snapshot?.observeShop?.(day, l);
+  }
+  function purchase(l: Lord, day: number) {
     const bag = bags?.[l.id];
     if (!gear || !bag) return buy(l, day, slotsFirst, kept[l.id]);
     const before = [...l.units];
@@ -226,15 +248,35 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
   const clinic = recovery && new Infirmary(recovery);
   const logs = roster.map(ledger);
   const remaining = new Map<string, number>();
+  const limit = trial?.dailyTrainingLimit;
+  if (trial?.trainingFatigue === "gradual" && limit !== undefined)
+    throw new Error("Test gradual exhaustion separately from a hard limit");
+  if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1 || !clinic))
+    throw new Error("Daily training limit requires a positive integer and timed recovery");
+  // Object identity survives slot reordering. Midnight, not the 12h reset, clears usage.
+  const trainedToday = new Map<ReturnType<typeof recruit>, number>();
   function trainDaily(l: Lord, day: number, sessions = dailyTraining(l), last = true) {
     let missed = 0;
     const strongest = trial?.focus ? l.units.reduce((a,b) => a.template.cost >= b.template.cost ? a : b) : undefined;
     if (trial?.keepFrom && l.level >= trial.keepFrom) kept[l.id] ??= strongest;
     const protectedUnit = bags && veteran(l.units, bags[l.id]!.policy);
-    const target = protectedUnit ?? kept[l.id] ?? strongest;
+    const preference = trial?.trainingPreference;
+    const preferred = preference?.lordId === l.id && !(preference.untilBerserker && l.bought)
+      ? l.units.find(w => w.template.id === preference.template) : undefined;
+    const target = preferred ?? protectedUnit ?? kept[l.id] ?? strongest;
+    const style = trial?.trainingFatigue === "gradual" ? trial.trainingStyles?.[l.id] ?? "specialist" : undefined;
+    const queue = limit === undefined && !style ? undefined : [...l.units].sort((a, b) =>
+      Number(b === target) - Number(a === target) || b.template.cost - a.template.cost);
+    let next = 0;
     const total = totals[l.id]!;
     for (let i = 0; i < sessions; i++) {
-      const unit = target ?? l.units[(i + day) % l.units.length]!;
+      if (queue && limit !== undefined) {
+        while (next < queue.length && (trainedToday.get(queue[next]!) ?? 0) >= limit) next++;
+        if (next === queue.length) { missed += sessions - i; break; }
+      }
+      const unit = queue ? (style ? chooseTrainee(queue, trainedToday, style) : queue[next])
+        : target ?? l.units[(i + day) % l.units.length];
+      if (!unit) { missed += sessions - i; break; }
       if (!trial) { unit.sessions++; continue; }
       const before = unit.xp;
       const equipment = gear?.armed ? unit.equipment : undefined;
@@ -242,12 +284,21 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
       const max = clinic ? trainedStats(unit, trial.stat, equipment, trial.special).hp : 0;
       const hp = clinic?.prepare(unit, max, l, logs[l.id]!, "training", last);
       if (hp === 0) {
+        if (queue) {
+          if (style) queue.splice(queue.indexOf(unit), 1);
+          else next++;
+          i--;
+          continue;
+        }
         if (visits && target) { missed += sessions - i; break; }
         missed++;
         continue;
       }
+      const attempt = (trainedToday.get(unit) ?? 0) + 1;
       const outcome = train(unit, l.level, trial.stat, battleSeed, trial.tiered, equipment,
-        hp === undefined ? undefined : { currentHp: hp, remaining }, trial.adaptiveTrainer, trial.special);
+        hp === undefined ? undefined : { currentHp: hp, remaining }, trial.adaptiveTrainer, trial.special,
+        trial.personalCurve, trial.trainingFatigue, attempt);
+      if (queue || trial.trainingFatigue) trainedToday.set(unit, attempt);
       if (hp !== undefined) clinic!.damage(unit, hp - (remaining.get("a") ?? 0), "training");
       const quote = clinic ? Math.ceil(max / clinic.rules.hpPerGold) : 0;
       const reference = trial.capReferenceHpPerGold ? Math.ceil(max / trial.capReferenceHpPerGold) : quote;
@@ -428,7 +479,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
         if (survivorIds?.length) {
           const survivors = l.units.filter((_, i) => survivorIds.includes(team.warriors[i]!.id));
           const total = totals[l.id]!;
-          sharePvpXP(survivors, reward, total.pvpXP);
+          sharePvpXP(survivors, reward, total.pvpXP, trial?.personalCurve);
           total.survivors += survivors.length;
           total.pvpXP += reward;
           teams[l.id] = army(l, trial, gear?.revised);
@@ -446,6 +497,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
           if (l.level === berserker.unlockLordLevel) l.unlock = day;
           l.points++;
           invest(l, trial);
+          if (snapshot?.trace?.lordId === l.id) snapshot.trace.investment(day, from, l);
           shop(l, day);
           teams[l.id] = army(l, trial, gear?.revised);
           if (l.level === 50 || l.level === 55) gear?.onMilestone?.(teams[l.id]!, l.gold);
@@ -455,6 +507,17 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
           teams[l.id] = army(l, trial, gear?.revised);
         }
       }
+    }
+    const trace = snapshot?.trace;
+    if (trace) {
+      const l = roster[trace.lordId]!;
+      const log = logs[l.id]!, bag = bags?.[l.id], income = economy[l.id]!;
+      trace.reset(day, from, l, {
+        issued: log.trainingIssued, used: totals[l.id]!.sessions, bank: log.trainingBank,
+        expired: log.missedTraining, salary: income.salaryGold, pvp: income.battleGold,
+        training: totals[l.id]!.trainingIncome, healing: log.trainingGold + log.pvpGold,
+        equipment: bag?.spent ?? 0, resale: bag?.proceeds ?? 0,
+      });
     }
     if (visits) for (const { l, first, visit, state } of events) {
       if (!first || visit) continue;
@@ -474,6 +537,7 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
     }
   }
   for (let day = 1; day <= SEASON_DAYS; day++) {
+    trainedToday.clear();
     const active = roster.filter(l => l.start <= day);
     if (period === 720 && visits) {
       // Draw once per day in stable ID order, then split the same visits across resets.
@@ -482,6 +546,9 @@ export function season(batch: 0 | 5 | 10, seed: number, winsRequired: number | W
       runWindow(day, [...active], 720, times);
     } else {
       for (let from = 0; from < 1440; from += period) runWindow(day, [...active], from);
+    }
+    if (snapshot?.days.includes(day)) {
+      snapshot.capture(day, active.map(l => ({ ...army(l, trial, gear?.revised, snapshot.barehand), plan: l.plan })));
     }
     for (const l of active) {
       const log = logs[l.id]!;

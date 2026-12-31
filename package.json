@@ -10,6 +10,7 @@
     "study:recovery-stages": "bun run scripts/study-recovery-stages.ts",
     "study:activity": "bun run scripts/study-activity.ts",
     "study:balance": "bun run scripts/study-balance.ts",
+    "study:tournaments": "bun run scripts/study-tournaments.ts",
     "report:recovery-stages": "bun run scripts/report-recovery-stages.ts",
     "study:army-healing": "bun run scripts/study-army-healing.ts",
     "study:gold": "bun run scripts/study-gold.ts",

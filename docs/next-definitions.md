@@ -12,6 +12,10 @@ This file tracks what must be defined next before or during early implementation
 
 ## Next work
 
+**Warrior progression:** [Level 100 calibration](training.md#level-100-calibration) reached 0.104% of recruits across 12 mixed seasons with zero-floor fatigue. Use the calibrated curve for new runs. Recheck tournament balance on these rosters; level 100 effects remain open.
+
+**Tournament follow-up (2026-12-31):** [Barehand replay](tournaments.md#barehand-tournament-replay): Dwarf Berserkers won all 2,000 unrestricted open replays on days 60 and 90. Isolate class availability, personal progression and racial targeting across more seasons. One fee per lord, individual warrior placements, 80% MTT pool. Compare matched rosters within levels before adjusting fees. Test repeat wins with Soul Carver and alternative acquisition routes. See [design decisions](design-notes.md#tournaments-deferred).
+
 1. Build the [playable off-chain prototype](mvp-0-vertical-slice.md). Start with creating a lord, buying a starter with the initial 750 gold and persisting both. Then connect the arena, battle log, anonymous defense summary, rewards and recovery.
 2. Before competitive seasons, decide what carries over between seasons. The simulator currently treats undefeated participants as tied above finite KDA at equal XP, gives idle lords zero KDA and shares places on a double tie.
 3. Implement [private rival notes](#planned-feature-private-notes-on-rival-lords) when adding the arena tools.
@@ -59,7 +63,7 @@ Review the [agent trial](lord-agents.md) before opening external access. Decide 
 - Example battle/training logs.
 - Original market unlock rhythm.
 - Salary, reset, and attack stacking behavior.
-- Tournaments, fame, seasons and special attributes are outside MVP 0. Revisit [prizes and training restrictions](design-notes.md#tournaments-deferred) when designing tournaments.
+- Tournaments, fame, seasons and special attributes are outside MVP 0. See [tournament rules and proposed trials](design-notes.md#tournaments-deferred).
 
 ## Historical studies
 
