@@ -12,6 +12,11 @@ This file tracks what must be defined next before or during early implementation
 
 ## Next work
 
+1. [Tournaments](design-notes.md#tournaments-deferred). Review the original format and decide how registration, brackets, combat and prizes should work.
+2. [Special weapons](items-and-equipment.md#special-non-market-item-source). Review the original weapons and decide their effects and how players obtain them, including possible tournament rewards.
+
+## Later work
+
 1. Build the [playable off-chain prototype](mvp-0-vertical-slice.md). Start with creating a lord, buying a starter with the initial 750 gold and persisting both. Then connect the arena, battle log, anonymous defense summary, rewards and recovery.
 2. Before competitive seasons, decide what carries over between seasons. The simulator currently treats undefeated participants as tied above finite KDA at equal XP, gives idle lords zero KDA and shares places on a double tie.
 3. Implement [private rival notes](#planned-feature-private-notes-on-rival-lords) when adding the arena tools.

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternativas de diseño · Immortal Arena</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  --bg: #1e2026;
+  --panel: #272a32;
+  --stage: radial-gradient(ellipse at 50% 85%, #373c48 0%, #1d2027 72%);
+  --ink: #efe7d6;
+  --soft: #b2b0ab;
+  --gold: #d8ae68;
+  --line: #464852;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, sans-serif;
+}
+body.light {
+  --bg: #ddd4c2;
+  --panel: #ebe3d3;
+  --stage: radial-gradient(ellipse at 50% 85%, #f5ebd5 0%, #cbbca0 78%);
+  --ink: #241d1f;
+  --soft: #594f4d;
+  --gold: #8c6122;
+  --line: #b4a78f;
+}
+main { width: min(1320px, 94%); margin: auto; padding: 32px 0 64px; }
+header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line); padding-bottom: 18px;
+}
+.eyebrow {
+  display: block; font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold);
+}
+h1 { margin: 4px 0 0; font: 700 clamp(26px, 3.6vw, 38px)/1.12 Georgia, serif; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button, .back {
+  font: inherit; font-size: 13px; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 5px; padding: 9px 14px; cursor: pointer; text-decoration: none;
+}
+button:hover, .back:hover { border-color: var(--gold); }
+button[aria-pressed=true] { background: var(--gold); color: #171412; border-color: var(--gold); }
+p.lead { color: var(--soft); max-width: 72ch; margin: 16px 0 0; }
+
+section { margin-top: 44px; }
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;
+}
+h2 { margin: 0; font: 700 24px/1.2 Georgia, serif; }
+.meta { font-size: 12px; color: var(--gold); letter-spacing: 0.4px; }
+.stats { width: 100%; font-size: 12px; color: var(--soft); margin-top: 4px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+figure {
+  margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.stage {
+  display: grid; place-items: center; padding: 20px 14px;
+  background: var(--stage); border-bottom: 1px solid var(--line);
+}
+.stage img {
+  display: block; width: auto; height: min(520px, 52vw); max-width: 100%;
+  filter: drop-shadow(0 8px 10px #0007);
+}
+figcaption { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.tag {
+  font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+}
+h3 { margin: 0 0 6px; font: 700 19px/1.2 Georgia, serif; }
+figcaption p { margin: 0 0 14px; font-size: 13.5px; color: var(--soft); }
+.slots { margin-top: auto; display: flex; gap: 10px; align-items: flex-end; }
+.slot {
+  position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--stage);
+}
+.slot img {
+  position: absolute; left: 50%; top: 50%; height: 118%; width: auto; max-width: none;
+  transform: translate(-50%, -50%) rotate(40deg);
+}
+.slot-lbl { font-size: 11px; color: var(--soft); align-self: center; margin-left: 2px; }
+
+footer {
+  margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--soft); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .stage img { height: 420px; }
+}
+</style>
+<body>
+<main>
+  <header>
+    <div>
+      <span class="eyebrow">Immortal Arena · Estudio visual</span>
+      <h1>Tres armas del catálogo, tres alternativas cada una</h1>
+    </div>
+    <div class="actions">
+      <a class="back" href="../index.html">Ver Armería</a>
+      <button id="bg" aria-pressed="false">Fondo claro</button>
+    </div>
+  </header>
+  <p class="lead">
+    Propuestas nuevas generadas aparte de <code>estilos/</code> y <code>pintadas/</code> para tres piezas del catálogo de <code>docs/items-and-equipment.md</code> que todavía no tenían variantes: <strong>Soul Slicer</strong>, <strong>Storm hammer</strong> y <strong>Soul Piercer</strong>. Cada tarjeta incluye vista previa diagonal en tamaños de inventario (48 px y 80 px).
+  </p>
+  <div id="content"></div>
+  <footer>
+    <span>9 imágenes nuevas (480 × 1200 px, WebP transparente) · carpeta <code>assets/weapons/alternativas/</code></span>
+    <span>No modifica combate ni los atlas actuales.</span>
+  </footer>
+</main>
+<script>
+const GROUPS = [
+  {
+    name: 'Soul Slicer',
+    meta: 'Torneo · Espada · Nivel 30 · SLASHING',
+    stats: 'Daño 50 · Defensa 100 · Precisión 30 · Agilidad 70 · Velocidad 75',
+    items: [
+      { file: 'soul-slicer-espectral', tag: 'Alternativa A', title: 'Espectral', desc: 'Hoja hendida de acero frío con núcleo cian brillante, puentes flotantes y guarda alada de hierro oscuro.' },
+      { file: 'soul-slicer-solar', tag: 'Alternativa B', title: 'Segadora de Oro', desc: 'Espadón ceremonial con nervadura central dorada, guarda solar con rayos, gema carmesí y pomo de disco.' },
+      { file: 'soul-slicer-obsidiana', tag: 'Alternativa C', title: 'Filo de Obsidiana', desc: 'Hoja curva dentada de hierro volcánico con veta amatista, colmillos en la guarda y pomo en garra.' },
+    ],
+  },
+  {
+    name: 'Storm hammer',
+    meta: 'Mercado · Martillo · Nivel 41 · 20.008 oro · BASHING',
+    stats: 'Daño 119 · Defensa 16 · Precisión 48 · Agilidad 50 · Velocidad 95',
+    items: [
+      { file: 'storm-hammer-yunque', tag: 'Alternativa A', title: 'Yunque Celeste', desc: 'Cabeza octagonal pesada de acero con zunchos de bronce remachados y grietas de relámpago azulado.' },
+      { file: 'storm-hammer-tempestad', tag: 'Alternativa B', title: 'Maza de Tempestad', desc: 'Doble tambor cilíndrico con aletas radiales flanqueando una esfera eléctrica encerrada en jaula de bronce.' },
+      { file: 'storm-hammer-viento', tag: 'Alternativa C', title: 'Martillo de Viento Negro', desc: 'Perfil angular de hierro oscuro con placas en chevrón doradas, aguja pararrayos y vetas de ámbar.' },
+    ],
+  },
+  {
+    name: 'Soul Piercer',
+    meta: 'Torneo · Arco · Nivel 30 · PIERCING',
+    stats: 'Daño 50 · Defensa 30 · Precisión 100 · Agilidad 70 · Velocidad 75',
+    items: [
+      { file: 'soul-piercer-hueso', tag: 'Alternativa A', title: 'Arco de Hueso Pálido', desc: 'Palas recurvas de marfil tallado con espinas dorsales y gema espectral cian engarzada en el cuerpo.' },
+      { file: 'soul-piercer-elfico', tag: 'Alternativa B', title: 'Recurvo Elfo-Ámbar', desc: 'Compuesto estilizado de laca esmeralda con casquillos y refuerzos de oro, y joya ámbar en la guarda.' },
+      { file: 'soul-piercer-ceniza', tag: 'Alternativa C', title: 'Arco de Ceniza Violeta', desc: 'Arco angular de hierro negro con filo dorsal de acero, costura amatista y empuñadura carmesí.' },
+    ],
+  },
+];
+
+document.getElementById('content').innerHTML = GROUPS.map(g => `
+  <section>
+    <div class="sec-head">
+      <h2>${g.name}</h2>
+      <span class="meta">${g.meta}</span>
+      <div class="stats">${g.stats}</div>
+    </div>
+    <div class="grid">
+      ${g.items.map(it => `
+        <figure>
+          <a class="stage" href="img/${it.file}.webp">
+            <img src="img/${it.file}.webp" width="480" height="1200" alt="${g.name} — ${it.title}">
+          </a>
+          <figcaption>
+            <span class="tag">${it.tag}</span>
+            <h3>${it.title}</h3>
+            <p>${it.desc}</p>
+            <div class="slots">
+              <div class="slot" style="width:48px;height:48px"><img src="img/${it.file}.webp" alt=""></div>
+              <div class="slot" style="width:80px;height:80px"><img src="img/${it.file}.webp" alt=""></div>
+              <span class="slot-lbl">48 / 80 px</span>
+            </div>
+          </figcaption>
+        </figure>
+      `).join('')}
+    </div>
+  </section>
+`).join('');
+
+const bg = document.getElementById('bg');
+bg.onclick = () => {
+  const light = document.body.classList.toggle('light');
+  bg.setAttribute('aria-pressed', String(light));
+  bg.textContent = light ? 'Fondo oscuro' : 'Fondo claro';
+};
+</script>
+</body>
+</html>

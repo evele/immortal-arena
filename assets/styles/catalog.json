@@ -1,0 +1,229 @@
+{
+  "project": "Immortal Arena",
+  "area": "weapon-style-catalog",
+  "status": "propuesta visual",
+  "separadoDe": "assets/weapons (atlas PNG + arsenal.css)",
+  "nota": "Catálogo de diseños de armas comparando 4 estilos artísticos. No afecta lógica de combate ni estadísticas.",
+  "estilos": [
+    {
+      "id": "fantasia-pintada-clasica",
+      "nombre": "Fantasía pintada clásica",
+      "descripcion": "Textura de pincel, metales con brillo y siluetas detalladas. Acompaña el tono de fantasía del juego y la línea actual.",
+      "pincel": "visible, trazo suelto",
+      "metales": "brillo especular, reflejos dorados/plateados",
+      "usoRecomendado": "armas estándar del mercado y progresión principal"
+    },
+    {
+      "id": "pixel-art-fantasia",
+      "nombre": "Pixel art de fantasía",
+      "descripcion": "Siluetas claras y paleta limitada, pensado para sprites pequeños. Identidad retro y reconocimiento rápido en pantalla.",
+      "pincel": "pixeles nítidos, antialiasing mínimo",
+      "metales": "colores planos con 2-3 tonos de brillo",
+      "usoRecomendado": "UI de inventario, iconos de equipamiento, sprites en pantalla"
+    },
+    {
+      "id": "ilustracion-grimorio",
+      "nombre": "Ilustración de grimorio",
+      "descripcion": "Tinta, sombreado con tramas (hachurado/punto) y colores apagados. Página de bestiario o manual antiguo.",
+      "pincel": "tinta sobre papel pergamino, trama visible",
+      "metales": "grises mates con trazos de grabado",
+      "usoRecomendado": "retratos, fichas de objetos, enciclopedia del señor"
+    },
+    {
+      "id": "arte-cartas-coleccionables",
+      "nombre": "Arte de cartas coleccionables",
+      "descripcion": "Composición dramática, luz intensa y detalles ornamentales. Presencia de guerrero; reservado para piezas especiales.",
+      "pincel": "pintura digital pulida, iluminación cinematográfica",
+      "metales": "reflejos intensos, gemas y grabados ornamentales",
+      "usoRecomendado": "armas legendarias, premios de torneo, piezas únicas"
+    }
+  ],
+  "armas": [
+    {
+      "id": "espada-oxidada",
+      "nombre": "Espada Oxidada",
+      "familia": "Espadas",
+      "empunadura": "Una mano",
+      "nivel": 1,
+      "precioOro": 189,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Hoja ancha con óxido pardo sobre acero brillante, puntera desgastada, empuñadura de cuero curado. Brillo metálico en el filo.",
+          "paleta": ["#8b5a2b", "#b0a8a0", "#d9c7a3", "#4a3a2a"],
+          "detalleClave": "trazo de pincel visible en el filo, reflejo dorado tenue"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "Silvueta de 16x48 px, hoja gris con óxido marrón en un par de píxeles, empuñadura negra. Bordes nítidos.",
+          "paleta": ["#7a6a5a", "#a0a0a0", "#2a2a2a", "#d0d0d0"],
+          "detalleClave": "2 píxeles de brillo blanco en el filo superior"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Dibujo a tinta sobre pergamino, hoja con líneas de hachurado para el óxido, sombra cruzada en la empuñadura.",
+          "paleta": ["#e8dcc4", "#5a4a3a", "#2a2222", "#8a7a6a"],
+          "detalleClave": "sombreado por trama (cross-hatch) en lugar de degradado"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Composición dramática, espada elevada contra luz trasera intensa, óxido brillante como joya, empuñadura ornamentada con filigrana.",
+          "paleta": ["#ffd700", "#ff6b35", "#1a1a2e", "#e0e0e0"],
+          "detalleClave": "luz de fondo (rim light) y gemas en la cruz de la empuñadura"
+        }
+      }
+    },
+    {
+      "id": "hacha-de-guerra",
+      "nombre": "Hacha de Guerra",
+      "familia": "Hachas",
+      "empunadura": "Una mano",
+      "nivel": 5,
+      "precioOro": 1025,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Cabeza ancha de doble filo con grava en el ojo, mango de roble con vetas, brillo metálico en el canto.",
+          "paleta": ["#6b4226", "#a0a0a0", "#d9c7a3", "#3a2a1a"],
+          "detalleClave": "brillo especular en el filo, textura de madera visible"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "16x32 px, cabeza gris con borde oscuro, mango marrón en 2 px de ancho, silueta compacta.",
+          "paleta": ["#8b5a2b", "#707070", "#4a4a4a", "#e0e0e0"],
+          "detalleClave": "un píxel blanco en la punta del filo para brillo"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Grabado a tinta, hachado en la cabeza del hacha, líneas cruzadas en el mango, fondo de página envejecida.",
+          "paleta": ["#e8dcc4", "#4a3a3a", "#1a1212", "#7a6a5a"],
+          "detalleClave": "trama densa para el metal pesado, tinta espesa en el filo"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Hacha elevada con humo alrededor, fuego tenue en el filo, mango con runas brillantes, luz dramática desde arriba.",
+          "paleta": ["#ff4500", "#ffd700", "#2a1a1a", "#f0f0f0"],
+          "detalleClave": "resplandor en el filo, partículas de humo y chispas"
+        }
+      }
+    },
+    {
+      "id": "martillo-de-guerra",
+      "nombre": "Martillo de Guerra",
+      "familia": "Martillos",
+      "empunadura": "Dos manos",
+      "nivel": 15,
+      "precioOro": 4200,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Cabeza maciza de hierro con púa opuesta, mango largo de fresno, cinturones de cuero, brillo en la cara de golpeo.",
+          "paleta": ["#707070", "#5a422a", "#d0c0a0", "#3a2a1a"],
+          "detalleClave": "reflejo en la cara plana del martillo, textura de cuero"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "24x48 px, cabeza gris oscuro rectangular, mango marrón, púa gris en un extremo. Silueta maciza y clara.",
+          "paleta": ["#505050", "#705030", "#a0a0a0", "#2a2a2a"],
+          "detalleClave": "2 píxeles de brillo en la cara de golpeo"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Tinta y plumín, cabeza de martillo con líneas de grabado, mango con trazos cruzados, papel con manchas de tinta.",
+          "paleta": ["#e8dcc4", "#3a3a3a", "#2a2222", "#6a5a4a"],
+          "detalleClave": "sombreado lineal en lugar de volumen pintado"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Martillo levantado con relámpago en la cabeza, mango ornamentado con metales dorados, composición baja y amenazadora.",
+          "paleta": ["#ffd700", "#a0a0a0", "#1a1a2e", "#40e0d0"],
+          "detalleClave": "rayo azul en la cabeza, brillo intenso en el metal"
+        }
+      }
+    },
+    {
+      "id": "alabarda",
+      "nombre": "Alabarda",
+      "familia": "Armas de asta",
+      "empunadura": "Asta",
+      "nivel": 30,
+      "precioOro": 12000,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Hoja curvada con púa superior y gancho trasero, asta larga con refuerzos de hierro, brillo en el filo y la púa.",
+          "paleta": ["#8b7050", "#909090", "#d0c0a0", "#4a4030"],
+          "detalleClave": "reflejo en la hoja, detalle en los refuerzos de la asta"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "12x64 px, asta marrón delgada, cabeza gris con pico y hoja en un extremo. Silueta larga y reconocible.",
+          "paleta": ["#8b5a2b", "#707070", "#4a4a4a", "#e0e0e0"],
+          "detalleClave": "un píxel de brillo en el pico superior"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Dibujo de bestiario, alabarda en diagonal sobre pergamino, hachado en la hoja y la púa, tinta diluida en la asta.",
+          "paleta": ["#e8dcc4", "#4a3a3a", "#2a2222", "#8a7a6a"],
+          "detalleClave": "trama para volumen, líneas de tinta fina en la hoja"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Alabarda erguida contra cielo tormentoso, luz cenital en la hoja, asta con oropel y gemas, composición heroica.",
+          "paleta": ["#ffd700", "#e0e0e0", "#1a1a2e", "#8b0000"],
+          "detalleClave": "luz cenital, detalles ornamentales en la asta"
+        }
+      }
+    },
+    {
+      "id": "arco-largo",
+      "nombre": "Arco Largo",
+      "familia": "Arcos",
+      "empunadura": "Arco",
+      "nivel": 3,
+      "precioOro": 529,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Madera de tejo curvada con vetas visibles, cuerda de cáñamo trenzada, brillo en el barniz de la madera.",
+          "paleta": ["#5a3a2a", "#8b7050", "#d0c0a0", "#2a1a1a"],
+          "detalleClave": "barniz brillante en el arco, textura de la cuerda"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "16x32 px, curva del arco en marrón, cuerda gris en el centro. Silueta de tensión clara.",
+          "paleta": ["#8b5a2b", "#a0a0a0", "#5a3a2a", "#2a2a2a"],
+          "detalleClave": "cuerda de un píxel de ancho en gris claro"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Grabado en tinta, arco con líneas de vetas cruzadas, cuerda con trazos finos, fondo de página amarillenta.",
+          "paleta": ["#e8dcc4", "#5a4a3a", "#2a2222", "#8a7a6a"],
+          "detalleClave": "hachado para la curvatura de la madera"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Arco tensado con flecha de luz, partículas doradas flotando, cuerda brillante, luz de fondo dramática.",
+          "paleta": ["#ffd700", "#8b5a2b", "#1a1a2e", "#f0f0f0"],
+          "detalleClave": "flecha de energía luminosa, brillo en la cuerda"
+        }
+      }
+    },
+    {
+      "id": "baco-de-runas",
+      "nombre": "Báculo de Runas",
+      "familia": "Báculos",
+      "empunadura": "Báculo",
+      "nivel": 20,
+      "precioOro": 6400,
+      "estilos": {
+        "fantasia-pintada-clasica": {
+          "tratamiento": "Madera oscura con punta de cristal, runas talladas brillando tenuemente, nudos en la madera, brillo en el cristal.",
+          "paleta": ["#3a2a2a", "#8b7050", "#d0c0a0", "#a0d0f0"],
+          "detalleClave": "cristal azul en la punta, runas con brillo tenue"
+        },
+        "pixel-art-fantasia": {
+          "tratamiento": "12x64 px, báculo marrón vertical, punta azul brillante de 2 px. Silueta fina y vertical.",
+          "paleta": ["#8b5a2b", "#a0c0f0", "#5a3a2a", "#2a2a2a"],
+          "detalleClave": "punta azul de 2 píxeles en el extremo superior"
+        },
+        "ilustracion-grimorio": {
+          "tratamiento": "Tinta sobre pergamino, báculo con líneas de tallado, cristal con sombreado lineal, manchas de tinta en el papel.",
+          "paleta": ["#e8dcc4", "#3a3a3a", "#2a2222", "#6a7a8a"],
+          "detalleClave": "sombreado lineal en el cristal, tinta espesa en la madera"
+        },
+        "arte-cartas-coleccionables": {
+          "tratamiento": "Báculo elevando energía azul, runas flotantes brillantes, nubes de magia, luz intensa desde la punta del cristal.",
+          "paleta": ["#40e0d0", "#ffd700", "#1a1a2e", "#f0f0f0"],
+          "detalleClave": "energía mágica flotante, runas brillantes alrededor"
+        }
+      }
+    }
+  ],
+  "comparacion": {
+    "fantasia-pintada-clasica": "Línea actual del juego; equilibrio entre detalle y legibilidad; apta para la armería principal.",
+    "pixel-art-fantasia": "Mejor para iconos pequeños y UI; reconocimiento rápido de raza/arma a distancia.",
+    "ilustracion-grimorio": "Ideal para fichas de objeto y bestiario; tono antiguo y serio.",
+    "arte-cartas-coleccionables": "Reservado para piezas especiales/leggendarias; mayor impacto visual, costo de producción más alto."
+  }
+}

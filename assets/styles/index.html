@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Estilos de Armas · Immortal Arena</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0%, #23262d 0%, #0f1117 80%);
+  color: #eaddc8;
+  font: 15px system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+main { width: min(1180px, 94%); margin: auto; padding: 34px 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #7a5a3580; padding: 0 0 16px; margin-bottom: 24px; }
+h1 { margin: 4px 0 0; font: 40px Georgia, serif; }
+.badge { font: 10px system-ui; letter-spacing: 2px; text-transform: uppercase; color: #d2ab72; }
+p.sub { color: #b7b2aa; line-height: 1.5; margin: 6px 0 0; max-width: 70ch; }
+a { color: #e1b774; text-decoration: underline; }
+
+/* Navegación de estilos */
+.nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+.nav button {
+  background: #16181f; color: #c9bfaf; border: 1px solid #5d4f3a; border-radius: 4px;
+  padding: 8px 12px; cursor: pointer; font: 12px system-ui;
+}
+.nav button.active, .nav button:hover { color: #17151a; background: #d9b97c; border-color: #d9b97c; }
+
+/* Rejilla */
+section { overflow: auto; }
+h2 {
+  margin: 24px 0 10px; letter-spacing: 2px; text-transform: uppercase;
+  font: 10px system-ui; color: #d2ab72;
+}
+.rack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+article {
+  text-align: center; border: 1px solid #4a3f31; border-radius: 6px; background: #181a20;
+  padding: 0 0 14px; display: flex; flex-direction: column; align-items: center;
+}
+.estilo-chip {
+  font: 9px system-ui; letter-spacing: 1px; text-transform: uppercase; color: #d2ab72;
+  border: 1px solid #6b5a45; border-radius: 3px; padding: 3px 8px; margin: 10px 0 4px;
+  background: #24262e;
+}
+svg.weapon { width: 110px; height: 110px; display: block; margin: 0 auto 10px; filter: drop-shadow(0 2px 1px #0004); }
+h3 { overflow-wrap: anywhere; margin: 4px 0 3px; font: clamp(13px, 1.5vw, 17px) Georgia, serif; text-wrap: balance; }
+.em { color: #d8a85e; font: 11px system-ui; display: block; margin-bottom: 6px; }
+.small { color: #cbbda3; font-size: 10px; line-height: 1.4; margin-bottom: 6px; }
+.nota { font-size: 9.5px; color: #9a8f7f; margin-top: 6px; max-width: 130px; }
+
+/* Comparativa por estilo */
+.comparador { margin-top: 34px; border: 1px solid #4a3f31; border-radius: 6px; background: #181a20; padding: 16px; }
+.comparador h3.title { margin: 0 0 14px; font: 13px Georgia, serif; color: #eaddc8; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.col { border: 1px solid #3a3026; border-radius: 4px; padding: 10px; background: #121318; }
+.col .est { font: 9px system-ui; text-transform: uppercase; letter-spacing: 1px; color: #d2ab72; margin-bottom: 8px; }
+.col .muestra { width: 72px; height: 72px; margin: 0 auto 8px; display: block; filter: drop-shadow(0 1px 1px #0003); }
+.col p { font-size: 10.5px; color: #b7b2aa; line-height: 1.45; }
+
+footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid #544839; font-size: 10px; letter-spacing: 1px; color: #b7b2aa; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .rack, .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { --weapon-size: min(55vw, 300px); }
+}
+@media (max-width: 520px) {
+  .rack, .cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <span class="badge">Immortal Arena · Estudio de estilos</span>
+    <h1>Catálogo de Armas por Estilo</h1>
+  </div>
+  <nav><a href="../index.html">← Volver a Armería (línea actual)</a></nav>
+</header>
+<p class="sub">Diseños de armas comparando cuatro tratamientos artísticos. Cada arma se muestra en los cuatro estilos para comparar lectura de silueta, paleta y presencia. Separado del catálogo de combate (<code>src/combat</code>) y del catálogo de activos actual (<code>assets/weapons</code>).</p>
+
+<nav class="nav" aria-label="Filtrar por estilo">
+  <button class="active" data-estilo="todos">Todos los estilos</button>
+  <button data-estilo="fantasia-pintada-clasica">Fantasía pintada clásica</button>
+  <button data-estilo="pixel-art-fantasia">Pixel art</button>
+  <button data-estilo="ilustracion-grimorio">Grimorio</button>
+  <button data-estilo="arte-cartas-coleccionables">Cartas coleccionables</button>
+</nav>
+
+<section id="grid"></section>
+
+<div class="comparador">
+  <h3 class="title">Comparativa directa — misma arma, cuatro estilos</h3>
+  <div class="cols">
+    <div class="col">
+      <span class="est">Fantasía pintada clásica</span>
+      <svg class="muestra" viewBox="0 0 72 72" role="img" aria-label="Martillo estilo clásico">
+        <rect width="72" height="72" rx="6" fill="#1b1d24"/>
+        <path d="M36 20 L44 28 L36 36 L28 28 Z" fill="#9aa0a6" stroke="#5a6066" stroke-width="2"/>
+        <path d="M36 36 L36 56" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="36" cy="20" r="2" fill="#d4af37"/>
+      </svg>
+      <p>Textura de pincel visible, metales con brillo especular y silueta detallada. Reflejo en la cara de golpeo y vetas en el mango.</p>
+    </div>
+    <div class="col">
+      <span class="est">Pixel art de fantasía</span>
+      <svg class="muestra" viewBox="0 0 72 72" role="img" aria-label="Martillo estilo pixel">
+        <rect width="72" height="72" rx="6" fill="#1b1d24"/>
+        <rect x="30" y="22" width="12" height="6" rx="1" fill="#6b7280"/>
+        <rect x="32" y="28" width="8" height="12" rx="1" fill="#4b5563"/>
+        <rect x="34" y="40" width="4" height="16" fill="#92400e"/>
+        <rect x="36" y="22" width="2" height="2" fill="#e5e7eb"/>
+      </svg>
+      <p>Silueta clara y paleta limitada (4 tonos). Pensada para sprites pequeños; se lee rápido en pantalla e inventario.</p>
+    </div>
+    <div class="col">
+      <span class="est">Ilustración de grimorio</span>
+      <svg class="muestra" viewBox="0 0 72 72" role="img" aria-label="Martillo estilo grimorio">
+        <rect width="72" height="72" rx="6" fill="#e8ddc4"/>
+        <path d="M36 18 L42 26 L36 34 L30 26 Z" fill="none" stroke="#5a4a3a" stroke-width="2"/>
+        <path d="M36 34 L36 54" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="33" y1="22" x2="39" y2="30" stroke="#5a4a3a" stroke-width="1.5"/>
+        <line x1="39" y1="22" x2="33" y2="30" stroke="#5a4a3a" stroke-width="1.5"/>
+      </svg>
+      <p>Tinta y sombreado por trama (hachurado) sobre papel envejecido. Colores apagados, tono de manual antiguo.</p>
+    </div>
+    <div class="col">
+      <span class="est">Cartas coleccionables</span>
+      <svg class="muestra" viewBox="0 0 72 72" role="img" aria-label="Martillo estilo CCG">
+        <rect width="72" height="72" rx="6" fill="#141620"/>
+        <path d="M36 14 L44 22 L36 30 L28 22 Z" fill="#c7c7c7" stroke="#ffd700" stroke-width="2"/>
+        <circle cx="36" cy="18" r="3" fill="#ffd700" filter="blur(1px)"/>
+        <path d="M36 30 L36 50" stroke="#b8860b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="36" cy="46" r="1.5" fill="#ffd700"/>
+      </svg>
+      <p>Composición dramática y luz intensa. Reflejos ornamentales y gemas; reservado para piezas especiales o legendarias.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Estudio de armas · estilos · 04 · 24 piezas (6 armas × 4 estilos)</span>
+  <span>diseño visual · no afecta combate ni estadísticas</span>
+</footer>
+
+<script>
+const grid = document.getElementById('grid');
+let weapons;
+fetch('./catalog.json').then(r=>r.json()).then(w=>{weapons=w; render('todos');}).catch(e=>console.error(e));
+const buttons = document.querySelectorAll('.nav button');
+
+function render(filtro) {
+  for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.estilo === filtro);
+  const lista = filtro === 'todos' ? weapons.armas : weapons.armas.filter(a => true); // todas tienen los 4 estilos
+  grid.innerHTML = lista.map(arma => {
+    const celdas = Object.entries(arma.estilos).map(([estilo, diseno]) => {
+      const activo = filtro === 'todos' || filtro === estilo;
+      return `<div class="celda${activo ? '' : ' oculta'}">
+        <div class="estilo-chip">${disenoNombre(estilo)}</div>
+        ${armaSVG(arma.id, estilo)}
+        <h3>${arma.nombre}</h3>
+        <span class="em">${diseno.empunadura || arma.empunadura}</span>
+        <div class="small">Nv. ${arma.nivel} · ${arma.precioOro?.toLocaleString('es-AR') ?? '—'} oro</div>
+        <p class="nota">${diseno.detalleClave}</p>
+      </div>`;
+    }).join('');
+    return `<article>${celdas}</article>`;
+  }).join('');
+}
+function disenoNombre(id){
+  const m = { 'fantasia-pintada-clasica':'Fantasía pintada clásica','pixel-art-fantasia':'Pixel art','ilustracion-grimorio':'Grimorio','arte-cartas-coleccionables':'Cartas coleccionables' };
+  return m[id] || id;
+}
+function armaSVG(id, estilo){
+  // Representación simbólica por arma + estilo (placeholder visual funcional)
+  const base = {
+    'espada-oxidada': { color: estilo==='fantasia-pintada-clasica'?'#b0a8a0': estilo==='pixel-art-fantasia'?'#a0a0a0': estilo==='ilustracion-grimorio'?'#5a4a3a':'#e0e0e0', oxido: estilo==='fantasia-pintada-clasica'?'#8b5a2b': estilo==='pixel-art-fantasia'?'#7a6a5a': estilo==='ilustracion-grimorio'?'#4a3a3a':'#ff6b35', brillo: estilo==='arte-cartas-coleccionables' },
+    'hacha-de-guerra': { color: estilo==='fantasia-pintada-clasica'?'#a0a0a0': estilo==='pixel-art-fantasia'?'#707070': estilo==='ilustracion-grimorio'?'#4a3a3a':'#e0e0e0', mango: '#6b4226', brillo: estilo==='arte-cartas-coleccionables' },
+    'martillo-de-guerra': { color: estilo==='fantasia-pintada-clasica'?'#9aa0a6': estilo==='pixel-art-fantasia'?'#6b7280': estilo==='ilustracion-grimorio'?'#5a4a3a':'#c7c7c7', mango: '#8b5a2b', brillo: estilo==='arte-cartas-coleccionables' },
+    'alabarda': { color: estilo==='fantasia-pintada-clasica'?'#909090': estilo==='pixel-art-fantasia'?'#707070': estilo==='ilustracion-grimorio'?'#5a4a3a':'#e0e0e0', mango: '#8b7050', brillo: estilo==='arte-cartas-coleccionables' },
+    'arco-largo': { color: estilo==='fantasia-pintada-clasica'?'#5a3a2a': estilo==='pixel-art-fantasia'?'#8b5a2b': estilo==='ilustracion-grimorio'?'#5a4a3a':'#8b5a2b', cuerda: '#a0a0a0', brillo: estilo==='arte-cartas-coleccionables' },
+    'baco-de-runas': { color: estilo==='fantasia-pintada-clasica'?'#3a2a2a': estilo==='pixel-art-fantasia'?'#8b5a2b': estilo==='ilustracion-grimorio'?'#3a3a3a':'#1a1a2e', punta: estilo==='fantasia-pintada-clasica'?'#a0d0f0': estilo==='pixel-art-fantasia'?'#a0c0f0': estilo==='ilustracion-grimorio'?'#6a7a8a':'#40e0d0', brillo: estilo==='arte-cartas-coleccionables' },
+  }[id];
+  const c = base.color, m = base.mango || '#6b4226', b = base.brillo ? '#ffd700' : (base.brillo === false ? '' : '');
+  const brilloAttr = base.brillo ? 'stroke="#ffd700" stroke-width="2" filter="blur(0.5px)"' : '';
+  const oxidoAttr = base.oxido ? `fill="${base.oxido}"` : '';
+  const puntaAttr = base.punta ? `fill="${base.punta}"` : '';
+  const cuerdaAttr = base.cuerda ? `stroke="${base.cuerda}" stroke-width="1.5"` : '';
+  switch(id){
+    case 'espada-oxidada':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M36 14 L40 30 L36 46 L32 30 Z" ${oxidoAttr} stroke="${c}" stroke-width="2" ${brilloAttr}/><path d="M36 46 L36 58" stroke="${m}" stroke-width="5" stroke-linecap="round"/><path d="M38 18 L34 18" stroke="#d9c7a3" stroke-width="1.5"/></svg>`;
+    case 'hacha-de-guerra':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M30 20 L42 20 L42 28 L30 28 Z" ${oxidoAttr} stroke="${c}" stroke-width="2" ${brilloAttr}/><path d="M36 28 L36 44" stroke="${m}" stroke-width="5" stroke-linecap="round"/><path d="M28 24 L32 24" stroke="#d9c7a3" stroke-width="1.5"/></svg>`;
+    case 'martillo-de-guerra':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M28 20 L44 20 L44 30 L28 30 Z" fill="${c}" stroke="#5a6066" stroke-width="2" ${brilloAttr}/><path d="M36 30 L36 54" stroke="${m}" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="25" r="2" fill="#d4af37"/></svg>`;
+    case 'alabarda':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M36 14 L46 22 L36 30 L26 22 Z" fill="${c}" stroke="#5a6066" stroke-width="2" ${brilloAttr}/><path d="M36 30 L36 60" stroke="${m}" stroke-width="4" stroke-linecap="round"/><path d="M30 18 L42 18" stroke="#d9c7a3" stroke-width="1.5"/></svg>`;
+    case 'arco-largo':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M20 22 Q36 14 52 22 T20 22" fill="none" stroke="${c}" stroke-width="3" ${brilloAttr}/><path d="M22 26 Q36 26 50 26 Q36 26 22 26" fill="none" stroke="${base.cuerda}" stroke-width="1.5"/></svg>`;
+    case 'baco-de-runas':
+      return `<svg viewBox="0 0 72 72" role="img" aria-label="${arma.nombre} ${disenoNombre(estilo)}"><rect width="72" height="72" rx="6" fill="#16181f"/><path d="M36 14 L36 56" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="12" r="5" ${puntaAttr} ${brilloAttr}/><path d="M30 30 Q36 26 42 30" fill="none" stroke="#d9c7a3" stroke-width="1.5"/></svg>`;
+  }
+  return '';
+}
+
+for (const b of buttons) b.onclick = () => render(b.dataset.estilo);
+</script>
+
+</main>
+</body>
+</html>

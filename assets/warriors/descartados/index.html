@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guerreros de nivel 1 · Immortal Arena</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#33353d;--ink:#ece8df;--soft:#b9b7ba;--line:#5b5d68;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{--bg:#d8d3c8;--ink:#211e22;--soft:#575259;--line:#a39d92}
+main{width:min(1500px,94%);margin:auto;padding:28px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font:700 30px/1.15 Georgia,serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:currentColor}:focus-visible{outline:3px solid #cf9139;outline-offset:2px}
+.pic{border:0;padding:0;display:block;cursor:zoom-in}
+.line{display:flex;justify-content:center;align-items:flex-end;margin:24px 0 48px;height:min(620px,50vw)}
+.line .pic{height:calc(var(--h)*1%);margin:0 -1.5%}.line img{height:100%;display:block}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px}
+.row .pic,.row img{width:100%;height:auto;display:block}.row .pic{border-bottom:1px solid var(--line)}
+h2{font:700 20px/1.2 Georgia,serif;margin:14px 0 4px}p{margin:0;color:var(--soft);font-size:15px}.st{color:inherit;margin-bottom:6px}
+dialog{border:0;padding:16px;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);cursor:zoom-out}
+dialog img{width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><header><h1>Guerreros de nivel 1</h1><button id="bg" aria-pressed="false">Fondo claro</button></header><div class="line"></div><div class="row"></div></main>
+<dialog id="zoom" aria-label="Imagen ampliada"><img alt=""></dialog>
+<script>
+const G=[['scrawny-goblin','Scrawny Goblin',60,660,[12,3,2,3,4,7],'Encorvado y con las manos inquietas: siempre está tramando algo.'],
+['human-wretch','Human Wretch',89,720,[18,4,4,5,3,3],'Mendigo de capa rota que esquiva la mirada.'],
+['wretched-orc','Wretched Orc',100,630,[21,8,2,2,2,2],'Pura fuerza sin alimentar. Un colmillo partido y grilletes que arrancó de la pared.'],
+['elf-slave','Elf Slave',97,630,[12,4,2,4,4,4],'Mantiene la espalda recta aunque lleve cadenas.'],
+['dwarf-slave','Dwarf Slave',68,630,[17,5,5,3,3,3],'Todavía arrastra la bola de hierro. Lo único que cuida es la barba.']];
+const pic=(f,n)=>`<button class="pic" data-src="${f}" aria-label="Ampliar ${n}"><img src="${f}" alt="${n}"></button>`;
+document.querySelector('.line').innerHTML=G.map(([f,n,h])=>pic(f+'.webp',n).replace('class="pic"',`class="pic" style="--h:${h}"`)).join('');
+document.querySelector('.row').innerHTML=G.map(([f,n,,g,s,d])=>`<article>${pic(f+'-retrato.webp',n+', retrato')}<h2>${n}</h2><p class="st">${g} oro · Vida ${s[0]} · Daño ${s[1]} · Defensa ${s[2]} · Precisión ${s[3]} · Agilidad ${s[4]} · Velocidad ${s[5]}</p><p>${d}</p></article>`).join('');
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.pic');if(b){const i=zoom.querySelector('img');i.src=b.dataset.src;i.alt=b.querySelector('img').alt;zoom.showModal()}});
+zoom.onclick=()=>zoom.close();
+bg.onclick=()=>bg.setAttribute('aria-pressed',document.body.classList.toggle('light'));
+</script>
+</html>

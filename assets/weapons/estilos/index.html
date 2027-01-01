@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro estilos de armas · Immortal Arena</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#24252b;--ink:#ece8df;--soft:#aaa9ad;--line:#4a4b54;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body.light{--bg:#d8d3c8;--ink:#211e22;--soft:#575259;--line:#a39d92}
+main{width:min(1500px,94%);margin:auto;padding:28px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font:700 30px/1.15 Georgia,serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:currentColor}:focus-visible{outline:3px solid #cf9139;outline-offset:2px}
+section{padding-top:48px}h2{font:700 24px/1.2 Georgia,serif;margin:0}p{margin:4px 0 20px;color:var(--soft);max-width:70ch}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.row a{display:block}.row img{display:block;width:100%;height:auto}.pixel img{image-rendering:pixelated}
+@media(max-width:900px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main><header><h1>Seis armas, cuatro estilos</h1><button id="bg" aria-pressed="false">Fondo claro</button></header></main>
+<script>
+const W=[['sword-of-damocles','Sword of Damocles'],['fire-axe','Fire Axe'],['thunder-hammer','Thunder Hammer'],['halberd','Halberd'],['heartseeker','HeartSeeker'],['rune-staff','Rune Staff']];
+const E=[['pintada','Fantasía pintada','Pincelada visible, metal con brillo y contorno oscuro.','webp'],
+['pixel','Pixel art','Sprites de 53 × 130 px con paleta limitada por material.','png'],
+['grimorio','Grimorio','Tinta con tramas y aguada apagada sobre pergamino.','webp'],
+['carta','Carta coleccionable','Luz dramática del color del arma, fondo y marco ornamental.','webp'],
+['render','Modelo 3D de base','El render del que salen los otros cuatro.','webp']];
+document.querySelector('main').insertAdjacentHTML('beforeend',E.map(([d,t,p,x])=>`<section class="${d}"><h2>${t}</h2><p>${p}</p><div class="row">${W.map(([f,n])=>`<a href="${d}/${f}.${x}"><img src="${d}/${f}.${x}" alt="${n}, ${t}"></a>`).join('')}</div></section>`).join(''));
+bg.onclick=()=>bg.setAttribute('aria-pressed',document.body.classList.toggle('light'));
+</script>
+</html>
