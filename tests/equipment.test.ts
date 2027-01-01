@@ -3,7 +3,7 @@ import { buildV2Model } from "../src/combat/models.ts";
 import { expect, test } from "bun:test";
 import { getWarriorTemplateById } from "../src/combat/catalog.ts";
 import { inventory, outfit, readMarket, resalePrice, veteran } from "../scripts/equipment.ts";
-import { grant, recruit, train, trainedStats, useTrainingEquipment } from "../scripts/warrior-progression.ts";
+import { grant, personalThreshold, recruit, train, trainedStats, useTrainingEquipment } from "../scripts/warrior-progression.ts";
 
 test("training defaults to barehand and requires explicit opt-in for the equipped control", () => {
   expect(useTrainingEquipment([])).toBe(false);
@@ -38,12 +38,12 @@ test("a copy is assigned once and returns to inventory when the owner replaces a
 test("level 16 unlocks one enchantment, independent of the class unlock level", () => {
   const bag = inventory("mixed");
   const unit = human();
-  grant(unit, 150*14*15, "trainingXP");
+  grant(unit, personalThreshold(14), "trainingXP");
   outfit(market, bag, [unit], 100000);
   expect(bag.equipped).toBe(2);
   expect(veteran([unit], "mixed")).toBeUndefined();
   expect(veteran([unit], "veterans")).toBe(unit);
-  grant(unit, 4500, "trainingXP");
+  grant(unit, personalThreshold(15) - unit.xp, "trainingXP");
   expect(outfit(market, bag, [unit], 100000)).toBeGreaterThanOrEqual(7200);
   expect(bag.equipped).toBe(3);
   expect(veteran([unit], "mixed")).toBe(unit);

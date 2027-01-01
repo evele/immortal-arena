@@ -2,7 +2,7 @@ import { getStrongestUnlockedTemplateForRace } from "../src/combat/catalog.ts";
 import { simulateV2Outcome } from "../src/combat/engine.ts";
 import type { Race, WarriorTemplate } from "../src/combat/types.ts";
 import { inventory, outfit, readMarket } from "./equipment.ts";
-import { grant, recruit, rotations, train, trainedStats } from "./warrior-progression.ts";
+import { grant, personalThreshold, recruit, rotations, train, trainedStats } from "./warrior-progression.ts";
 
 const market = readMarket(await Bun.file("docs/items-and-equipment.md").text());
 type Plan = keyof typeof rotations;
@@ -17,7 +17,7 @@ if (!Number.isSafeInteger(sessions) || sessions < 1) throw new Error("Expected d
 function history(template: WarriorTemplate, lord: number, plan: Plan, keep: boolean, cash: number, armed: boolean, run: number) {
   const unit = recruit(template);
   const bag = inventory("mixed");
-  if (keep) grant(unit, 150 * 14 * 15, "trainingXP");
+  if (keep) grant(unit, personalThreshold(14), "trainingXP");
   const id = template.id;
   const snapshots = [];
   for (let day = 0; day <= days; day++) {

@@ -12,8 +12,11 @@ This file tracks what must be defined next before or during early implementation
 
 ## Next work
 
-1. [Tournaments](design-notes.md#tournaments-deferred). Review the original format and decide how registration, brackets, combat and prizes should work.
-2. [Special weapons](items-and-equipment.md#special-non-market-item-source). Review the original weapons and decide their effects and how players obtain them, including possible tournament rewards.
+**Warrior progression:** [Level 100 calibration](training.md#level-100-calibration) reached 0.104% of recruits across 12 mixed seasons with zero-floor fatigue. Use the calibrated curve for new runs. Recheck tournament balance on these rosters; level 100 effects remain open.
+
+**Tournament follow-up (2026-12-31):** [Barehand replay](tournaments.md#barehand-tournament-replay): Dwarf Berserkers won all 2,000 unrestricted open replays on days 60 and 90. Isolate class availability, personal progression and racial targeting across more seasons. One fee per lord, individual warrior placements, 80% MTT pool. Compare matched rosters within levels before adjusting fees. Compare open entry with lord-level brackets. See [design decisions](design-notes.md#tournaments-deferred).
+
+**[Special weapons](items-and-equipment.md#special-non-market-item-source)**. Review the original weapons and decide their effects and how players obtain them. Test whether winning Soul Carver increases the chance of repeat wins. Compare tournament rewards with alternative acquisition routes.
 
 ## Later work
 
@@ -64,7 +67,7 @@ Review the [agent trial](lord-agents.md) before opening external access. Decide 
 - Example battle/training logs.
 - Original market unlock rhythm.
 - Salary, reset, and attack stacking behavior.
-- Tournaments, fame, seasons and special attributes are outside MVP 0. Revisit [prizes and training restrictions](design-notes.md#tournaments-deferred) when designing tournaments.
+- Tournaments, fame, seasons and special attributes are outside MVP 0. See [tournament rules and proposed trials](design-notes.md#tournaments-deferred).
 
 ## Historical studies
 

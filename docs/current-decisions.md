@@ -29,6 +29,9 @@ This document records decisions made during early design discussion.
 - A lord starts with one warrior slot. Each lord point invested in army capacity adds one slot. Players decide how many slots to fill.
 - Confirmed lord attributes include salary, attacks per reset, training sessions per reset, and warrior slots.
 - Follow the [Iceman guide](iceman-newbie-guide.md#lord-stats): each training point permanently adds one session per reset per warrior owned **when the point is spent**. Empty slots do not count. Never revalue previous investments when the roster changes.
+- Training credits are shared across the roster. A per-warrior daily limit is [experimental](training.md#daily-limit-pilot).
+- The [progressive training fatigue study](training.md#zero-floor-and-training-styles) uses a 0% floor and a loss of one percentage point per attempt after ten. At zero, rest until the next game day without spending a credit. The study compares specialist, balanced and efficient bots.
+- Warrior XP costs are quadratic from level 1: `300 + 135(L−1) + (L−1)²` to advance from personal level L. Training and PvP contribute to the same cumulative XP. Lord progression is separate. [Level 100](training.md#level-100-calibration) is a rare milestone, not a cap: aim for around 0.1% of recruits, below 1%.
 - [Simulated lord plans](warrior-catchup.md#point-allocation) allocate eight points per cycle. Each specialist assigns five to its priority and one to each other option. Balanced assigns two to each. Every lord point spent on attacks increases the allowance by one per reset, including at and above 25.
 - Personal warrior points add 4 HP or 1 Damage, Defense, Accuracy, Agility or Speed. Equipment applies after flat gains. These increments follow player recollection pending original evidence.
 - Additional lord/account concepts such as fame, legacy, season score, or honor are desirable but not yet designed.
@@ -70,6 +73,7 @@ This document records decisions made during early design discussion.
 ## Gameplay
 
 - Combat is automatic.
+- [Tournament study](tournaments.md) outside MVP 0: one registration fee per lord, a separate finish for every warrior, and 80% of fees distributed on an MTT ladder. A lord can collect multiple prizes. Tournament damage does not persist and awards no XP.
 - The original game had no NPC lords. The [human-only study](small-populations.md) measured opponent shortages at 10–100 players. The [active NPC scenario](daily-loop-and-recovery.md#npc-lords) remains an option for later study.
 - Explore both [game-operated NPC agents and user-created agents](lord-agents.md). Model costs will inform deployment. Neither requires a paid AI service for MVP 0.
 - Combat is asynchronous lord-vs-lord PvP.

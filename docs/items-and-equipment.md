@@ -169,7 +169,7 @@ Observed examples:
 
 ## Special Non-Market Item Source
 
-These items are source material for special items that are not bought from the normal market. The player recalls occasional tournament rewards. See [tournament notes](design-notes.md#tournaments-deferred) for the acquisition history and the proposed training restriction.
+These items are source material for special items that are not bought from the normal market. The player recalls occasional tournament rewards. See [tournament notes](design-notes.md#tournaments-deferred) for prize history and the open question of eligibility in subsequent tournaments.
 
 Source note: posted 02 Nov 2012 17:27.
 

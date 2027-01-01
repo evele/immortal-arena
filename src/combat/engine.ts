@@ -13,7 +13,7 @@ import type {
   SideId,
 } from "./types.ts";
 
-const INITIATIVE_THRESHOLD = 300;
+export const INITIATIVE_THRESHOLD = 300;
 const HATRED_HIT_CHANCE_BONUS = 25;
 const HATRED_DAMAGE_MULTIPLIER = 1.25;
 const HATRED_ADDITIVE_DAMAGE_RATE = 0.25;
@@ -77,7 +77,7 @@ function totalRemainingHp(warriors: BattleStateWarrior[]): number {
   return warriors.reduce((sum, warrior) => sum + warrior.currentHp, 0);
 }
 
-function orderEligibleWarriors(eligible: BattleStateWarrior[], rng: SeededRng): BattleStateWarrior[] {
+export function orderEligibleWarriors<T extends BattleStateWarrior>(eligible: T[], rng: SeededRng): T[] {
   const byStats = [...eligible].sort((left, right) => {
     if (right.initiative !== left.initiative) {
       return right.initiative - left.initiative;
@@ -88,7 +88,7 @@ function orderEligibleWarriors(eligible: BattleStateWarrior[], rng: SeededRng): 
     return left.id.localeCompare(right.id);
   });
 
-  const ordered: BattleStateWarrior[] = [];
+  const ordered: T[] = [];
 
   for (let index = 0; index < byStats.length; ) {
     const start = index;
@@ -671,6 +671,17 @@ function computeTargetFocus(counts: Map<string, number>): number {
 // Batch V2 experiments need only the result. Skip empty ticks without consuming
 // randomness and reuse the engine's ordering, targeting and damage rules.
 const seasonModel = buildV2Model();
+export function strikeV2(actor: BattleStateWarrior, target: BattleStateWarrior, rng: SeededRng) {
+  actor.initiative -= INITIATIVE_THRESHOLD;
+  const hit = rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel);
+  const damage = hit ? applyDefense(
+    applyHatred(rollDamage(actor, seasonModel, rng), actor, target, seasonModel).adjustedDamage,
+    actor, target, seasonModel) : 0;
+  target.currentHp -= damage;
+  actor.lastFailedTargetId = damage === 0 ? target.id : null;
+  return hit;
+}
+
 export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, seed: number, survivingAttackerIds?: string[], remainingHp?: Map<string, number>,
   defenseRolls?: { attempts: number; misses: number }): BattleOutcome {
   if (defenseRolls) defenseRolls.attempts = defenseRolls.misses = 0;
@@ -706,17 +717,12 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
     for (const actor of ready.length === 1 ? ready : orderEligibleWarriors(ready, rng)) {
       if (actor.currentHp <= 0) continue;
       const target = selectTarget(actor, alive, rng);
-      const hpBefore = target.currentHp;
-      actor.initiative -= INITIATIVE_THRESHOLD;
-      const hit = rng.nextFloat() * 100 <= resolveHitChance(actor, target, seasonModel);
+      const hit = strikeV2(actor, target, rng);
       if (defenseRolls && actor.side === "defender") {
         defenseRolls.attempts++;
         if (!hit) defenseRolls.misses++;
       }
       if (hit) {
-        const roll = rollDamage(actor, seasonModel, rng);
-        const { adjustedDamage } = applyHatred(roll, actor, target, seasonModel);
-        target.currentHp -= applyDefense(adjustedDamage, actor, target, seasonModel);
         if (remainingHp) {
           if (target.currentHp > 0) remainingHp.set(target.id, target.currentHp);
           else remainingHp.delete(target.id);
@@ -727,7 +733,6 @@ export function simulateV2Outcome(attacker: BattleSide, defender: BattleSide, se
           if (target.side === "defender" && --defenders === 0) return finish("attacker_win");
         }
       }
-      actor.lastFailedTargetId = target.currentHp === hpBefore ? target.id : null;
       if (++actions === limit) return finish("draw");
     }
   }
